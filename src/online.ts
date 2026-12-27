@@ -397,7 +397,7 @@ export class Online {
         s = this.hooks.settings();
       this.send({
         type: "join",
-        version: 5,
+        version: 6,
         create,
         id: this.id,
         token: resume ? this.token : "",

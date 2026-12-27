@@ -89,7 +89,7 @@ export class Rooms {
       if (!m || typeof m !== "object") return;
       if (m.type === "ping") return send(ws, { type: "pong", t: m.t });
       if (!room) {
-        if (m.type !== "join" || m.version !== 5) return fail("version");
+        if (m.type !== "join" || m.version !== 6) return fail("version");
         const p = pilot(m.pilot);
         if (!p) return fail("name");
         let r: Room | undefined;

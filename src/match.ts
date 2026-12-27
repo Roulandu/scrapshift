@@ -75,6 +75,8 @@ export type Input = {
   dash?: boolean;
   skill?: boolean;
   use?: boolean;
+  coreOnly?: boolean;
+  classic?: boolean;
   alt?: boolean;
   ram?: boolean;
   vent?: boolean;
@@ -103,6 +105,7 @@ export class Mech {
   armor = { ...durability };
   kit: Loadout;
   // Only unregistered field hardware may enter the permanent inventory.
+  takenFrom: Partial<Record<Slot,number>>={};
   registered: Partial<Record<Slot, boolean>> = {};
   issued: Partial<Record<Slot, number>> = {};
   kills = 0;
@@ -382,14 +385,18 @@ export class Match {
     this.world.removeRigidBody(d.body);
     this.drops.splice(this.drops.indexOf(d), 1);
   }
-  nearby(m: Mech, r = 3.2) {
+  // Both the HUD and the simulation rank visible loot by reticle and distance.
+  nearby(m: Mech, r = 3.2, aim?: Point) {
+    let best=Infinity;
+    const ray=aim && unit(delta(m.eye,aim));
     let found: Drop | undefined;
     for (const d of this.drops) {
       if (d.owner === m.id && this.clock < d.ready) continue;
       const n = length(delta(m.pos, d.pos));
       if (n < r && clear(m.eye, d.pos)) {
-        r = n;
-        found = d;
+        const v=unit(delta(m.eye,d.pos));
+        const cost=n+(ray?1.65*(1-v.x*ray.x-v.y*ray.y-v.z*ray.z):0);
+        if(cost<best){best=cost;found=d;}
       }
     }
     return found;
@@ -403,16 +410,37 @@ export class Match {
       Math.abs(this.core.y - m.pos.y) < 3
     );
   }
-  use(m: Mech, alt = false) {
+  // Resolve the complete set before movement, damage or newly dropped items can change eligibility.
+  private resolveUse(inputs: Input[]){
+    const bids=new Map<number,{m:Mech,d?:Drop,dist:number,alt:boolean}[]>();
+    for (const m of this.bots){
+      const i=inputs[m.id];
+      if(!i?.use||m.dead||m.cd.use>0)continue;
+      const d=i.coreOnly?undefined:this.nearby(m,3.2,i.aim);
+      if(!d&&(i.alt||!this.canTake(m)))continue;
+      const id=d?.id??-1;
+      const list=bids.get(id)??[];
+      list.push({m,d,alt:!!i.alt,dist:length(delta(m.pos,d?.pos??this.core))});
+      bids.set(id,list);
+    }
+    for(const list of bids.values()){
+      const nearest=Math.min(...list.map(b=>b.dist));
+      const ties=list.filter(b=>Math.abs(b.dist-nearest)<1e-6);
+      const {m,d,alt}=ties.length===1?ties[0]:ties[Math.floor(this.random()*ties.length)];
+      if(d&&!this.drops.includes(d))continue;
+      this.use(m,alt,d??null);
+    }
+  }
+  use(m: Mech, alt = false, selected?:Drop|null) {
     if (m.cd.use > 0 || m.dead) return;
-    if (this.canTake(m)) {
+    if (!selected && this.canTake(m)) {
       this.carrier = m;
       this.loose = 0;
       this.emit("take", m, m.name + " 夺取了能源核心");
       m.cd.use = 0.4;
       return;
     }
-    const d = this.nearby(m);
+    const d = selected===undefined?this.nearby(m):selected;
     if (!d) return;
     const k = socket(d.gear, alt),
       old = m.kit[k];
@@ -431,6 +459,7 @@ export class Match {
     m.issued[k] = claim ? undefined : d.issued;
     m.registered[k] = this.controlled(m.id) || d.registered;
     m.kit[k] = d.gear;
+    m.takenFrom[k]=d.owner;
     m.armor[k] = durability[k];
     m.salvage++;
     m.cd.use = 0.4;
@@ -549,6 +578,7 @@ export class Match {
           gear: b.kit[key],
           hand: key,
         });
+        delete b.takenFrom[key];
         b.kit[key] = "empty";
         b.armor[key] = 0;
         if (key === "right" || key === "left") b.charge[key] = 0;
@@ -708,7 +738,11 @@ export class Match {
         m.team,
         range,
       );
-      if (target) this.hurt(target, m, part, damage);
+      if (target) {
+        this.hurt(target, m, part, damage);
+        if(target.dead && hand!=="skill" && m.takenFrom[hand]===target.id)
+          this.emit("counter",m,"夺械反杀 · "+names[g],{gear:g,hand,victim:target.id});
+      }
       const muzzle =
         g === "rail" ? 2.89 : g === "shot" ? 1.59 : g === "gat" ? 2.23 : 0.88;
       this.events.push({
@@ -753,7 +787,7 @@ export class Match {
     m.immune = Math.max(0, m.immune - dt);
     m.yaw = i.yaw;
     m.focused = !!i.focus;
-    if (i.use) this.use(m, i.alt);
+
     const jet = m.kit.back === "jet" && this.carrier !== m;
     m.shield = !!(
       ((i.left && m.kit.left === "shield") ||
@@ -1036,8 +1070,9 @@ export class Match {
       i.z += Math.cos(this.clock * 2 + m.id) * 0.5;
     }
     const near = this.nearby(m);
+    i.coreOnly=this.canTake(m);
     i.use =
-      this.canTake(m) ||
+      i.coreOnly ||
       !!(
         near &&
         (m.kit[socket(near.gear)] === "empty" ||
@@ -1196,15 +1231,11 @@ export class Match {
       this.emit("info", this.player, "加时 · 下一分定胜负");
     }
     this.reset = Math.max(0, this.reset - step);
-    for (const m of this.bots)
-      this.updateMech(
-        m,
-        this.drivers
+    const inputs=this.bots.map(m=>this.drivers
           ? (this.drivers.get(m.id) ?? this.ai(m))
-          : m.id
-            ? this.ai(m)
-            : input,
-      );
+          : m.id ? this.ai(m) : input);
+    this.resolveUse(inputs);
+    for (const m of this.bots) this.updateMech(m, inputs[m.id]);
     this.advanceMissiles();
     this.objectives();
     if (this.carrier) {

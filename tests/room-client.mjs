@@ -36,7 +36,7 @@ async function connect(name, room = "", map = 0, mode = 0, token = "") {
   });
   p.send({
     type: "join",
-    version: 5,
+    version: 6,
     token,
     id: room,
     create: !room,

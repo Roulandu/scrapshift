@@ -35,7 +35,7 @@ async function main() {
     if (path === "/health") {
       res.setHeader("Content-Type", "application/json");
       return res.end(
-        JSON.stringify({ ok: true, protocol: 5, rooms: rooms.all.size }),
+        JSON.stringify({ ok: true, protocol: 6, rooms: rooms.all.size }),
       );
     }
     const file = path === "/" ? "index.html" : path.slice(1);

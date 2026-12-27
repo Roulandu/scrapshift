@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import R from "@dimforge/rapier3d-compat";
+import { Match, idle, type Input } from "../src/match";
+import {p,selectField} from "../src/arena";
+await R.init();
+selectField(0);
+function contest(seed:number,x:number,z:number,loot=false){
+ const g=new Match(seed);
+ const drivers=new Map<number,Input>();
+ g.drivers=drivers;
+ for(const b of g.bots)drivers.set(b.id,{...idle(),use:b.id===0||b.id===3,coreOnly:!loot});
+ g.player.pos=p(0,0,-x);g.boss.pos=p(0,0,z);
+ if(loot)g.drop("blade",p(0,.3,0));
+ g.tick(idle());
+ const result=loot?g.bots.find(b=>b.kit.right==="blade")?.id:g.carrier?.id;
+ assert.equal(g.events.filter(e=>e.type===(loot?"swap":"take")).length,1);
+ g.dispose();return result;
+}
+for(const loot of [true,false]){
+ assert.equal(contest(21,2.9,1,loot),3);
+ assert.equal(contest(21,1,2.9,loot),0);
+ assert.equal(contest(21,1,1,loot),contest(21,1,1,loot));
+ assert.equal(new Set([31,888,1274,5000,8800].map(s=>contest(s,1,1,loot))).size,2);
+}
+console.log("Core and salvage contests: closest wins, ties replay and both seats can win");

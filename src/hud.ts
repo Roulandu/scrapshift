@@ -77,7 +77,7 @@ export class Hud {
     }
     if (e.text) {
       if (
-        ["take", "score", "info"].includes(e.type) ||
+        ["take", "score", "info","counter"].includes(e.type) ||
         (!e.id && (e.type === "swap" || e.type === "break"))
       ) {
         this.notice = e.text;
@@ -622,9 +622,9 @@ export class Hud {
           heat > 75 ? red : gold,
         );
     });
-    const d = g.nearby(m);
-    let hint = g.canTake(m)
-      ? "E　夺取能源核心"
+    const d = g.nearby(m,3.2,aim.end);
+    let hint = g.canTake(m)&&!d
+      ? "V / E　夺取能源核心"
       : d
         ? "E　" +
           names[d.gear] +
@@ -636,6 +636,7 @@ export class Hud {
           : g.reset
             ? "核心重启　" + Math.ceil(g.reset)
             : "";
+    if(d&&g.canTake(m))hint+="　/　V 夺核";
     if (hint) {
       rect(x - 185 * z, h * 0.67, 370 * z, 40 * z);
       text(hint, x, h * 0.67 + 27 * z, 16, gold);

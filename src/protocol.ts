@@ -42,6 +42,8 @@ export const keys = [
   "alt",
   "vent",
   "focus",
+  "coreOnly",
+  "classic",
 ] as const;
 export const once = [
   "jump",
@@ -51,6 +53,7 @@ export const once = [
   "use",
   "alt",
   "vent",
+  "coreOnly",
 ] as const;
 // The simulation never receives client-supplied coordinates for player bodies, damage or loot.
 export function decodeInput(data: any): Input | undefined {

@@ -1,3 +1,5 @@
+import {Recorder} from "./recorder";
+let recorder=new Recorder();
 import { Online } from "./online";
 import { Training } from "./training";
 import { tr, localize, language, english } from "./language";
@@ -631,7 +633,7 @@ function pause() {
         (english ? "Copy invite" : "复制邀请链接") +
         '</button></div><div id="netError" role="status"></div>'
       : "") +
-      btn("resume", "继续战斗", true) +
+      btn("resume", "继续战斗", true) + btn("telemetry",english?"Export local run data":"导出本局数据") +
       (match instanceof Training ? btn("garage", "返回工坊") : "") +
       btn("settings", "游戏设置") +
       btn("guide", "操作指南") +
@@ -681,6 +683,7 @@ function result() {
         ["击毁", m.kills],
         ["被击毁", m.deaths],
         ["安装模块", m.salvage],
+        [english?"Disarms / Stolen / Reversals":"拆除 / 夺装 / 反杀", [recorder.stats.breaks, recorder.stats.stolen, recorder.stats.counters].join(" · ")],
         [match.rule.action, m.captures],
       ]
         .map(([k, v]) => '<div class="row">' + k + "<b>" + v + "</b></div>")
@@ -744,6 +747,7 @@ async function launch(play: boolean, practice = false, online = false) {
       joined = key;
       save();
     } else if (!practice) bench = new Bench();
+    recorder=new Recorder();
     hud = new Hud(hud.canvas);
     hud.canvas.hidden = !play;
     home.hidden = true;
@@ -776,6 +780,7 @@ document.addEventListener("click", (e) => {
   const b = (e.target as Element).closest<HTMLElement>("[data-do]");
   if (!b) return;
   const id = b.dataset.do!;
+  if(id==="telemetry"){recorder.export(match);return}
   sound.start();
   sound.play(640, 285, 0.12, 0.22);
   if (state === "garage") assemble(id);
@@ -873,7 +878,7 @@ window.onkeydown = (e) => {
       return;
     }
   }
-  if (!e.repeat) pressed.add(e.code);
+  if (!e.repeat) {pressed.add(e.code);recorder.press()}
   held.add(e.code);
 };
 window.onkeyup = (e) => {
@@ -900,6 +905,7 @@ window.addEventListener(
         view.rigs[0].spin[e.button === 2 ? 1 : 0] = 0.28;
       }
     }
+    recorder.press();
     held.add("M" + e.button);
     pressed.add("M" + e.button);
   },
@@ -956,7 +962,8 @@ function input(): Input {
     jump: pressed.has("Space"),
     boost: check("Space"),
     dash: pressed.has("ShiftLeft") || pressed.has("ShiftRight"),
-    use: pressed.has("KeyE") || pressed.has("KeyC"),
+    use: pressed.has("KeyE") || pressed.has("KeyC") || pressed.has("KeyV"),
+    coreOnly: pressed.has("KeyV"),
     alt: pressed.has("KeyC"),
     ram: pressed.has("KeyF"),
     vent: pressed.has("KeyR"),
@@ -974,6 +981,7 @@ function processEvents() {
         match.player.kit,
         e.type === "spawn" ? undefined : match.player.registered,
       );
+    recorder.log(e,match.clock);
     view.event(e);
     sound.effect(e, match.player);
     hud.event(e, match.clock);
@@ -1037,6 +1045,7 @@ function frame(now: number) {
   processEvents();
   view.draw(match, dt, options.shake / 100);
   hud.draw(match, view, held.has("Tab"));
+  recorder.draw(match);
   if (match.winner >= 0) result();
   if (options.quality === 1) {
     samples++;
