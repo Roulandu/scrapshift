@@ -82,6 +82,7 @@ export class Rig {
   turbine = 0;
   stance = 0;
   twist = 0;
+  juke = 0;
   // One impulse drives the breech, another delayed curve loads the shoulder.
   strike(hand: number, stroke: number) {
     this.recoil[hand] = stroke;
@@ -418,6 +419,7 @@ export class Rig {
     this.lean +=
       ((m.dash ? 0.182 : this.walk * 0.058) - this.lean) * Math.min(1, dt * 12);
     this.settle(dt);
+    this.juke *= Math.exp(-dt * 7.5);
     this.impactRoll *= Math.exp(-11 * dt);
     this.impactPitch *= Math.exp(-11 * dt);
     this.hit *= Math.exp(-16 * dt);
@@ -468,7 +470,8 @@ export class Rig {
         this.yawLag * 0.113 -
         0.092 * turn -
         this.twist * 0.38 +
-        this.impactRoll,
+        this.impactRoll -
+        this.juke,
     );
     body.position.z =
       -(this.lean + this.damp) * 1.69 - 0.065 * Math.max(...this.recoil);

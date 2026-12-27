@@ -26,6 +26,8 @@ export class Recorder {
     stolen: 0,
     counters: 0,
     intercepts: 0,
+    crossfires: 0,
+    evades: 0,
     forcedDrops: 0,
     firstHit: 0,
     firstBreak: 0,
@@ -54,6 +56,8 @@ export class Recorder {
   log(e: Effect, t: number) {
     const a = this.stats;
     if (e.type === "intercept" && !e.id) a.intercepts++;
+    if (!e.id && e.type === "crossfire") a.crossfires++;
+    if (!e.id && e.type === "evade") a.evades++;
     if (e.type === "take" && e.part === "back" && e.source === 0)
       a.forcedDrops++;
     if (e.type === "boom") {
@@ -86,6 +90,8 @@ export class Recorder {
         "counter",
         "take",
         "intercept",
+        "crossfire",
+        "evade",
         "score",
         "spawn",
       ].includes(e.type) &&

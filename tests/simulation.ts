@@ -108,6 +108,61 @@ ballistic.shoot(pilot2, "left", foe.eye);
 assert.equal(foe.hp, hp);
 assert.equal(ballistic.events.at(-1)?.surface, "metal");
 ballistic.dispose();
+// Credit the weapon that delivered the killing blow, including the launch-time owner of a missile.
+for (const gear of ["shield", "rail", "pod"] as const) {
+  for (const owner of [3, 4]) {
+    const g = new Match(80),
+      a = g.player,
+      b = g.boss;
+    a.pos = p(0, 0, -12);
+    b.pos = p();
+    b.hp = 1;
+    a.kit.right = a.kit.left = "empty";
+    g.drop(gear, a.pos, owner);
+    g.use(a, false, g.drops.at(-1));
+    g.shoot(a, gear === "pod" ? "skill" : "right", b.eye);
+    if (gear === "pod") {
+      a.kit.back = "jet";
+      a.takenFrom.back = owner === 3 ? 4 : 3;
+      for (let i = 0; i < 28; i++) g.advanceMissiles();
+    }
+    assert.ok(b.dead);
+    const events = g.events.filter((e) => e.type === "counter");
+    assert.equal(events.length, +(owner === 3 && gear !== "shield"));
+    if (events.length) {
+      assert.equal(events[0].gear, gear);
+      assert.equal(events[0].victim, 3);
+    }
+    assert.equal(
+      g.events.find((e) => e.type === "damage")?.stolen,
+      gear !== "shield",
+    );
+    g.dispose();
+  }
+}
+{
+  const g = new Match(80),
+    a = g.player,
+    b = g.boss,
+    c = g.bots[4];
+  a.pos = p(0, 0, -12);
+  b.pos = p();
+  c.pos = p(2.2, 0, 0);
+  c.hp = 1;
+  a.kit.back = "pod";
+  a.takenFrom.back = c.id;
+  g.shoot(a, "skill", b.eye);
+  for (let n = 0; n < 28; n++) g.advanceMissiles();
+  assert.ok(c.dead);
+  assert.equal(
+    g.events.filter((e) => e.type === "counter" && e.victim === c.id).length,
+    1,
+  );
+  g.dispose();
+}
+console.log(
+  "Emergency pulse exclusion, original owner, direct and splash rocket credit after swap passed",
+);
 function replay(visualDraws: number) {
   const game = new Match(334);
   for (let i = 0; i < 520; i++) {

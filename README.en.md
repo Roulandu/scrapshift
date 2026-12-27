@@ -1,10 +1,16 @@
-# SCRAPSHIFT 6.0 combat preview 3
+# SCRAPSHIFT 6.0 combat preview 4
 
 Open **SCRAPSHIFT.html** in a desktop browser with hardware acceleration, then use **EN** in the upper right. The single file contains the engine, artwork, fonts, sound logic, physics, and third-party notices. No account or network connection is required. Use a desktop browser window if an embedded view restricts mouse capture.
 
-[Last Delivery](comparisons/return/last-run.webm) · [First sortie](comparisons/return/first-sortie.webm) · [Paired matches](comparisons/return/index.html) · [Performance data](comparisons/return/webgl-performance.json)
+[Crossfire drill](comparisons/guard/crossfire.webm) · [Paired results](comparisons/guard/index.html) · [Last Delivery](comparisons/return/last-run.webm) · [First sortie](comparisons/return/first-sortie.webm) · [Paired matches](comparisons/return/index.html) · [Performance data](comparisons/guard/webgl-performance.json)
 
 Choose **First sortie** for the guided encounter. Dash to the marker, shoot R-13, then use your backup pulse gun on the marked shoulder. Mount the dropped railgun with E, hold fire on the torso, then extract at the blue ring. Your first win grants a unique recovery record. Adjust bindings, camera distance, field of view and handling in Settings. The classic movement option is offline only. Esc opens local run export.
+
+## Crossfire evade
+
+In the workshop test range, press G twice. Two guns mark your position, then fire railguns. Hold A or D and tap Shift when the blue prompt appears. Press T to reset. The live drill uses your own loadout.
+
+In Shipyard Core Run, hits from two opponents within 0.75 seconds open a 1.15-second evade window for non-carriers. Tap Dash (controller LS) to use it, even if your jets are lost or cooling down. The move costs no energy, can take damage and has a six-second cooldown. Grabbing the core cancels it.
 
 ## Last Delivery
 
@@ -22,7 +28,7 @@ The new controls buffer taps for the last 100 ms of dash, ram, pack and single-s
 
 Open the workshop and pick one of three saved builds. Select an arm, pack, or chassis, then a part. Five options for each arm, two packs and two chassis give you 100 equipment combinations. A missile pod replaces the jet pack, disabling jet dashes. Check the mass and speed readouts before deploying.
 
-Pick a helmet, shoulder profile and number. Start with one of eight paint schemes, edit the main, trim and light colors independently, and switch between worn and factory finishes. Drag to rotate, scroll to zoom. The current build applies to deployment and respawn. In the test range, **G** toggles target motion, **T** resets the range and **B** returns to the workshop. Training does not award loot or change your record.
+Pick a helmet, shoulder profile and number. Start with one of eight paint schemes, edit the main, trim and light colors independently, and switch between worn and factory finishes. Drag to rotate, scroll to zoom. The current build applies to deployment and respawn. In the test range, **G** cycles through stationary, moving and crossfire drills, **T** resets the range and **B** returns to the workshop. Training does not award loot or change your record.
 
 ## Steal a railgun
 
@@ -39,11 +45,11 @@ Aim at the enemy's gun arm and shoot until it falls off. Approach and use **E** 
 | Swap shoulder, take core | X, V |
 | Scoreboard, pause | Hold Tab, Esc |
 
-In Core Run, return the gold core to your blue base three times to win. At the docks, prime the core in the yellow zone, take it with V and charge at either side relay before returning. An interception halves the charge. Overtime skips the relay. Your jets switch off while carrying it. Choose from four maps and five modes in the deployment menu. Single-player matches run locally with five AI pilots.
+In Core Run, return the gold core to your blue base three times to win. At the docks, prime the core in the yellow zone, take it with V and charge at either side relay before returning. Stealing keeps 50% of existing charge, 70% when one point behind and 90% when two points behind. Overtime skips the relay. Your jets switch off while carrying it. Choose from four maps and five modes in the deployment menu. Single-player matches run locally with five AI pilots.
 
 ## Multiplayer
 
-Use protocol 8 on all devices. Run `node server.cjs` in the extracted server bundle, or double-click Start-Server.cmd on Windows. Open [the game](http://127.0.0.1:5180/) and choose **EN → Multiplayer → Create private room → Copy invite**. Friends on the same network can open the invite directly. Choose a vacant AI slot to switch teams. Four competitive modes support up to six pilots. The boss hunt supports three co-op pilots. AI fills empty seats and takes over on disconnect. Seats are held for 18 seconds for reconnects. Esc opens a menu while the match continues. See [hosting](SERVER.md) for internet play. This release does not include public hosting.
+Use protocol 9 on all devices. Run `node server.cjs` in the extracted server bundle, or double-click Start-Server.cmd on Windows. Open [the game](http://127.0.0.1:5180/) and choose **EN → Multiplayer → Create private room → Copy invite**. Friends on the same network can open the invite directly. Choose a vacant AI slot to switch teams. Four competitive modes support up to six pilots. The boss hunt supports three co-op pilots. AI fills empty seats and takes over on disconnect. Seats are held for 18 seconds for reconnects. Esc opens a menu while the match continues. See [hosting](SERVER.md) for internet play. This release does not include public hosting.
 
 From source, run `npm ci`, `npm run release`, then `npm start`. Run `npm run test:online` with the server running for multi-client checks.
 

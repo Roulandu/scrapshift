@@ -1,4 +1,5 @@
 // Each worker owns its Rapier world and arena. No wall-clock or player input enters the replay.
+import { observeRecovery } from "./recovery";
 import { observe } from "./pursuit";
 import R from "@dimforge/rapier3d-compat";
 import { Match } from "../src/match";
@@ -11,6 +12,7 @@ for (
   seed++
 ) {
   const g = new Match(seed, 0);
+  const recovery = process.env.RECOVERY ? observeRecovery(g) : undefined;
   const pursuit = process.env.PURSUIT ? observe(g) : undefined;
   let inserts = 0,
     forced = 0,
@@ -23,6 +25,8 @@ for (
     steals = 0,
     stolen = 0,
     counters = 0,
+    pulseCredits = 0,
+    podCredits = 0,
     spawnKills = 0;
   const goals: number[] = [],
     times: number[] = [],
@@ -60,6 +64,7 @@ for (
     const before = g.needsRelay;
     g.tick(g.ai(g.player));
     pursuit?.read();
+    recovery?.read();
     if (before && !g.needsRelay && g.carrier) lastCharge = g.clock;
     if (prev && prev.dead) passes++;
     for (const e of g.events) {
@@ -80,7 +85,11 @@ for (
         }
         last = t;
       }
-      if (e.type === "counter") counters++;
+      if (e.type === "counter") {
+        counters++;
+        if (e.gear === "pulse") pulseCredits++;
+        if (e.gear === "pod") podCredits++;
+      }
       if (
         e.type === "swap" &&
         e.gear &&
@@ -104,6 +113,7 @@ for (
     JSON.stringify({
       seed,
       pursuit: pursuit?.entries,
+      recovery: recovery?.result(),
       inserts,
       forced,
       winner: g.winner,
@@ -123,6 +133,9 @@ for (
       upsets,
       stolen,
       counters,
+      pulseCredits,
+      podCredits,
+      armCredits: counters - podCredits - pulseCredits,
       deaths,
       spawnKills,
     }),

@@ -1,0 +1,7643 @@
+{
+  "start": 38800,
+  "summary": [
+    {
+      "variant": "standard",
+      "blue": 117,
+      "firstBlue": 123,
+      "sweeps": 14,
+      "fifth": 120,
+      "blueToRed": 0,
+      "redToBlue": 0
+    },
+    {
+      "variant": "decisions",
+      "blue": 93,
+      "firstBlue": 109,
+      "sweeps": 9,
+      "fifth": 135,
+      "blueToRed": 59,
+      "redToBlue": 35
+    },
+    {
+      "variant": "actions",
+      "blue": 102,
+      "firstBlue": 105,
+      "sweeps": 12,
+      "fifth": 127,
+      "blueToRed": 52,
+      "redToBlue": 37
+    },
+    {
+      "variant": "both",
+      "blue": 96,
+      "firstBlue": 99,
+      "sweeps": 14,
+      "fifth": 118,
+      "blueToRed": 56,
+      "redToBlue": 35
+    }
+  ],
+  "runs": [
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 326.48
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 297.4
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 301.97
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 282.75
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 265.9
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 243.33
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 284.12
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 303.57
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 289.57
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 218.85
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 200.53
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 236.73
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 297.17
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 170.63
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 132.97
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 263.35
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 300.68
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 268.12
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 279.1
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 294.55
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 250.32
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 226.78
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 216.58
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 210.3
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 193.68
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 271.78
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 287.93
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 270.37
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 257.5
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 192.43
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 156.77
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 177.72
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 215.45
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 200.3
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 240.57
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 301.22
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 277.9
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 239
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 214.47
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 274.63
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 286.45
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 243.5
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 246.38
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 253.92
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 211.03
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 298.97
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 212.35
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 281.7
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 256.65
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 240.08
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 305.37
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 236.48
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 286.82
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 276.73
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 192.1
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 234.1
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 227.75
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 239.13
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 224.22
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 202.55
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 273.1
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 321.95
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 170.7
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 253.92
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 291.73
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 313.75
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 261.93
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 257.47
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 250.92
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 170.23
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 131.5
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 263.43
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 241.82
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 249.73
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 210.97
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 197.43
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 313.25
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 272.32
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 211.68
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 253.08
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 247.75
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 250.17
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 189.8
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 254.58
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 214.87
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 227.58
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 261.63
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 310.88
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 304.88
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 224.75
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 292
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 255.48
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 293.77
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 233.68
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 353.38
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 259.15
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 329.52
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 272.45
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 326.48
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 241.9
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 176.4
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 174.65
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 261.17
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 175.92
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 219.32
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 210.22
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 258.43
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 134.87
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 296.93
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 230.87
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 265.22
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 218.67
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 142.65
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 150.02
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 224.92
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 318.65
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 328.13
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 200.37
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 203.38
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 302.57
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 193.78
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 260.18
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 234.9
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 128.17
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 288.5
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 243.53
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 309.98
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 211.8
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 283.47
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 255.37
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 342.1
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 194.3
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 263.45
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 273.67
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 243.33
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 346.72
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 173.05
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 229.98
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 224.13
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 250.2
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 354.07
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 309.85
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 247.65
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 218.13
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 310.33
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 298.3
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 337.48
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 219.82
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 156.15
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 240.55
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 236.32
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 274.95
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 199.52
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 279.08
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 254.48
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 272.88
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 312
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 189.27
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 266.82
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 165.48
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 179.83
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 329.23
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 307.87
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 175.72
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 264.42
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 290.17
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 219.1
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 324.12
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 208.42
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 232.65
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 195.52
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 315.67
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 196.13
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 205.05
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 249.95
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 253.63
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 181.3
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 248.33
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 243.38
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 227.07
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 294.12
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 202.38
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 273
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 219.88
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 258.17
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 274.02
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 157.77
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 248.23
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 286.52
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 290.82
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 345.92
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 182.37
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 258.63
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 270.43
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 160.82
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 291.25
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 134.15
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 256.22
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 283.93
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 350.65
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 187.2
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 239.67
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 205.18
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 202.45
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 322.52
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 255.47
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 244.38
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 295.25
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 243.35
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 284.67
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 262.77
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 281.77
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 216.98
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 302.52
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 193.35
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 154.63
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 241.42
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 281.45
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 288.82
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 193.8
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 285.13
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 282.02
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 245.85
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 285.93
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 289.22
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 273.47
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 293.2
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 259.68
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 221.23
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 258.28
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 216.25
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 254.43
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 266.07
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 245.52
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 193.65
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 247.03
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 224.5
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 296.3
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 316.52
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 201
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 129
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 294.67
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 307.82
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 289.3
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 267.62
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 287.33
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 220.25
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 254.53
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 253.22
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 198.88
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 242.83
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 240.75
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 255.2
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 247.33
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 250.63
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 324.03
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 215.02
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 288.27
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 196.17
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 221.65
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 242.1
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 273.2
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 267.12
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 316.12
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 210.15
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 211.2
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 250.35
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 207.65
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 215.77
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 265.35
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 219.63
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 220.52
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 294.1
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 238.3
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 220.67
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 356.75
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 261.48
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 258.08
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 248.62
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 222.6
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 275.58
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 189.62
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 220.08
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 259.35
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 273.17
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 273.67
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 241.68
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 271.12
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 223.93
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 233.77
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 185
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 263.08
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 283.95
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 253.72
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 333.18
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 232.6
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 248.9
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 195.47
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 180.48
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 133.97
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 300.92
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 281.07
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 179.5
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 217.95
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 248.33
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 118.62
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 270.07
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 185.67
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 210.85
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 303.13
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 310.62
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 213.95
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 214.17
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 171.52
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 143.32
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 228
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 230.2
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 238.13
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 282.82
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 314.32
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 321.37
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 381.05
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 268.27
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 312.6
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 228.1
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 212.47
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 220.25
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 200.72
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 258.43
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 315.2
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 258.03
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 165.72
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 201.68
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 276.2
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 210.08
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 335.7
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 204.2
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 203.58
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 363.4
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 219.8
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 324.62
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 187.97
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 237.4
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 258.1
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 215.17
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 195.4
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 225.48
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 252.03
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 194.6
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 160.33
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 248.38
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 237.43
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 215.75
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 306.42
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 293.1
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 207.22
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 307.12
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 232.23
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 214.78
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 227.6
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 262.65
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 275.63
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 236.73
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 267.72
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 257.82
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 244.15
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 214.67
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 249.43
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 227.43
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 223.28
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 194.37
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 332.28
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 224.58
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 296.78
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 299.23
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 200.6
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 279.77
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 247.97
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 229.85
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 212.35
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 253.25
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 326.65
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 330.82
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 246.73
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 233.02
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 217.1
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 219.5
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 140.32
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 255.23
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 262.42
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 227.03
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 182.3
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 244
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 292.98
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 277.25
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 311.45
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 257.7
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 237.55
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 265.83
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 272.2
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 268.7
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 270.2
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 242.97
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 250.22
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 266.48
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 264.77
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 199.45
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 301.32
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 165.55
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 294.73
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 221.38
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 232.42
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 222.67
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 205.68
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 159.02
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 223.08
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 215.55
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 329.55
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 302.97
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 259.5
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 251.17
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 211.32
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 231.28
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 188.22
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 214.25
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 252.28
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 158.82
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 217.08
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 206.65
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 267.37
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 290.55
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 283
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 223.23
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 368.53
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 247.37
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 241.6
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 179.63
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 307.17
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 301.6
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 225.43
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 260.45
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 266.37
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 251.78
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 206.73
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 134.3
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 241.17
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 262.33
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 237.77
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 232.53
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 289.85
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 216.62
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 222.67
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 255.1
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 139.62
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 235.67
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 146.68
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 254.85
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 268.7
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 269.57
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 240.17
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 144.37
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 279.2
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 167.52
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 186.15
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 213
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 239.52
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 245.02
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 191.45
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 279.35
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 203.15
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 284.33
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 250.7
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 197.03
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 202.07
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 294.17
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 230.5
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 201.45
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 287.75
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 283
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 180.82
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 262.32
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 310.1
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 243.2
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 308.47
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 323.55
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 249.52
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 261.48
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 291.68
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 278.93
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 289.43
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 271.18
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 230
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 165.98
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 213.5
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 184.73
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 219.98
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 235.02
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 233.72
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 225.37
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 140.13
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 214.13
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 309.07
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 272.58
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 302.62
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 178.67
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 200.63
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 180.45
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 241.63
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 257.53
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 177.27
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 262.63
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 225.27
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 292.87
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 319.42
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 356.88
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 308.13
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 264.42
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 194.97
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 264.72
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 186.8
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 184
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 242.9
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 243.23
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 272.2
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 220.33
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 235.9
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 313.17
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 238.62
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 261.7
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 281.5
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 240.65
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 203.65
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 286.85
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 249.2
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 230.47
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 318.87
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 263.98
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 238.63
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 217.03
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 252.8
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 253.47
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 245.25
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 191.45
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 252.1
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 206.75
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 225.7
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 315.93
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 225.15
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 221.23
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 133.45
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 222.82
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 226
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 297.7
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 182.28
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 239.2
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 224.02
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 258.65
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 219.95
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 245.37
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 348.25
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 199.63
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 268.33
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 246.3
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 263.42
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 303.9
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 235.1
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 357.82
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 277.62
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 231.02
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 241.2
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 378.92
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 205.35
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 257.73
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 260.13
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 164
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 235.93
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 274.83
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 212.05
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 257.9
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 322.37
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 192.92
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 294.73
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 267.12
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 176.93
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 211.62
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 275.07
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 259.62
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 274.33
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 259.42
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 199.4
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 291.65
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 250.53
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 224.73
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 269.75
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 265.23
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 221.93
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 274.95
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 238.82
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 263.18
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 251.23
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 236.38
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 195.97
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 322.73
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 270.23
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 268.45
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 242.57
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 279.3
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 180.55
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 310.05
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 305.07
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 309.8
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 239.37
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 219.12
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 214.48
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 202.45
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 264.1
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 189.33
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 182.72
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 269.32
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 230.48
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 295.63
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 267.33
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 200.22
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 338.83
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 331.92
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 154.63
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 258.42
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 354.35
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 226.17
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 194.1
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 223.62
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 217.58
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 235.08
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 234.95
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 284.43
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 317.6
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 117.58
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 248.08
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 247.23
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 360.67
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 202.55
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 252.9
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 248.8
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 345.37
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 220.83
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 269.95
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 258.87
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 239.4
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 206.78
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 321.02
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 306.85
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 279.73
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 246.45
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 298.93
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 220.4
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 228.38
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 191.32
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 264.72
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 282.9
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 239.93
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 259.4
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 288.83
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 274.13
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 286.73
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 306.97
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 203.53
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 178.38
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 247.88
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 222.68
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 158.23
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 180.4
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 229.05
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 305.77
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 249
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 244.27
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 231.97
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 275.88
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 278.17
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 247.17
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 192.5
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 206.37
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 253.23
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 273.2
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 203.95
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 271.48
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 279.88
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 192.7
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 276.57
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 271.37
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 347.45
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 313.58
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 315.45
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 249.48
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 242.55
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 154.08
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 250.47
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 233.17
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 240.63
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 168.97
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 288.75
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 236.28
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 284.4
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 281.55
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 237.87
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 205.82
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 292.87
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 205.13
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 291.65
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 254.67
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 207.53
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 262.23
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 221.2
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 258.85
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 272.35
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 188.32
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 259.03
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 289.95
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 264.55
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 230.52
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 239.93
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 210.55
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 323.23
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 326.22
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 329.3
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 235.6
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 255.77
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 278.62
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 257.22
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 309.43
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 280.72
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 277.4
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 251.2
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 305.13
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 238.42
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 222
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 250.92
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 248.03
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 269.75
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 315.82
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 215.95
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 291.97
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 261.53
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 264.38
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 231.47
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 311.48
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 279.07
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 282.45
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 271.4
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 332.75
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 232.18
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 239.9
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 283
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 231.83
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 327.83
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 327.78
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 265.78
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 301.57
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 223.55
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 216.45
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 235.42
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 279.32
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 222.7
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 210.85
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 244.15
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 280.87
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 285.45
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 311.2
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 181.08
+      }
+    ],
+    [
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 247.72
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 247.82
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 233.22
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 193.22
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 121.18
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 283.17
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 240.68
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 217.77
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 486.32
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 427.25
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 200.47
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 228.35
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 243.17
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 258.15
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 197.12
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 263.75
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 304.23
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 252.85
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 236.28
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          0,
+          3
+        ],
+        "seconds": 154.77
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 256.45
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 282.45
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 221.42
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 267
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          1
+        ],
+        "seconds": 212.45
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 188.92
+      },
+      {
+        "winner": 0,
+        "first": 1,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 255.38
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 255.72
+      }
+    ],
+    [
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          0
+        ],
+        "seconds": 197.75
+      },
+      {
+        "winner": 0,
+        "first": 0,
+        "score": [
+          3,
+          2
+        ],
+        "seconds": 267.28
+      },
+      {
+        "winner": 1,
+        "first": 1,
+        "score": [
+          2,
+          3
+        ],
+        "seconds": 224.93
+      },
+      {
+        "winner": 1,
+        "first": 0,
+        "score": [
+          1,
+          3
+        ],
+        "seconds": 224.27
+      }
+    ]
+  ]
+}

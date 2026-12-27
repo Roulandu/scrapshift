@@ -25,6 +25,12 @@ export class Intent {
       return i;
     }
     for (const action of Object.keys(buttons) as Action[]) {
+      // An available emergency dash overrides the regular pack cooldown.
+      // Never promote a queued normal dash to a new emergency action.
+      if (action === "dash" && m.evadeUntil > g.clock) {
+        this.queue.delete(action);
+        continue;
+      }
       const hand = action === "left" || action === "right" ? action : null;
       const gear = hand ? m.kit[hand] : m.kit.back;
       const cd = m.cd[action];

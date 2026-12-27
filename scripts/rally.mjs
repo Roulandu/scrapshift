@@ -16,12 +16,14 @@ assert.ok(
     jobs > 0,
 );
 let workerFile = "tests/rally.ts";
-if (process.argv.includes("--previous") || process.argv.includes("--p2")) {
+if (process.argv.some((k) => ["--previous", "--p2", "--p3"].includes(k))) {
   const git = (...args) =>
     execFileSync("git", args, { encoding: "utf8", windowsHide: true });
-  const ref = process.argv.includes("--p2")
-    ? "v6.0.0-preview.2"
-    : "v6.0.0-preview.1";
+  const ref = process.argv.includes("--p3")
+    ? "v6.0.0-preview.3"
+    : process.argv.includes("--p2")
+      ? "v6.0.0-preview.2"
+      : "v6.0.0-preview.1";
   mkdirSync(".qa", { recursive: true });
   const base = mkdtempSync(".qa/rally-prev-");
   for (const file of git(
@@ -40,6 +42,10 @@ if (process.argv.includes("--previous") || process.argv.includes("--p2")) {
   writeFileSync(
     base + "/pursuit.ts",
     readFileSync("tests/pursuit.ts", "utf8").replaceAll('"../src/', '"./src/'),
+  );
+  writeFileSync(
+    base + "/recovery.ts",
+    readFileSync("tests/recovery.ts", "utf8").replaceAll('"../src/', '"./src/'),
   );
   workerFile = base + "/rally.ts";
   writeFileSync(

@@ -1,0 +1,7020 @@
+{
+  "before": {
+    "total": {
+      "drops": 7310,
+      "broken": 3184,
+      "inReach": 5440,
+      "openSlot": 1348,
+      "selected": 717,
+      "installed": 717,
+      "fromBreak": 378,
+      "aliveOnInstall": 323,
+      "fired": 614,
+      "hit": 587,
+      "hitOwner": 234,
+      "revenge": 55,
+      "reachedAfterEvade": 0
+    },
+    "weapons": {
+      "shot": {
+        "drops": 1485,
+        "broken": 636,
+        "inReach": 989,
+        "openSlot": 200,
+        "selected": 91,
+        "installed": 91,
+        "fromBreak": 43,
+        "aliveOnInstall": 53,
+        "fired": 80,
+        "hit": 78,
+        "hitOwner": 35,
+        "revenge": 11,
+        "reachedAfterEvade": 0
+      },
+      "gat": {
+        "drops": 4526,
+        "broken": 2040,
+        "inReach": 3457,
+        "openSlot": 955,
+        "selected": 492,
+        "installed": 492,
+        "fromBreak": 282,
+        "aliveOnInstall": 205,
+        "fired": 432,
+        "hit": 428,
+        "hitOwner": 161,
+        "revenge": 37,
+        "reachedAfterEvade": 0
+      },
+      "rail": {
+        "drops": 279,
+        "broken": 143,
+        "inReach": 205,
+        "openSlot": 41,
+        "selected": 81,
+        "installed": 81,
+        "fromBreak": 34,
+        "aliveOnInstall": 41,
+        "fired": 59,
+        "hit": 56,
+        "hitOwner": 27,
+        "revenge": 3,
+        "reachedAfterEvade": 0
+      },
+      "blade": {
+        "drops": 1020,
+        "broken": 365,
+        "inReach": 789,
+        "openSlot": 152,
+        "selected": 53,
+        "installed": 53,
+        "fromBreak": 19,
+        "aliveOnInstall": 24,
+        "fired": 43,
+        "hit": 25,
+        "hitOwner": 11,
+        "revenge": 4,
+        "reachedAfterEvade": 0
+      }
+    },
+    "rows": [
+      {
+        "seed": 26500,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 30,
+              "broken": 14,
+              "inReach": 21,
+              "openSlot": 6,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 106,
+              "broken": 42,
+              "inReach": 83,
+              "openSlot": 22,
+              "selected": 13,
+              "installed": 13,
+              "fromBreak": 4,
+              "aliveOnInstall": 3,
+              "fired": 12,
+              "hit": 12,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 2,
+              "inReach": 0,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 28,
+              "broken": 9,
+              "inReach": 20,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": [
+            {
+              "at": 216.30000000006427,
+              "pilot": 4,
+              "victim": 2,
+              "fired": "pulse"
+            }
+          ]
+        }
+      },
+      {
+        "seed": 26501,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 30,
+              "broken": 15,
+              "inReach": 17,
+              "openSlot": 6,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 2,
+              "aliveOnInstall": 3,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 80,
+              "broken": 39,
+              "inReach": 63,
+              "openSlot": 20,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 7,
+              "aliveOnInstall": 2,
+              "fired": 11,
+              "hit": 11,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 2,
+              "inReach": 1,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 14,
+              "broken": 5,
+              "inReach": 11,
+              "openSlot": 4,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26502,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 25,
+              "broken": 9,
+              "inReach": 16,
+              "openSlot": 5,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 88,
+              "broken": 37,
+              "inReach": 66,
+              "openSlot": 19,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 4,
+              "aliveOnInstall": 2,
+              "fired": 6,
+              "hit": 6,
+              "hitOwner": 4,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 9,
+              "broken": 4,
+              "inReach": 8,
+              "openSlot": 1,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 2,
+              "aliveOnInstall": 0,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 29,
+              "broken": 13,
+              "inReach": 20,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26503,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 28,
+              "broken": 16,
+              "inReach": 16,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 84,
+              "broken": 33,
+              "inReach": 63,
+              "openSlot": 21,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 6,
+              "aliveOnInstall": 3,
+              "fired": 11,
+              "hit": 11,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 4,
+              "inReach": 4,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 17,
+              "broken": 8,
+              "inReach": 12,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26504,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 14,
+              "inReach": 28,
+              "openSlot": 4,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 99,
+              "broken": 42,
+              "inReach": 77,
+              "openSlot": 18,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 3,
+              "aliveOnInstall": 1,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 9,
+              "broken": 5,
+              "inReach": 7,
+              "openSlot": 1,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 3,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 27,
+              "broken": 12,
+              "inReach": 23,
+              "openSlot": 4,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26505,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 15,
+              "broken": 6,
+              "inReach": 6,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 44,
+              "broken": 18,
+              "inReach": 33,
+              "openSlot": 6,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 2,
+              "aliveOnInstall": 0,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 2,
+              "inReach": 1,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 10,
+              "broken": 2,
+              "inReach": 6,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26506,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 27,
+              "broken": 10,
+              "inReach": 14,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 80,
+              "broken": 34,
+              "inReach": 61,
+              "openSlot": 17,
+              "selected": 9,
+              "installed": 9,
+              "fromBreak": 5,
+              "aliveOnInstall": 3,
+              "fired": 7,
+              "hit": 7,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 8,
+              "broken": 5,
+              "inReach": 6,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 27,
+              "broken": 8,
+              "inReach": 22,
+              "openSlot": 5,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26507,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 20,
+              "broken": 9,
+              "inReach": 13,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 52,
+              "broken": 25,
+              "inReach": 38,
+              "openSlot": 11,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 0,
+              "inReach": 1,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 14,
+              "broken": 2,
+              "inReach": 9,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26508,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 14,
+              "inReach": 24,
+              "openSlot": 7,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 2,
+              "aliveOnInstall": 3,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 103,
+              "broken": 46,
+              "inReach": 80,
+              "openSlot": 20,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 7,
+              "aliveOnInstall": 3,
+              "fired": 7,
+              "hit": 7,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 4,
+              "inReach": 1,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 6,
+              "inReach": 13,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26509,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 29,
+              "broken": 9,
+              "inReach": 19,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 79,
+              "broken": 32,
+              "inReach": 61,
+              "openSlot": 15,
+              "selected": 7,
+              "installed": 7,
+              "fromBreak": 3,
+              "aliveOnInstall": 5,
+              "fired": 7,
+              "hit": 7,
+              "hitOwner": 6,
+              "revenge": 2,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 1,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 17,
+              "broken": 10,
+              "inReach": 14,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26510,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 32,
+              "broken": 11,
+              "inReach": 22,
+              "openSlot": 7,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 3,
+              "aliveOnInstall": 3,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 91,
+              "broken": 41,
+              "inReach": 69,
+              "openSlot": 18,
+              "selected": 9,
+              "installed": 9,
+              "fromBreak": 6,
+              "aliveOnInstall": 2,
+              "fired": 7,
+              "hit": 7,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 2,
+              "inReach": 3,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 25,
+              "broken": 9,
+              "inReach": 16,
+              "openSlot": 6,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26511,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 26,
+              "broken": 12,
+              "inReach": 18,
+              "openSlot": 4,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 92,
+              "broken": 49,
+              "inReach": 69,
+              "openSlot": 20,
+              "selected": 13,
+              "installed": 13,
+              "fromBreak": 8,
+              "aliveOnInstall": 4,
+              "fired": 12,
+              "hit": 12,
+              "hitOwner": 5,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 1,
+              "inReach": 3,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 4,
+              "inReach": 15,
+              "openSlot": 7,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26512,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 33,
+              "broken": 17,
+              "inReach": 24,
+              "openSlot": 6,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 0,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 86,
+              "broken": 38,
+              "inReach": 70,
+              "openSlot": 19,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 7,
+              "aliveOnInstall": 4,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 4,
+              "revenge": 2,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 1,
+              "inReach": 5,
+              "openSlot": 3,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 17,
+              "broken": 4,
+              "inReach": 13,
+              "openSlot": 4,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26513,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 27,
+              "broken": 13,
+              "inReach": 22,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 81,
+              "broken": 36,
+              "inReach": 59,
+              "openSlot": 11,
+              "selected": 9,
+              "installed": 9,
+              "fromBreak": 6,
+              "aliveOnInstall": 4,
+              "fired": 9,
+              "hit": 9,
+              "hitOwner": 5,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 13,
+              "broken": 7,
+              "inReach": 11,
+              "openSlot": 0,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 4,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 10,
+              "inReach": 15,
+              "openSlot": 2,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26514,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 23,
+              "broken": 8,
+              "inReach": 11,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 70,
+              "broken": 31,
+              "inReach": 54,
+              "openSlot": 14,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 3,
+              "aliveOnInstall": 2,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 8,
+              "broken": 4,
+              "inReach": 5,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 15,
+              "broken": 7,
+              "inReach": 12,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26515,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 44,
+              "broken": 14,
+              "inReach": 30,
+              "openSlot": 9,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 132,
+              "broken": 67,
+              "inReach": 98,
+              "openSlot": 36,
+              "selected": 15,
+              "installed": 15,
+              "fromBreak": 6,
+              "aliveOnInstall": 10,
+              "fired": 13,
+              "hit": 13,
+              "hitOwner": 7,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 3,
+              "inReach": 3,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 37,
+              "broken": 9,
+              "inReach": 29,
+              "openSlot": 6,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26516,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 28,
+              "broken": 10,
+              "inReach": 16,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 72,
+              "broken": 32,
+              "inReach": 54,
+              "openSlot": 13,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 8,
+              "aliveOnInstall": 3,
+              "fired": 11,
+              "hit": 11,
+              "hitOwner": 3,
+              "revenge": 2,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 9,
+              "broken": 3,
+              "inReach": 7,
+              "openSlot": 1,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 2,
+              "aliveOnInstall": 3,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 19,
+              "broken": 3,
+              "inReach": 15,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26517,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 17,
+              "inReach": 26,
+              "openSlot": 9,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 105,
+              "broken": 47,
+              "inReach": 87,
+              "openSlot": 27,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 8,
+              "aliveOnInstall": 5,
+              "fired": 9,
+              "hit": 9,
+              "hitOwner": 4,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 3,
+              "inReach": 4,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 31,
+              "broken": 11,
+              "inReach": 26,
+              "openSlot": 4,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26518,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 17,
+              "inReach": 24,
+              "openSlot": 4,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 107,
+              "broken": 43,
+              "inReach": 78,
+              "openSlot": 21,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 2,
+              "aliveOnInstall": 3,
+              "fired": 9,
+              "hit": 8,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 4,
+              "inReach": 4,
+              "openSlot": 0,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 8,
+              "inReach": 15,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26519,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 28,
+              "broken": 7,
+              "inReach": 22,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 87,
+              "broken": 36,
+              "inReach": 70,
+              "openSlot": 9,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 4,
+              "aliveOnInstall": 4,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 3,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 7,
+              "broken": 3,
+              "inReach": 5,
+              "openSlot": 1,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 23,
+              "broken": 11,
+              "inReach": 19,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26520,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 29,
+              "broken": 13,
+              "inReach": 17,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 85,
+              "broken": 38,
+              "inReach": 70,
+              "openSlot": 21,
+              "selected": 14,
+              "installed": 14,
+              "fromBreak": 10,
+              "aliveOnInstall": 6,
+              "fired": 11,
+              "hit": 11,
+              "hitOwner": 7,
+              "revenge": 2,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 3,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 17,
+              "broken": 6,
+              "inReach": 14,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26521,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 27,
+              "broken": 14,
+              "inReach": 19,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 86,
+              "broken": 36,
+              "inReach": 59,
+              "openSlot": 19,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 5,
+              "aliveOnInstall": 6,
+              "fired": 10,
+              "hit": 10,
+              "hitOwner": 7,
+              "revenge": 3,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 3,
+              "inReach": 5,
+              "openSlot": 1,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 24,
+              "broken": 9,
+              "inReach": 20,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": [
+            {
+              "at": 146.65000000000884,
+              "pilot": 3,
+              "victim": 1,
+              "fired": "pulse"
+            }
+          ]
+        }
+      },
+      {
+        "seed": 26522,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 18,
+              "broken": 7,
+              "inReach": 14,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 63,
+              "broken": 31,
+              "inReach": 45,
+              "openSlot": 11,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 4,
+              "inReach": 4,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 11,
+              "broken": 2,
+              "inReach": 9,
+              "openSlot": 2,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26523,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 33,
+              "broken": 13,
+              "inReach": 22,
+              "openSlot": 5,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 107,
+              "broken": 49,
+              "inReach": 85,
+              "openSlot": 18,
+              "selected": 14,
+              "installed": 14,
+              "fromBreak": 8,
+              "aliveOnInstall": 6,
+              "fired": 13,
+              "hit": 13,
+              "hitOwner": 6,
+              "revenge": 2,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 2,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 9,
+              "inReach": 17,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26524,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 33,
+              "broken": 10,
+              "inReach": 27,
+              "openSlot": 6,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 4,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 3,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 99,
+              "broken": 47,
+              "inReach": 79,
+              "openSlot": 21,
+              "selected": 12,
+              "installed": 12,
+              "fromBreak": 10,
+              "aliveOnInstall": 9,
+              "fired": 10,
+              "hit": 10,
+              "hitOwner": 6,
+              "revenge": 3,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 3,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 23,
+              "broken": 10,
+              "inReach": 15,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26525,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 43,
+              "broken": 16,
+              "inReach": 26,
+              "openSlot": 6,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 120,
+              "broken": 57,
+              "inReach": 99,
+              "openSlot": 23,
+              "selected": 13,
+              "installed": 13,
+              "fromBreak": 6,
+              "aliveOnInstall": 7,
+              "fired": 11,
+              "hit": 10,
+              "hitOwner": 4,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 1,
+              "inReach": 1,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 30,
+              "broken": 10,
+              "inReach": 26,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26526,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 26,
+              "broken": 13,
+              "inReach": 17,
+              "openSlot": 3,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 83,
+              "broken": 30,
+              "inReach": 62,
+              "openSlot": 16,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 5,
+              "aliveOnInstall": 2,
+              "fired": 6,
+              "hit": 6,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 10,
+              "broken": 5,
+              "inReach": 9,
+              "openSlot": 2,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 3,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 24,
+              "broken": 10,
+              "inReach": 21,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26527,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 35,
+              "broken": 13,
+              "inReach": 25,
+              "openSlot": 9,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 93,
+              "broken": 47,
+              "inReach": 72,
+              "openSlot": 23,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 4,
+              "aliveOnInstall": 2,
+              "fired": 6,
+              "hit": 6,
+              "hitOwner": 3,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 2,
+              "inReach": 3,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 17,
+              "broken": 8,
+              "inReach": 12,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26528,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 22,
+              "broken": 12,
+              "inReach": 17,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 70,
+              "broken": 27,
+              "inReach": 46,
+              "openSlot": 13,
+              "selected": 9,
+              "installed": 9,
+              "fromBreak": 6,
+              "aliveOnInstall": 4,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 6,
+              "inReach": 3,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 14,
+              "broken": 4,
+              "inReach": 9,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": [
+            {
+              "at": 23.749999999999932,
+              "pilot": 4,
+              "victim": 0,
+              "fired": "pulse"
+            }
+          ]
+        }
+      },
+      {
+        "seed": 26529,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 20,
+              "broken": 7,
+              "inReach": 14,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 78,
+              "broken": 33,
+              "inReach": 61,
+              "openSlot": 11,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 3,
+              "aliveOnInstall": 1,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 2,
+              "inReach": 4,
+              "openSlot": 1,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 16,
+              "broken": 6,
+              "inReach": 13,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26530,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 33,
+              "broken": 16,
+              "inReach": 19,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 99,
+              "broken": 44,
+              "inReach": 68,
+              "openSlot": 17,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 4,
+              "aliveOnInstall": 2,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 4,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 18,
+              "broken": 6,
+              "inReach": 14,
+              "openSlot": 2,
+              "selected": 9,
+              "installed": 9,
+              "fromBreak": 4,
+              "aliveOnInstall": 3,
+              "fired": 8,
+              "hit": 7,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 24,
+              "broken": 8,
+              "inReach": 17,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26531,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 28,
+              "broken": 13,
+              "inReach": 20,
+              "openSlot": 2,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 96,
+              "broken": 42,
+              "inReach": 76,
+              "openSlot": 22,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 6,
+              "aliveOnInstall": 5,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 2,
+              "inReach": 3,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 13,
+              "broken": 8,
+              "inReach": 8,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26532,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 32,
+              "broken": 19,
+              "inReach": 20,
+              "openSlot": 4,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 105,
+              "broken": 46,
+              "inReach": 81,
+              "openSlot": 23,
+              "selected": 7,
+              "installed": 7,
+              "fromBreak": 4,
+              "aliveOnInstall": 4,
+              "fired": 6,
+              "hit": 6,
+              "hitOwner": 5,
+              "revenge": 2,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 2,
+              "inReach": 3,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 33,
+              "broken": 13,
+              "inReach": 29,
+              "openSlot": 10,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 5,
+              "hit": 4,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26533,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 22,
+              "broken": 14,
+              "inReach": 8,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 61,
+              "broken": 30,
+              "inReach": 40,
+              "openSlot": 13,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 4,
+              "aliveOnInstall": 4,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 2,
+              "inReach": 2,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 15,
+              "broken": 6,
+              "inReach": 12,
+              "openSlot": 5,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26534,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 35,
+              "broken": 16,
+              "inReach": 25,
+              "openSlot": 4,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 116,
+              "broken": 48,
+              "inReach": 95,
+              "openSlot": 28,
+              "selected": 17,
+              "installed": 17,
+              "fromBreak": 8,
+              "aliveOnInstall": 8,
+              "fired": 16,
+              "hit": 16,
+              "hitOwner": 8,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 2,
+              "inReach": 4,
+              "openSlot": 1,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 11,
+              "inReach": 16,
+              "openSlot": 4,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": [
+            {
+              "at": 120.6166666666611,
+              "pilot": 3,
+              "victim": 0,
+              "fired": "pulse"
+            }
+          ]
+        }
+      },
+      {
+        "seed": 26535,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 25,
+              "broken": 7,
+              "inReach": 14,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 94,
+              "broken": 40,
+              "inReach": 71,
+              "openSlot": 29,
+              "selected": 17,
+              "installed": 17,
+              "fromBreak": 10,
+              "aliveOnInstall": 6,
+              "fired": 14,
+              "hit": 14,
+              "hitOwner": 6,
+              "revenge": 2,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 2,
+              "inReach": 2,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 24,
+              "broken": 8,
+              "inReach": 22,
+              "openSlot": 4,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": [
+            {
+              "at": 33.54999999999938,
+              "pilot": 3,
+              "victim": 1,
+              "fired": "pulse"
+            }
+          ]
+        }
+      },
+      {
+        "seed": 26536,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 35,
+              "broken": 17,
+              "inReach": 24,
+              "openSlot": 4,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 109,
+              "broken": 43,
+              "inReach": 79,
+              "openSlot": 18,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 5,
+              "aliveOnInstall": 5,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 15,
+              "broken": 6,
+              "inReach": 11,
+              "openSlot": 5,
+              "selected": 7,
+              "installed": 7,
+              "fromBreak": 3,
+              "aliveOnInstall": 4,
+              "fired": 6,
+              "hit": 6,
+              "hitOwner": 3,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 15,
+              "broken": 5,
+              "inReach": 12,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26537,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 35,
+              "broken": 14,
+              "inReach": 23,
+              "openSlot": 8,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 93,
+              "broken": 46,
+              "inReach": 74,
+              "openSlot": 17,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 6,
+              "aliveOnInstall": 3,
+              "fired": 6,
+              "hit": 6,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 2,
+              "inReach": 4,
+              "openSlot": 1,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 5,
+              "inReach": 16,
+              "openSlot": 2,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26538,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 23,
+              "broken": 10,
+              "inReach": 13,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 72,
+              "broken": 36,
+              "inReach": 45,
+              "openSlot": 20,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 5,
+              "aliveOnInstall": 1,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 10,
+              "broken": 3,
+              "inReach": 8,
+              "openSlot": 1,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 11,
+              "broken": 7,
+              "inReach": 6,
+              "openSlot": 3,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": [
+            {
+              "at": 178.78333333336775,
+              "pilot": 0,
+              "victim": 3,
+              "fired": "pulse"
+            }
+          ]
+        }
+      },
+      {
+        "seed": 26539,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 29,
+              "broken": 11,
+              "inReach": 21,
+              "openSlot": 2,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 92,
+              "broken": 44,
+              "inReach": 72,
+              "openSlot": 21,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 4,
+              "aliveOnInstall": 3,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 2,
+              "inReach": 1,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 4,
+              "inReach": 12,
+              "openSlot": 3,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26540,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 24,
+              "broken": 10,
+              "inReach": 13,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 76,
+              "broken": 41,
+              "inReach": 58,
+              "openSlot": 20,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 4,
+              "aliveOnInstall": 3,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 8,
+              "broken": 6,
+              "inReach": 7,
+              "openSlot": 2,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 19,
+              "broken": 8,
+              "inReach": 14,
+              "openSlot": 4,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26541,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 35,
+              "broken": 16,
+              "inReach": 29,
+              "openSlot": 7,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 3,
+              "aliveOnInstall": 4,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 102,
+              "broken": 51,
+              "inReach": 80,
+              "openSlot": 15,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 4,
+              "aliveOnInstall": 5,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 5,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 2,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 19,
+              "broken": 4,
+              "inReach": 14,
+              "openSlot": 5,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26542,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 30,
+              "broken": 16,
+              "inReach": 14,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 84,
+              "broken": 35,
+              "inReach": 66,
+              "openSlot": 19,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 7,
+              "aliveOnInstall": 4,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 2,
+              "inReach": 4,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 13,
+              "broken": 4,
+              "inReach": 10,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26543,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 32,
+              "broken": 11,
+              "inReach": 21,
+              "openSlot": 3,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 102,
+              "broken": 52,
+              "inReach": 71,
+              "openSlot": 23,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 8,
+              "aliveOnInstall": 7,
+              "fired": 9,
+              "hit": 8,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 7,
+              "broken": 3,
+              "inReach": 5,
+              "openSlot": 0,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 17,
+              "broken": 6,
+              "inReach": 12,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26544,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 28,
+              "broken": 9,
+              "inReach": 20,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 89,
+              "broken": 39,
+              "inReach": 69,
+              "openSlot": 12,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 5,
+              "aliveOnInstall": 3,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 1,
+              "inReach": 1,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 30,
+              "broken": 15,
+              "inReach": 21,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26545,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 40,
+              "broken": 20,
+              "inReach": 32,
+              "openSlot": 4,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 119,
+              "broken": 59,
+              "inReach": 99,
+              "openSlot": 33,
+              "selected": 14,
+              "installed": 14,
+              "fromBreak": 11,
+              "aliveOnInstall": 9,
+              "fired": 13,
+              "hit": 13,
+              "hitOwner": 7,
+              "revenge": 2,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 2,
+              "inReach": 4,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 30,
+              "broken": 10,
+              "inReach": 27,
+              "openSlot": 9,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26546,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 40,
+              "broken": 14,
+              "inReach": 26,
+              "openSlot": 11,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 4,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 100,
+              "broken": 45,
+              "inReach": 76,
+              "openSlot": 23,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 5,
+              "aliveOnInstall": 6,
+              "fired": 7,
+              "hit": 7,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 2,
+              "inReach": 4,
+              "openSlot": 2,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 21,
+              "broken": 6,
+              "inReach": 17,
+              "openSlot": 6,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26547,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 29,
+              "broken": 14,
+              "inReach": 19,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 100,
+              "broken": 49,
+              "inReach": 79,
+              "openSlot": 31,
+              "selected": 22,
+              "installed": 22,
+              "fromBreak": 11,
+              "aliveOnInstall": 8,
+              "fired": 20,
+              "hit": 20,
+              "hitOwner": 6,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 2,
+              "inReach": 2,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 16,
+              "broken": 2,
+              "inReach": 11,
+              "openSlot": 3,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26548,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 26,
+              "broken": 13,
+              "inReach": 18,
+              "openSlot": 5,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 2,
+              "aliveOnInstall": 3,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 82,
+              "broken": 42,
+              "inReach": 60,
+              "openSlot": 16,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 5,
+              "aliveOnInstall": 6,
+              "fired": 6,
+              "hit": 6,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 2,
+              "inReach": 5,
+              "openSlot": 3,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 5,
+              "inReach": 14,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26549,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 37,
+              "broken": 16,
+              "inReach": 23,
+              "openSlot": 2,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "gat": {
+              "drops": 113,
+              "broken": 45,
+              "inReach": 87,
+              "openSlot": 22,
+              "selected": 16,
+              "installed": 16,
+              "fromBreak": 6,
+              "aliveOnInstall": 4,
+              "fired": 14,
+              "hit": 13,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 1,
+              "inReach": 3,
+              "openSlot": 1,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 22,
+              "broken": 5,
+              "inReach": 18,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            }
+          },
+          "nonArmEvents": []
+        }
+      }
+    ]
+  },
+  "after": {
+    "total": {
+      "drops": 7328,
+      "broken": 3172,
+      "inReach": 5462,
+      "openSlot": 1266,
+      "selected": 719,
+      "installed": 719,
+      "fromBreak": 348,
+      "aliveOnInstall": 352,
+      "fired": 609,
+      "hit": 566,
+      "hitOwner": 231,
+      "revenge": 60,
+      "reachedAfterEvade": 1614
+    },
+    "weapons": {
+      "shot": {
+        "drops": 1510,
+        "broken": 644,
+        "inReach": 1059,
+        "openSlot": 239,
+        "selected": 105,
+        "installed": 105,
+        "fromBreak": 37,
+        "aliveOnInstall": 61,
+        "fired": 96,
+        "hit": 93,
+        "hitOwner": 36,
+        "revenge": 15,
+        "reachedAfterEvade": 311
+      },
+      "gat": {
+        "drops": 4386,
+        "broken": 1919,
+        "inReach": 3286,
+        "openSlot": 805,
+        "selected": 430,
+        "installed": 430,
+        "fromBreak": 226,
+        "aliveOnInstall": 198,
+        "fired": 372,
+        "hit": 368,
+        "hitOwner": 157,
+        "revenge": 33,
+        "reachedAfterEvade": 996
+      },
+      "rail": {
+        "drops": 301,
+        "broken": 139,
+        "inReach": 229,
+        "openSlot": 39,
+        "selected": 92,
+        "installed": 92,
+        "fromBreak": 43,
+        "aliveOnInstall": 42,
+        "fired": 77,
+        "hit": 70,
+        "hitOwner": 26,
+        "revenge": 5,
+        "reachedAfterEvade": 51
+      },
+      "blade": {
+        "drops": 1131,
+        "broken": 470,
+        "inReach": 888,
+        "openSlot": 183,
+        "selected": 92,
+        "installed": 92,
+        "fromBreak": 42,
+        "aliveOnInstall": 51,
+        "fired": 64,
+        "hit": 35,
+        "hitOwner": 12,
+        "revenge": 7,
+        "reachedAfterEvade": 256
+      }
+    },
+    "rows": [
+      {
+        "seed": 26500,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 13,
+              "inReach": 24,
+              "openSlot": 6,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 8
+            },
+            "gat": {
+              "drops": 88,
+              "broken": 42,
+              "inReach": 69,
+              "openSlot": 12,
+              "selected": 7,
+              "installed": 7,
+              "fromBreak": 3,
+              "aliveOnInstall": 4,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 4,
+              "revenge": 0,
+              "reachedAfterEvade": 28
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 3,
+              "inReach": 4,
+              "openSlot": 0,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            },
+            "blade": {
+              "drops": 24,
+              "broken": 10,
+              "inReach": 20,
+              "openSlot": 3,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 9
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26501,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 10,
+              "inReach": 28,
+              "openSlot": 5,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            },
+            "gat": {
+              "drops": 91,
+              "broken": 36,
+              "inReach": 67,
+              "openSlot": 12,
+              "selected": 9,
+              "installed": 9,
+              "fromBreak": 5,
+              "aliveOnInstall": 5,
+              "fired": 7,
+              "hit": 7,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 17
+            },
+            "rail": {
+              "drops": 7,
+              "broken": 3,
+              "inReach": 6,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            },
+            "blade": {
+              "drops": 24,
+              "broken": 13,
+              "inReach": 19,
+              "openSlot": 4,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26502,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 22,
+              "broken": 11,
+              "inReach": 14,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            },
+            "gat": {
+              "drops": 77,
+              "broken": 29,
+              "inReach": 60,
+              "openSlot": 16,
+              "selected": 12,
+              "installed": 12,
+              "fromBreak": 5,
+              "aliveOnInstall": 2,
+              "fired": 10,
+              "hit": 10,
+              "hitOwner": 5,
+              "revenge": 2,
+              "reachedAfterEvade": 24
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 2,
+              "inReach": 3,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            },
+            "blade": {
+              "drops": 21,
+              "broken": 7,
+              "inReach": 16,
+              "openSlot": 2,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26503,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 38,
+              "broken": 17,
+              "inReach": 30,
+              "openSlot": 11,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 2,
+              "aliveOnInstall": 5,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 14
+            },
+            "gat": {
+              "drops": 92,
+              "broken": 45,
+              "inReach": 74,
+              "openSlot": 22,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 3,
+              "aliveOnInstall": 2,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 23
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 2,
+              "inReach": 1,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 31,
+              "broken": 11,
+              "inReach": 27,
+              "openSlot": 10,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 3,
+              "aliveOnInstall": 5,
+              "fired": 4,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 8
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26504,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 16,
+              "inReach": 23,
+              "openSlot": 4,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            },
+            "gat": {
+              "drops": 102,
+              "broken": 43,
+              "inReach": 74,
+              "openSlot": 16,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 7,
+              "aliveOnInstall": 3,
+              "fired": 6,
+              "hit": 5,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 17
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 1,
+              "inReach": 2,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 26,
+              "broken": 14,
+              "inReach": 18,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26505,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 12,
+              "inReach": 25,
+              "openSlot": 6,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 0,
+              "aliveOnInstall": 2,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            },
+            "gat": {
+              "drops": 87,
+              "broken": 38,
+              "inReach": 66,
+              "openSlot": 12,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 3,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 12
+            },
+            "rail": {
+              "drops": 8,
+              "broken": 3,
+              "inReach": 6,
+              "openSlot": 0,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 24,
+              "broken": 8,
+              "inReach": 17,
+              "openSlot": 3,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 3,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26506,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 26,
+              "broken": 12,
+              "inReach": 19,
+              "openSlot": 5,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            },
+            "gat": {
+              "drops": 76,
+              "broken": 34,
+              "inReach": 64,
+              "openSlot": 14,
+              "selected": 7,
+              "installed": 7,
+              "fromBreak": 5,
+              "aliveOnInstall": 4,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 21
+            },
+            "rail": {
+              "drops": 8,
+              "broken": 4,
+              "inReach": 8,
+              "openSlot": 1,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 4,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 9,
+              "inReach": 15,
+              "openSlot": 3,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26507,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 24,
+              "broken": 14,
+              "inReach": 18,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 5
+            },
+            "gat": {
+              "drops": 83,
+              "broken": 36,
+              "inReach": 60,
+              "openSlot": 19,
+              "selected": 9,
+              "installed": 9,
+              "fromBreak": 5,
+              "aliveOnInstall": 3,
+              "fired": 7,
+              "hit": 7,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 18
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 2,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 27,
+              "broken": 13,
+              "inReach": 23,
+              "openSlot": 4,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 9
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26508,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 28,
+              "broken": 10,
+              "inReach": 19,
+              "openSlot": 7,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 2,
+              "aliveOnInstall": 3,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 5
+            },
+            "gat": {
+              "drops": 59,
+              "broken": 26,
+              "inReach": 48,
+              "openSlot": 20,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 6,
+              "aliveOnInstall": 4,
+              "fired": 9,
+              "hit": 9,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 16
+            },
+            "rail": {
+              "drops": 8,
+              "broken": 3,
+              "inReach": 5,
+              "openSlot": 1,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 10,
+              "broken": 4,
+              "inReach": 9,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 3
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26509,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 13,
+              "inReach": 27,
+              "openSlot": 6,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 11
+            },
+            "gat": {
+              "drops": 106,
+              "broken": 52,
+              "inReach": 75,
+              "openSlot": 17,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 8,
+              "aliveOnInstall": 5,
+              "fired": 9,
+              "hit": 9,
+              "hitOwner": 4,
+              "revenge": 0,
+              "reachedAfterEvade": 28
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 3,
+              "inReach": 5,
+              "openSlot": 1,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 11,
+              "inReach": 16,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26510,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 33,
+              "broken": 14,
+              "inReach": 23,
+              "openSlot": 5,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            },
+            "gat": {
+              "drops": 103,
+              "broken": 58,
+              "inReach": 73,
+              "openSlot": 22,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 6,
+              "aliveOnInstall": 5,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 4,
+              "revenge": 0,
+              "reachedAfterEvade": 20
+            },
+            "rail": {
+              "drops": 11,
+              "broken": 3,
+              "inReach": 11,
+              "openSlot": 4,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 3,
+              "aliveOnInstall": 4,
+              "fired": 5,
+              "hit": 4,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 38,
+              "broken": 14,
+              "inReach": 30,
+              "openSlot": 7,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 4,
+              "aliveOnInstall": 2,
+              "fired": 5,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            }
+          },
+          "nonArmEvents": [
+            {
+              "at": 246.86666666675526,
+              "pilot": 4,
+              "victim": 1,
+              "fired": "pod"
+            }
+          ]
+        }
+      },
+      {
+        "seed": 26511,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 43,
+              "broken": 16,
+              "inReach": 31,
+              "openSlot": 12,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 9
+            },
+            "gat": {
+              "drops": 103,
+              "broken": 49,
+              "inReach": 79,
+              "openSlot": 15,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 22
+            },
+            "rail": {
+              "drops": 9,
+              "broken": 4,
+              "inReach": 9,
+              "openSlot": 3,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 3,
+              "aliveOnInstall": 4,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 4
+            },
+            "blade": {
+              "drops": 25,
+              "broken": 13,
+              "inReach": 21,
+              "openSlot": 5,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 10
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26512,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 25,
+              "broken": 8,
+              "inReach": 17,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            },
+            "gat": {
+              "drops": 77,
+              "broken": 33,
+              "inReach": 58,
+              "openSlot": 16,
+              "selected": 9,
+              "installed": 9,
+              "fromBreak": 5,
+              "aliveOnInstall": 7,
+              "fired": 9,
+              "hit": 9,
+              "hitOwner": 4,
+              "revenge": 1,
+              "reachedAfterEvade": 16
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 6,
+              "inReach": 5,
+              "openSlot": 2,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 3,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 6,
+              "inReach": 14,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26513,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 36,
+              "broken": 18,
+              "inReach": 29,
+              "openSlot": 6,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 8
+            },
+            "gat": {
+              "drops": 104,
+              "broken": 49,
+              "inReach": 72,
+              "openSlot": 19,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 7,
+              "aliveOnInstall": 6,
+              "fired": 9,
+              "hit": 9,
+              "hitOwner": 5,
+              "revenge": 1,
+              "reachedAfterEvade": 15
+            },
+            "rail": {
+              "drops": 11,
+              "broken": 6,
+              "inReach": 8,
+              "openSlot": 1,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 4,
+              "hit": 3,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 25,
+              "broken": 8,
+              "inReach": 21,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26514,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 23,
+              "broken": 9,
+              "inReach": 12,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            },
+            "gat": {
+              "drops": 60,
+              "broken": 35,
+              "inReach": 45,
+              "openSlot": 15,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 9,
+              "aliveOnInstall": 5,
+              "fired": 10,
+              "hit": 9,
+              "hitOwner": 4,
+              "revenge": 1,
+              "reachedAfterEvade": 21
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 1,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 3,
+              "inReach": 14,
+              "openSlot": 4,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26515,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 26,
+              "broken": 13,
+              "inReach": 19,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            },
+            "gat": {
+              "drops": 84,
+              "broken": 28,
+              "inReach": 64,
+              "openSlot": 13,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 4,
+              "aliveOnInstall": 5,
+              "fired": 8,
+              "hit": 7,
+              "hitOwner": 4,
+              "revenge": 2,
+              "reachedAfterEvade": 17
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 1,
+              "inReach": 3,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 21,
+              "broken": 12,
+              "inReach": 18,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 5
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26516,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 36,
+              "broken": 15,
+              "inReach": 25,
+              "openSlot": 5,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 2,
+              "aliveOnInstall": 3,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 8
+            },
+            "gat": {
+              "drops": 111,
+              "broken": 47,
+              "inReach": 83,
+              "openSlot": 23,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 5,
+              "aliveOnInstall": 6,
+              "fired": 10,
+              "hit": 10,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 23
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 2,
+              "inReach": 1,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 27,
+              "broken": 14,
+              "inReach": 23,
+              "openSlot": 4,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 6
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26517,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 17,
+              "broken": 5,
+              "inReach": 10,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            },
+            "gat": {
+              "drops": 62,
+              "broken": 25,
+              "inReach": 41,
+              "openSlot": 8,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 2,
+              "aliveOnInstall": 0,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 13
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 2,
+              "inReach": 3,
+              "openSlot": 0,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 15,
+              "broken": 8,
+              "inReach": 11,
+              "openSlot": 3,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 5
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26518,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 25,
+              "broken": 9,
+              "inReach": 14,
+              "openSlot": 2,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            },
+            "gat": {
+              "drops": 67,
+              "broken": 26,
+              "inReach": 45,
+              "openSlot": 7,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 2,
+              "aliveOnInstall": 3,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 11
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 3,
+              "inReach": 5,
+              "openSlot": 0,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 10,
+              "inReach": 12,
+              "openSlot": 2,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26519,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 27,
+              "broken": 12,
+              "inReach": 20,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 8
+            },
+            "gat": {
+              "drops": 87,
+              "broken": 38,
+              "inReach": 68,
+              "openSlot": 19,
+              "selected": 14,
+              "installed": 14,
+              "fromBreak": 6,
+              "aliveOnInstall": 11,
+              "fired": 12,
+              "hit": 12,
+              "hitOwner": 5,
+              "revenge": 2,
+              "reachedAfterEvade": 27
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 2,
+              "inReach": 3,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 6,
+              "inReach": 16,
+              "openSlot": 4,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 2,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26520,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 29,
+              "broken": 10,
+              "inReach": 19,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            },
+            "gat": {
+              "drops": 83,
+              "broken": 33,
+              "inReach": 61,
+              "openSlot": 17,
+              "selected": 13,
+              "installed": 13,
+              "fromBreak": 7,
+              "aliveOnInstall": 7,
+              "fired": 10,
+              "hit": 10,
+              "hitOwner": 4,
+              "revenge": 0,
+              "reachedAfterEvade": 17
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 2,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 7,
+              "inReach": 17,
+              "openSlot": 4,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26521,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 32,
+              "broken": 15,
+              "inReach": 24,
+              "openSlot": 9,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 9
+            },
+            "gat": {
+              "drops": 92,
+              "broken": 48,
+              "inReach": 70,
+              "openSlot": 19,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 5,
+              "aliveOnInstall": 5,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 18
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 3,
+              "inReach": 3,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            },
+            "blade": {
+              "drops": 24,
+              "broken": 11,
+              "inReach": 13,
+              "openSlot": 4,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26522,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 24,
+              "broken": 8,
+              "inReach": 16,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            },
+            "gat": {
+              "drops": 61,
+              "broken": 24,
+              "inReach": 48,
+              "openSlot": 12,
+              "selected": 7,
+              "installed": 7,
+              "fromBreak": 4,
+              "aliveOnInstall": 3,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 18
+            },
+            "rail": {
+              "drops": 8,
+              "broken": 1,
+              "inReach": 6,
+              "openSlot": 1,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 17,
+              "broken": 7,
+              "inReach": 11,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 1
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26523,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 27,
+              "broken": 15,
+              "inReach": 17,
+              "openSlot": 5,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 3
+            },
+            "gat": {
+              "drops": 79,
+              "broken": 30,
+              "inReach": 61,
+              "openSlot": 14,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 4,
+              "aliveOnInstall": 4,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 20
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 3,
+              "inReach": 3,
+              "openSlot": 1,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 15,
+              "broken": 4,
+              "inReach": 12,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 2
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26524,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 33,
+              "broken": 11,
+              "inReach": 21,
+              "openSlot": 7,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 9
+            },
+            "gat": {
+              "drops": 100,
+              "broken": 46,
+              "inReach": 81,
+              "openSlot": 27,
+              "selected": 9,
+              "installed": 9,
+              "fromBreak": 6,
+              "aliveOnInstall": 3,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 25
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 1,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            },
+            "blade": {
+              "drops": 28,
+              "broken": 12,
+              "inReach": 23,
+              "openSlot": 5,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26525,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 33,
+              "broken": 11,
+              "inReach": 17,
+              "openSlot": 4,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 8
+            },
+            "gat": {
+              "drops": 86,
+              "broken": 40,
+              "inReach": 63,
+              "openSlot": 9,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 5,
+              "aliveOnInstall": 3,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 22
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 1,
+              "inReach": 4,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 11,
+              "inReach": 19,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26526,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 28,
+              "broken": 8,
+              "inReach": 22,
+              "openSlot": 6,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            },
+            "gat": {
+              "drops": 91,
+              "broken": 43,
+              "inReach": 68,
+              "openSlot": 20,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 7,
+              "aliveOnInstall": 5,
+              "fired": 10,
+              "hit": 10,
+              "hitOwner": 4,
+              "revenge": 0,
+              "reachedAfterEvade": 20
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 1,
+              "inReach": 3,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 19,
+              "broken": 8,
+              "inReach": 12,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            }
+          },
+          "nonArmEvents": [
+            {
+              "at": 138.15000000000208,
+              "pilot": 2,
+              "victim": 4,
+              "fired": "pod"
+            }
+          ]
+        }
+      },
+      {
+        "seed": 26527,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 12,
+              "inReach": 22,
+              "openSlot": 5,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 3,
+              "aliveOnInstall": 3,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 3,
+              "revenge": 1,
+              "reachedAfterEvade": 3
+            },
+            "gat": {
+              "drops": 94,
+              "broken": 41,
+              "inReach": 72,
+              "openSlot": 14,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 4,
+              "aliveOnInstall": 6,
+              "fired": 8,
+              "hit": 7,
+              "hitOwner": 5,
+              "revenge": 2,
+              "reachedAfterEvade": 14
+            },
+            "rail": {
+              "drops": 10,
+              "broken": 2,
+              "inReach": 9,
+              "openSlot": 1,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            },
+            "blade": {
+              "drops": 28,
+              "broken": 14,
+              "inReach": 25,
+              "openSlot": 6,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 3,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 8
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26528,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 38,
+              "broken": 21,
+              "inReach": 29,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            },
+            "gat": {
+              "drops": 110,
+              "broken": 45,
+              "inReach": 88,
+              "openSlot": 16,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 4,
+              "aliveOnInstall": 6,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 5,
+              "revenge": 2,
+              "reachedAfterEvade": 28
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 1,
+              "inReach": 1,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 25,
+              "broken": 10,
+              "inReach": 23,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26529,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 25,
+              "broken": 9,
+              "inReach": 17,
+              "openSlot": 2,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            },
+            "gat": {
+              "drops": 90,
+              "broken": 40,
+              "inReach": 64,
+              "openSlot": 12,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 1,
+              "aliveOnInstall": 4,
+              "fired": 6,
+              "hit": 6,
+              "hitOwner": 3,
+              "revenge": 0,
+              "reachedAfterEvade": 17
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 4,
+              "inReach": 5,
+              "openSlot": 1,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            },
+            "blade": {
+              "drops": 20,
+              "broken": 5,
+              "inReach": 18,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26530,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 27,
+              "broken": 18,
+              "inReach": 20,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            },
+            "gat": {
+              "drops": 88,
+              "broken": 36,
+              "inReach": 65,
+              "openSlot": 21,
+              "selected": 12,
+              "installed": 12,
+              "fromBreak": 5,
+              "aliveOnInstall": 4,
+              "fired": 11,
+              "hit": 11,
+              "hitOwner": 2,
+              "revenge": 2,
+              "reachedAfterEvade": 18
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 1,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            },
+            "blade": {
+              "drops": 26,
+              "broken": 10,
+              "inReach": 20,
+              "openSlot": 6,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 10
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26531,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 36,
+              "broken": 14,
+              "inReach": 25,
+              "openSlot": 7,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 3,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 3,
+              "revenge": 2,
+              "reachedAfterEvade": 6
+            },
+            "gat": {
+              "drops": 102,
+              "broken": 51,
+              "inReach": 75,
+              "openSlot": 18,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 7,
+              "aliveOnInstall": 5,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 4,
+              "revenge": 1,
+              "reachedAfterEvade": 25
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 2,
+              "inReach": 2,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 28,
+              "broken": 14,
+              "inReach": 23,
+              "openSlot": 4,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26532,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 23,
+              "broken": 8,
+              "inReach": 16,
+              "openSlot": 4,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 5
+            },
+            "gat": {
+              "drops": 72,
+              "broken": 30,
+              "inReach": 51,
+              "openSlot": 15,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 4,
+              "aliveOnInstall": 3,
+              "fired": 7,
+              "hit": 7,
+              "hitOwner": 3,
+              "revenge": 1,
+              "reachedAfterEvade": 13
+            },
+            "rail": {
+              "drops": 14,
+              "broken": 7,
+              "inReach": 9,
+              "openSlot": 0,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 3,
+              "aliveOnInstall": 5,
+              "fired": 4,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 9,
+              "inReach": 8,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26533,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 22,
+              "broken": 7,
+              "inReach": 17,
+              "openSlot": 6,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 6
+            },
+            "gat": {
+              "drops": 67,
+              "broken": 27,
+              "inReach": 49,
+              "openSlot": 12,
+              "selected": 8,
+              "installed": 8,
+              "fromBreak": 3,
+              "aliveOnInstall": 3,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 3,
+              "revenge": 1,
+              "reachedAfterEvade": 22
+            },
+            "rail": {
+              "drops": 9,
+              "broken": 4,
+              "inReach": 7,
+              "openSlot": 2,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 3,
+              "aliveOnInstall": 2,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 6,
+              "inReach": 16,
+              "openSlot": 6,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26534,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 31,
+              "broken": 11,
+              "inReach": 22,
+              "openSlot": 7,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            },
+            "gat": {
+              "drops": 88,
+              "broken": 40,
+              "inReach": 66,
+              "openSlot": 20,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 4,
+              "aliveOnInstall": 5,
+              "fired": 9,
+              "hit": 9,
+              "hitOwner": 3,
+              "revenge": 1,
+              "reachedAfterEvade": 20
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 1,
+              "inReach": 2,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 28,
+              "broken": 11,
+              "inReach": 21,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 5
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26535,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 30,
+              "broken": 17,
+              "inReach": 20,
+              "openSlot": 7,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 6
+            },
+            "gat": {
+              "drops": 95,
+              "broken": 37,
+              "inReach": 68,
+              "openSlot": 16,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 4,
+              "aliveOnInstall": 3,
+              "fired": 10,
+              "hit": 10,
+              "hitOwner": 3,
+              "revenge": 2,
+              "reachedAfterEvade": 21
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 2,
+              "inReach": 4,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 29,
+              "broken": 6,
+              "inReach": 23,
+              "openSlot": 4,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 8
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26536,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 36,
+              "broken": 17,
+              "inReach": 23,
+              "openSlot": 8,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 3,
+              "aliveOnInstall": 2,
+              "fired": 5,
+              "hit": 4,
+              "hitOwner": 3,
+              "revenge": 1,
+              "reachedAfterEvade": 6
+            },
+            "gat": {
+              "drops": 89,
+              "broken": 42,
+              "inReach": 68,
+              "openSlot": 15,
+              "selected": 9,
+              "installed": 9,
+              "fromBreak": 8,
+              "aliveOnInstall": 4,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 5,
+              "revenge": 0,
+              "reachedAfterEvade": 28
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 3,
+              "inReach": 4,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 9,
+              "inReach": 11,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26537,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 25,
+              "broken": 9,
+              "inReach": 19,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            },
+            "gat": {
+              "drops": 78,
+              "broken": 26,
+              "inReach": 58,
+              "openSlot": 9,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 18
+            },
+            "rail": {
+              "drops": 5,
+              "broken": 3,
+              "inReach": 4,
+              "openSlot": 0,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 23,
+              "broken": 8,
+              "inReach": 16,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26538,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 23,
+              "broken": 12,
+              "inReach": 19,
+              "openSlot": 5,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 8
+            },
+            "gat": {
+              "drops": 57,
+              "broken": 23,
+              "inReach": 47,
+              "openSlot": 9,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 21
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 2,
+              "inReach": 3,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 7,
+              "inReach": 17,
+              "openSlot": 4,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 9
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26539,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 33,
+              "broken": 13,
+              "inReach": 25,
+              "openSlot": 8,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            },
+            "gat": {
+              "drops": 109,
+              "broken": 57,
+              "inReach": 80,
+              "openSlot": 19,
+              "selected": 9,
+              "installed": 9,
+              "fromBreak": 7,
+              "aliveOnInstall": 4,
+              "fired": 9,
+              "hit": 9,
+              "hitOwner": 6,
+              "revenge": 1,
+              "reachedAfterEvade": 25
+            },
+            "rail": {
+              "drops": 9,
+              "broken": 3,
+              "inReach": 5,
+              "openSlot": 0,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 17,
+              "broken": 8,
+              "inReach": 13,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26540,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 29,
+              "broken": 13,
+              "inReach": 22,
+              "openSlot": 4,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 5
+            },
+            "gat": {
+              "drops": 99,
+              "broken": 44,
+              "inReach": 76,
+              "openSlot": 19,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 7,
+              "aliveOnInstall": 4,
+              "fired": 10,
+              "hit": 10,
+              "hitOwner": 5,
+              "revenge": 2,
+              "reachedAfterEvade": 26
+            },
+            "rail": {
+              "drops": 3,
+              "broken": 2,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 7,
+              "inReach": 13,
+              "openSlot": 4,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 3,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26541,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 46,
+              "broken": 24,
+              "inReach": 33,
+              "openSlot": 5,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 3,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            },
+            "gat": {
+              "drops": 118,
+              "broken": 41,
+              "inReach": 85,
+              "openSlot": 17,
+              "selected": 11,
+              "installed": 11,
+              "fromBreak": 4,
+              "aliveOnInstall": 3,
+              "fired": 11,
+              "hit": 11,
+              "hitOwner": 5,
+              "revenge": 2,
+              "reachedAfterEvade": 21
+            },
+            "rail": {
+              "drops": 24,
+              "broken": 10,
+              "inReach": 19,
+              "openSlot": 3,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 3,
+              "aliveOnInstall": 2,
+              "fired": 7,
+              "hit": 7,
+              "hitOwner": 4,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            },
+            "blade": {
+              "drops": 31,
+              "broken": 13,
+              "inReach": 23,
+              "openSlot": 6,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 4,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26542,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 41,
+              "broken": 20,
+              "inReach": 31,
+              "openSlot": 9,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 1,
+              "aliveOnInstall": 3,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 14
+            },
+            "gat": {
+              "drops": 119,
+              "broken": 46,
+              "inReach": 95,
+              "openSlot": 28,
+              "selected": 13,
+              "installed": 13,
+              "fromBreak": 6,
+              "aliveOnInstall": 10,
+              "fired": 13,
+              "hit": 13,
+              "hitOwner": 8,
+              "revenge": 1,
+              "reachedAfterEvade": 30
+            },
+            "rail": {
+              "drops": 8,
+              "broken": 5,
+              "inReach": 8,
+              "openSlot": 2,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 3,
+              "aliveOnInstall": 2,
+              "fired": 5,
+              "hit": 3,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            },
+            "blade": {
+              "drops": 28,
+              "broken": 13,
+              "inReach": 24,
+              "openSlot": 5,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 7
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26543,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 28,
+              "broken": 12,
+              "inReach": 20,
+              "openSlot": 3,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 5
+            },
+            "gat": {
+              "drops": 88,
+              "broken": 38,
+              "inReach": 61,
+              "openSlot": 10,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 3,
+              "aliveOnInstall": 0,
+              "fired": 4,
+              "hit": 4,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 19
+            },
+            "rail": {
+              "drops": 7,
+              "broken": 5,
+              "inReach": 5,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 21,
+              "broken": 9,
+              "inReach": 13,
+              "openSlot": 4,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26544,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 32,
+              "broken": 17,
+              "inReach": 22,
+              "openSlot": 5,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            },
+            "gat": {
+              "drops": 100,
+              "broken": 47,
+              "inReach": 78,
+              "openSlot": 18,
+              "selected": 5,
+              "installed": 5,
+              "fromBreak": 1,
+              "aliveOnInstall": 0,
+              "fired": 5,
+              "hit": 5,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 16
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 1,
+              "inReach": 1,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 30,
+              "broken": 10,
+              "inReach": 26,
+              "openSlot": 9,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 0,
+              "aliveOnInstall": 3,
+              "fired": 2,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 5
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26545,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 18,
+              "inReach": 20,
+              "openSlot": 4,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            },
+            "gat": {
+              "drops": 95,
+              "broken": 39,
+              "inReach": 66,
+              "openSlot": 20,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 6,
+              "hit": 6,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 18
+            },
+            "rail": {
+              "drops": 7,
+              "broken": 4,
+              "inReach": 6,
+              "openSlot": 2,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 27,
+              "broken": 10,
+              "inReach": 20,
+              "openSlot": 6,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26546,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 34,
+              "broken": 13,
+              "inReach": 21,
+              "openSlot": 4,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 3
+            },
+            "gat": {
+              "drops": 89,
+              "broken": 42,
+              "inReach": 68,
+              "openSlot": 18,
+              "selected": 6,
+              "installed": 6,
+              "fromBreak": 5,
+              "aliveOnInstall": 3,
+              "fired": 6,
+              "hit": 6,
+              "hitOwner": 2,
+              "revenge": 0,
+              "reachedAfterEvade": 25
+            },
+            "rail": {
+              "drops": 6,
+              "broken": 2,
+              "inReach": 5,
+              "openSlot": 2,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 1,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 26,
+              "broken": 11,
+              "inReach": 22,
+              "openSlot": 6,
+              "selected": 4,
+              "installed": 4,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 3,
+              "hit": 2,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 9
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26547,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 21,
+              "broken": 10,
+              "inReach": 17,
+              "openSlot": 3,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 5
+            },
+            "gat": {
+              "drops": 69,
+              "broken": 31,
+              "inReach": 49,
+              "openSlot": 10,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 3,
+              "hit": 3,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 12
+            },
+            "rail": {
+              "drops": 2,
+              "broken": 0,
+              "inReach": 2,
+              "openSlot": 0,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 18,
+              "broken": 7,
+              "inReach": 14,
+              "openSlot": 2,
+              "selected": 2,
+              "installed": 2,
+              "fromBreak": 2,
+              "aliveOnInstall": 2,
+              "fired": 2,
+              "hit": 2,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 6
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26548,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 33,
+              "broken": 14,
+              "inReach": 24,
+              "openSlot": 3,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 0,
+              "reachedAfterEvade": 9
+            },
+            "gat": {
+              "drops": 95,
+              "broken": 35,
+              "inReach": 75,
+              "openSlot": 14,
+              "selected": 10,
+              "installed": 10,
+              "fromBreak": 4,
+              "aliveOnInstall": 6,
+              "fired": 8,
+              "hit": 8,
+              "hitOwner": 2,
+              "revenge": 1,
+              "reachedAfterEvade": 21
+            },
+            "rail": {
+              "drops": 4,
+              "broken": 3,
+              "inReach": 3,
+              "openSlot": 2,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 1,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 1
+            },
+            "blade": {
+              "drops": 29,
+              "broken": 14,
+              "inReach": 24,
+              "openSlot": 7,
+              "selected": 3,
+              "installed": 3,
+              "fromBreak": 2,
+              "aliveOnInstall": 3,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 1,
+              "revenge": 1,
+              "reachedAfterEvade": 7
+            }
+          },
+          "nonArmEvents": []
+        }
+      },
+      {
+        "seed": 26549,
+        "recovery": {
+          "stats": {
+            "shot": {
+              "drops": 24,
+              "broken": 10,
+              "inReach": 12,
+              "openSlot": 1,
+              "selected": 0,
+              "installed": 0,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 4
+            },
+            "gat": {
+              "drops": 64,
+              "broken": 28,
+              "inReach": 45,
+              "openSlot": 20,
+              "selected": 15,
+              "installed": 15,
+              "fromBreak": 5,
+              "aliveOnInstall": 7,
+              "fired": 15,
+              "hit": 15,
+              "hitOwner": 9,
+              "revenge": 2,
+              "reachedAfterEvade": 9
+            },
+            "rail": {
+              "drops": 9,
+              "broken": 4,
+              "inReach": 6,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 0,
+              "aliveOnInstall": 0,
+              "fired": 1,
+              "hit": 1,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 0
+            },
+            "blade": {
+              "drops": 10,
+              "broken": 5,
+              "inReach": 8,
+              "openSlot": 1,
+              "selected": 1,
+              "installed": 1,
+              "fromBreak": 1,
+              "aliveOnInstall": 1,
+              "fired": 0,
+              "hit": 0,
+              "hitOwner": 0,
+              "revenge": 0,
+              "reachedAfterEvade": 2
+            }
+          },
+          "nonArmEvents": []
+        }
+      }
+    ]
+  }
+}

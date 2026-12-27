@@ -265,6 +265,29 @@ export class Fx {
     const end = e.end,
       blue = e.gear === "rail" || e.gear === "blade",
       rig = this.v.rigs[e.id];
+    if (e.type === "evade" && e.dir) {
+      const d = e.dir;
+      for (const sign of [-1, 1]) {
+        const q = p(
+          o.x + d.z * sign * 0.82,
+          o.y - 1.37,
+          o.z - d.x * sign * 0.82,
+        );
+        this.get("wave", q, 0.23, 0.83);
+        this.get("smoke", q, 0.46, 0.6, p(-d.x * 3, 0.8, -d.z * 3));
+        for (let k = 0; k < 4; k++) {
+          const at = along(q, p(0, 1, 0), k * 0.36);
+          this.line(
+            at,
+            along(at, d, -1.1 - Math.random() * 0.9),
+            0.042,
+            "beam",
+            0.12,
+          );
+        }
+      }
+      return;
+    }
     if (e.type === "trail" && end) {
       this.line(o, end, 0.18, "missile", 0.034);
       this.get("fire", end, 0.052, 0.57);

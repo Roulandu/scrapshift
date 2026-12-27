@@ -269,10 +269,10 @@ function objective() {
       ? english
         ? "Hold the gold ring. Use " +
           key +
-          " to pick up, charge in either blue relay, then return home. A steal halves the charge."
+          " to pick up, charge in either blue relay, then return home. Steals keep 50% of charge, 70% when down one, 90% when down two."
         : "占住中央黄圈，按 " +
           key +
-          " 夺核。到任一侧蓝圈充能，再送回己方基地。被敌军抢走会损失一半充能。"
+          " 夺核。到任一侧蓝圈充能，再送回己方基地。换队保留 50% 充能，抢夺方落后 1 / 2 分时保留 70% / 90%。"
       : r.detail,
   };
 }
@@ -360,7 +360,7 @@ function guide() {
     [(english ? "MMB" : "中键") + " / " + key("ControlLeft"), "按住精瞄"],
     ["左键", "右臂开火"],
     ["右键", "左臂武器 / 持盾"],
-    [key("ShiftLeft"), "喷射冲刺"],
+    [key("ShiftLeft"), english ? "Dash / Evade" : "冲刺 / 集火急闪"],
     [key("Space"), "跳跃 / 长按飞行"],
     [key("KeyE"), "夺核 / 右臂换装"],
     [key("KeyC"), "安装到左臂"],
@@ -385,10 +385,14 @@ function guide() {
         ? english
           ? " Break the carrier’s pack to drop the core. When prompted, hold " +
             key("Space") +
-            " / A to respawn on the flank."
+            " / A to respawn on the flank. Under crossfire, tap " +
+            key("ShiftLeft") +
+            " / LS to evade, even without jets."
           : " 击断背挂能让携核者掉核。复活时若有拦截提示，按住 " +
             key("Space") +
-            " / A 从侧翼出击。"
+            " / A 从侧翼出击。遭到集火时按 " +
+            key("ShiftLeft") +
+            " / LS 急闪，无需背包。"
         : "") +
       '</p><div class="keys">' +
       guideKeys
@@ -1183,11 +1187,13 @@ document.addEventListener("click", (e) => {
   if (id === "telemetry") {
     recorder.export(
       match,
-      match instanceof LastRun
-        ? match.lane === 1
-          ? "last-run/east"
-          : "last-run/west"
-        : undefined,
+      match instanceof Training && match.crossfire
+        ? "range/crossfire"
+        : match instanceof LastRun
+          ? match.lane === 1
+            ? "last-run/east"
+            : "last-run/west"
+          : undefined,
     );
     return;
   }
@@ -1306,8 +1312,9 @@ window.onkeydown = (e) => {
   if (e.ctrlKey || ["Space", "Tab", "AltLeft", "ControlLeft"].includes(e.code))
     e.preventDefault();
   if (!e.repeat && match instanceof Training) {
-    if (e.code === "KeyG") match.moving = !match.moving;
-    if (e.code === "KeyT") {
+    if (e.code === "KeyG") match.cycle();
+    if (e.code === "KeyT" || e.code === "KeyG") {
+      intent.clear();
       recorder = new Recorder();
       match.resetRange();
       view.reset();

@@ -191,6 +191,15 @@ export class Sound {
       }
       return;
     }
+    if (e.type === "crossfire") {
+      if (!e.id) {
+        this.lowpass = 18000;
+        this.voiceLimit = 96;
+        this.play(1040, 565, 0.08, 0.19);
+        this.play(1040, 565, 0.09, 0.17, 0, false, 0.105);
+      }
+      return;
+    }
     if (["trail", "damage", "pellet", "info", "spawn"].includes(e.type)) return;
     this.voiceLimit = [
       "boom",
@@ -314,6 +323,11 @@ export class Sound {
       case "hit":
         noise(3410, 120, 0.16, 0.31);
         tone(186, 43, 0.17, 0.21);
+        break;
+      case "evade":
+        tone(224, 54, 0.18, 0.37);
+        noise(5000, 260, 0.32, 0.46);
+        this.play(350, 1200, 0.115, 0.18 * v, pan, false, 0.05);
         break;
       case "vent":
       case "dash":

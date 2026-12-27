@@ -104,6 +104,7 @@ export function snapshot(g: Match, round: number) {
     reset: num(g.reset),
     unlock: g.unlock,
     attune: g.attune,
+    linkedTeam: g.linkedTeam,
     loose: num(g.loose),
     sector: g.sector,
     occupation: g.occupation,
@@ -129,6 +130,8 @@ export function snapshot(g: Match, round: number) {
       spool: b.spool,
       immune: num(b.immune),
       forwardSpawn: b.forwardSpawn,
+      evadeUntil: num(b.evadeUntil),
+      evadeEnd: num(b.evadeEnd),
       lastHit: num(b.lastHit),
       f: +b.boost + 2 * +b.focused + 4 * +b.shield,
       kit: b.kit,
@@ -215,6 +218,7 @@ export class Replica {
     g.reset = f.reset;
     g.unlock = f.unlock;
     g.attune = f.attune;
+    g.linkedTeam = team(f.linkedTeam);
     g.loose = f.loose;
     g.core = this.xyz(f.core);
     g.carrier = g.bots[this.remap(f.carrier)] ?? null;
@@ -306,4 +310,4 @@ export class Replica {
   }
 }
 
-export const protocolVersion = 8;
+export const protocolVersion = 9;

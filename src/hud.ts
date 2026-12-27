@@ -1,3 +1,4 @@
+import { tuning } from "./drive";
 import { LastRun } from "./last-run";
 import { Induction } from "./induction";
 import { caption, defaults } from "./bindings";
@@ -38,8 +39,10 @@ export class Hud {
   hit = 0;
   critical = 0;
   defended = false;
-  hurtAngle = 0;
-  hurtTime = -1;
+  threats = new Map<
+    number,
+    { angle: number; time: number; shield: boolean; intensity: number }
+  >();
   reason = "";
   confirm = "";
   confirmed = -1;
@@ -62,9 +65,20 @@ export class Hud {
       this.notice = english ? "Shield overloaded" : "护盾过载";
       this.until = time + 1.35;
     }
+    if (!e.id && (e.type === "spawn" || e.type === "boom"))
+      this.threats.clear();
     if (e.type === "hit" && !e.id && e.dir) {
-      this.hurtTime = time;
-      this.hurtAngle = Math.atan2(e.dir.x, e.dir.z);
+      const id = e.source ?? -1;
+      const old = this.threats.get(id);
+      const amount =
+        (old && time - old.time < 0.15 ? old.intensity : 0) +
+        (e.amount ?? 12) / 65;
+      this.threats.set(id, {
+        angle: Math.atan2(e.dir.x, e.dir.z),
+        time,
+        shield: e.surface === "shield",
+        intensity: Math.min(1, amount),
+      });
     }
     if (e.source === 0 && (e.type === "boom" || e.type === "break")) {
       this.confirm =
@@ -377,15 +391,30 @@ export class Hud {
     c.save();
     c.translate(x, y);
     c.scale(z, z);
-    if (now - this.hurtTime < 0.68) {
-      const angle = this.hurtAngle - v.yaw - Math.PI / 2;
+    for (const [id, threat] of this.threats) {
+      const age = now - threat.time;
+      if (age > 0.75) {
+        this.threats.delete(id);
+        continue;
+      }
+      const angle = threat.angle - v.yaw - Math.PI / 2;
       c.save();
-      c.globalAlpha = clamp((this.hurtTime + 0.68 - now) * 3, 0, 1);
+      c.rotate(angle);
+      c.globalAlpha = clamp((0.75 - age) * 3, 0, 1);
+      c.lineWidth = 3 + threat.intensity * 3;
+      c.lineCap = "round";
+      c.strokeStyle = threat.shield ? blue : red;
+      const r = 82 + Math.max(0, 1 - age * 9) * 6;
       c.beginPath();
-      c.arc(0, 0, 81, angle - 0.37, angle + 0.37);
-      c.lineWidth = 6;
-      c.strokeStyle = red;
+      c.arc(0, 0, r, -0.25, 0.25);
       c.stroke();
+      c.fillStyle = threat.shield ? blue : "#ffb6a2";
+      c.beginPath();
+      c.moveTo(r + 11, 0);
+      c.lineTo(r + 4, -5);
+      c.lineTo(r + 4, 5);
+      c.closePath();
+      c.fill();
       c.restore();
     }
     const gap = 9 + v.spread + (2 * m.speed) / 9 - 5 * v.zoom;
@@ -543,30 +572,79 @@ export class Hud {
         );
       if (this.until > now) text(this.notice, x, 134 * z, 16, gold);
     } else if (g instanceof Training) {
-      panel(x - 205 * z, 20 * z, 410 * z, 67 * z, blue);
+      if (g.crossfire) {
+        const done = g.drillTime > 2.12;
+        const hint = done
+          ? g.volley < 2
+            ? english
+              ? "Volley interrupted"
+              : "齐射被打断"
+            : g.impacts
+              ? (english ? "Hits taken" : "被电磁炮命中") +
+                "  " +
+                g.impacts +
+                " / 2"
+              : g.escaped
+                ? english
+                  ? "Evaded both shots"
+                  : "急闪成功 · 避开双炮"
+                : english
+                  ? "Clean dodge"
+                  : "避开双炮"
+          : g.drillTime < 1.1
+            ? english
+              ? "Watch for the first volley"
+              : "准备 · 等待双靶开火"
+            : g.escaped
+              ? english
+                ? "Evading"
+                : "已急闪 · 观察弹道"
+              : english
+                ? "Leave the marked line of fire"
+                : "离开双炮瞄准线";
+        panel(x - 174 * z, 20 * z, 348 * z, 67 * z, blue);
+        text(
+          english ? "WORKSHOP    /    CROSSFIRE" : "工坊试射　/　集火急闪",
+          x,
+          45 * z,
+          15,
+          blue,
+        );
+        text(hint, x, 72 * z, 17, g.impacts ? red : gold);
+      } else {
+        panel(x - 205 * z, 20 * z, 410 * z, 67 * z, blue);
+        text(
+          "工坊试射　/　" +
+            (g.moving ? "移动靶" : "固定靶") +
+            "　·　不计战绩与回收",
+          x,
+          45 * z,
+          15,
+          blue,
+        );
+        text(
+          "伤害 " +
+            Math.round(g.damage) +
+            "　/　命中 " +
+            g.hits +
+            " / " +
+            g.shots +
+            "　/　拆除 " +
+            g.breaks,
+          x,
+          72 * z,
+          18,
+        );
+      }
       text(
-        "工坊试射　/　" +
-          (g.moving ? "移动靶" : "固定靶") +
-          "　·　不计战绩与回收",
+        english
+          ? "G   Fixed / Moving / Crossfire     T   Reset     B   Workshop"
+          : "G  固定 / 移动 / 集火　　T  重置　　B  返回工坊",
         x,
-        45 * z,
+        114 * z,
         15,
-        blue,
+        "white",
       );
-      text(
-        "伤害 " +
-          Math.round(g.damage) +
-          "　/　命中 " +
-          g.hits +
-          " / " +
-          g.shots +
-          "　/　拆除 " +
-          g.breaks,
-        x,
-        72 * z,
-        18,
-      );
-      text("G 切换靶机　　T 重置试射　　B 返回工坊", x, 114 * z, 16, "white");
     } else {
       panel(x - 147 * z, 20 * z, 294 * z, 56 * z, blue);
       for (let t of [0, 1]) {
@@ -904,6 +982,19 @@ export class Hud {
               : "";
     if (d && g.canTake(m))
       hint += "　/　" + key("KeyV") + (english ? " Core" : " 夺核");
+    if (
+      g.relay &&
+      g.canTake(m) &&
+      g.linkedTeam === 1 &&
+      g.attune > 0 &&
+      !g.ot
+    ) {
+      const retained = Math.floor(100 * g.attune * g.transferShare(0));
+      hint +=
+        (english ? "   ·   Charge after steal " : "　·　夺核后充能 ") +
+        retained +
+        "%";
+    }
     if (hint && !m.dead && !tab) {
       const width = Math.min(w - 18, Math.max(370, hint.length * 16 + 60) * z);
       rect(x - width / 2, h * 0.67, width, 40 * z);
@@ -941,6 +1032,26 @@ export class Hud {
         h - 35 * z,
         13,
       );
+    if (!m.dead && !tab && m.evadeUntil > now && g.carrier !== m) {
+      const label = key("ShiftLeft") + " / LS";
+      const title = english
+        ? "CROSSFIRE   ·   " + label + "   Evade"
+        : "遭到集火   ·   " + label + "   急闪";
+      const bw = Math.min(
+        w - 24,
+        (242 + Math.max(0, label.length - 10) * 9) * z,
+      );
+      const top = y - 151 * z;
+      panel(x - bw / 2, top, bw, 34 * z, blue);
+      text(title, x, top + 22 * z, 15, "#abf4ff");
+      rect(
+        x - bw / 2,
+        top + 32 * z,
+        (bw - 12 * z) * clamp((m.evadeUntil - now) / tuning.evadeWindow, 0, 1),
+        3 * z,
+        blue,
+      );
+    }
     if (m.forwardSpawn && m.immune > 0 && !m.dead && !tab) {
       const width = 174 * z;
       rect(x - width / 2, h * 0.598, width, 4 * z, "#061726db");

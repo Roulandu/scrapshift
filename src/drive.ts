@@ -9,6 +9,11 @@ export const tuning = {
   edge: 0.095,
   ads: 0.16,
   shoulder: 2.03,
+  crossfire: 0.75,
+  evadeWindow: 1.15,
+  evadeCooldown: 6,
+  evadeReacquire: 0.29,
+  evadeReaction: [0.38, 0.21, 0.16, 0.12],
 };
 export function handling(m: Mech) {
   return m.kit.legs === "tank" || m.mass >= 17

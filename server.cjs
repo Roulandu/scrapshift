@@ -4163,6 +4163,7 @@ function snapshot(g2, round) {
     reset: num(g2.reset),
     unlock: g2.unlock,
     attune: g2.attune,
+    linkedTeam: g2.linkedTeam,
     loose: num(g2.loose),
     sector: g2.sector,
     occupation: g2.occupation,
@@ -4188,6 +4189,8 @@ function snapshot(g2, round) {
       spool: b2.spool,
       immune: num(b2.immune),
       forwardSpawn: b2.forwardSpawn,
+      evadeUntil: num(b2.evadeUntil),
+      evadeEnd: num(b2.evadeEnd),
       lastHit: num(b2.lastHit),
       f: +b2.boost + 2 * +b2.focused + 4 * +b2.shield,
       kit: b2.kit,
@@ -4215,7 +4218,7 @@ function snapshot(g2, round) {
   };
 }
 var cpu = ["\u5148\u950B", "\u78D0\u77F3", "\u75BE\u98CE", "\u730E\u96BC", "\u62FE\u8352\u8005", "\u94C1\u536B"];
-var protocolVersion = 8;
+var protocolVersion = 9;
 
 // node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs
 var A = class _A2 {
@@ -12179,7 +12182,12 @@ var tuning = {
   jumpBuffer: 0.14,
   edge: 0.095,
   ads: 0.16,
-  shoulder: 2.03
+  shoulder: 2.03,
+  crossfire: 0.75,
+  evadeWindow: 1.15,
+  evadeCooldown: 6,
+  evadeReacquire: 0.29,
+  evadeReaction: [0.38, 0.21, 0.16, 0.12]
 };
 function handling(m2) {
   return m2.kit.legs === "tank" || m2.mass >= 17 ? tuning.heavy : m2.mass <= 11 ? tuning.light : tuning.medium;
@@ -12337,6 +12345,10 @@ var Mech = class {
   dead = 0;
   immune = 0;
   forwardSpawn = false;
+  evadeUntil = 0;
+  evadeReady = 0;
+  evadeAim;
+  evadeEnd = 0;
   dash = 0;
   dx = 0;
   dz = 0;
@@ -12490,7 +12502,7 @@ var Match = class {
   core = p();
   reset = 0;
   loose = 0;
-  // Dock relay. Either team can finish priming. A change of team halves the stored charge.
+  // Dock relay. A steal retains a visible fraction of the current charge.
   relay = false;
   difficulty = 1;
   unlock = 0;
@@ -12503,6 +12515,12 @@ var Match = class {
       0,
       1 + 2 * Math.max(0, this.score[1 - team] - this.score[team]) - this.usedIntercept[team]
     );
+  }
+  get emergencyEnabled() {
+    return this.relay;
+  }
+  transferShare(team) {
+    return 0.5 + 0.2 * clamp(this.score[1 - team] - this.score[team], 0, 2);
   }
   get priming() {
     return this.relay && this.unlock < 1 && !this.ot;
@@ -12653,7 +12671,7 @@ var Match = class {
     if (m2.cd.use > 0 || m2.dead) return;
     if (!selected && this.canTake(m2)) {
       if (this.relay && this.linkedTeam !== m2.team) {
-        if (this.linkedTeam >= 0) this.attune *= 0.5;
+        if (this.linkedTeam >= 0) this.attune *= this.transferShare(m2.team);
         this.linkedTeam = m2.team;
       }
       this.carrier = m2;
@@ -12817,7 +12835,15 @@ var Match = class {
         surface: guarded ? "shield" : "armor",
         pos: offset(b2.eye, 0, 0, 0.58, 0)
       });
+    if (b2.hp > 0 && this.emergencyEnabled && this.carrier !== b2 && b2.evadeReady <= this.clock && b2.evadeUntil <= this.clock && a2.team !== b2.team && Array.from(b2.assists).some(
+      ([id, t2]) => id !== a2.id && this.bots[id].team !== b2.team && this.clock - t2 <= tuning.crossfire
+    )) {
+      b2.evadeUntil = this.clock + tuning.evadeWindow;
+      b2.evadeReady = this.clock + tuning.evadeCooldown;
+      this.emit("crossfire", b2);
+    }
     if (b2.hp > 0) return;
+    b2.evadeUntil = b2.evadeEnd = 0;
     b2.dead = 5;
     b2.deaths++;
     if (a2 !== b2) a2.kills++;
@@ -12868,13 +12894,21 @@ var Match = class {
       rocket.pos = hit.end;
       if (!hit.target && hit.t >= travel && rocket.left > 1e-3) continue;
       this.missiles.splice(i2, 1);
-      if (hit.target)
-        this.hurt(hit.target, owner, hit.part, guns.pod[0], rocket.stolen);
+      const blast = (victim, part, amount) => {
+        if (victim.dead) return;
+        this.hurt(victim, owner, part, amount, rocket.stolen);
+        if (victim.dead && rocket.stolen && rocket.takenFrom === victim.id)
+          this.emit("counter", owner, "\u593A\u68B0\u53CD\u6740 \xB7 " + names.pod, {
+            gear: "pod",
+            hand: "skill",
+            victim: victim.id
+          });
+      };
+      if (hit.target) blast(hit.target, hit.part, guns.pod[0]);
       for (const b2 of this.bots) {
         if (b2 === hit.target || b2.team === owner.team || length(delta(b2.eye, hit.end)) >= 4)
           continue;
-        if (clear(along(hit.end, dir, -0.05), b2.eye))
-          this.hurt(b2, owner, "body", 23, rocket.stolen);
+        if (clear(along(hit.end, dir, -0.05), b2.eye)) blast(b2, "body", 23);
       }
       this.events.push({
         type: "detonate",
@@ -12925,7 +12959,14 @@ var Match = class {
     const from = m2.takenFrom[hand === "skill" ? "back" : hand];
     const stolen = g2 !== "pulse" && from != null && from >= 0 && this.bots[from]?.team !== m2.team;
     if (g2 === "pod") {
-      this.missiles.push({ pos: origin, dir, owner: m2, left: range, stolen });
+      this.missiles.push({
+        pos: origin,
+        dir,
+        owner: m2,
+        left: range,
+        stolen,
+        takenFrom: from
+      });
       this.events.push({
         type: "launch",
         pos: origin,
@@ -12949,7 +12990,7 @@ var Match = class {
       const connected = !!target && target.immune <= 0;
       if (target) {
         this.hurt(target, m2, part, damage, stolen);
-        if (target.dead && hand !== "skill" && m2.takenFrom[hand] === target.id)
+        if (target.dead && stolen && from === target.id)
           this.emit("counter", m2, "\u593A\u68B0\u53CD\u6740 \xB7 " + names[g2], {
             gear: g2,
             hand,
@@ -13142,6 +13183,20 @@ var Match = class {
       m2.cd.skill = 2;
       this.emit("dash", m2);
     }
+    if (this.carrier === m2) {
+      m2.evadeUntil = m2.evadeEnd = 0;
+    }
+    if (i2.dash && m2.evadeUntil > this.clock) {
+      m2.evadeUntil = 0;
+      m2.evadeAim = { ...m2.pos };
+      m2.evadeEnd = this.clock + tuning.evadeReacquire;
+      const d2 = i2.x || i2.z ? unit(p(i2.x, 0, i2.z)) : this.slipDirection(m2);
+      m2.dx = d2.x;
+      m2.dz = d2.z;
+      m2.dash = 0.21;
+      m2.cd.dash = 0.82;
+      this.emit("evade", m2, void 0, { dir: d2 });
+    }
     const dashCost = (i2.classic ? 15 : handling(m2).cost) + m2.mass;
     if (i2.dash && jet && !m2.cd.dash && m2.energy >= dashCost) {
       m2.dash = 0.21;
@@ -13152,7 +13207,7 @@ var Match = class {
       m2.dz = i2.x || i2.z ? d2.z : Math.cos(i2.yaw);
       this.emit("dash", m2);
     }
-    if (!jet) m2.dash = 0;
+    if (!jet && m2.evadeEnd <= this.clock) m2.dash = 0;
     m2.energy = clamp(
       m2.energy + dt * (m2.boost ? -34 : m2.shield ? -15 : m2.dash ? 0 : 19),
       0,
@@ -13334,6 +13389,34 @@ var Match = class {
     m2.waypoint = navigate(m2.pos, dest);
     m2.nextThink = this.clock + 0.15 + this.random() * 0.09;
   }
+  // An unsteered dodge favors clear footing, cover from recent attackers and sight of the carrier.
+  slipDirection(m2) {
+    let best = -Infinity, dir = p(Math.cos(m2.yaw), 0, -Math.sin(m2.yaw));
+    for (const a2 of [1, -1, 1.5, -1.5, 2]) {
+      const v2 = offset(p(), m2.yaw + a2 * Math.PI / 2, 0, 0, 1);
+      const q2 = along(m2.eye, v2, 5.5);
+      const d2 = wall(
+        p(m2.pos.x, m2.pos.y + 0.12, m2.pos.z),
+        p(v2.x * 5.5, 0, v2.z * 5.5),
+        0.9
+      );
+      let score = Math.min(d2, 1) * 7 - (Math.abs(a2) - 1) * 2;
+      if (Math.abs(q2.x) > 31 || Math.abs(q2.z) > 43) score -= 7;
+      if (this.carrier && this.carrier.team !== m2.team) {
+        score -= distance(q2, this.carrier.pos) * 0.34;
+        if (clear(q2, this.carrier.eye)) score += 1.65;
+      }
+      if (d2 >= 1) {
+        for (const [id, t2] of m2.assists)
+          if (this.clock - t2 <= 1 && !clear(q2, this.bots[id].eye)) score += 4;
+      }
+      if (score > best) {
+        best = score;
+        dir = v2;
+      }
+    }
+    return dir;
+  }
   ai(m2) {
     if (m2.dead) return { ...idle(), boost: true };
     if (m2.nextThink <= this.clock) this.think(m2);
@@ -13362,12 +13445,13 @@ var Match = class {
     if (visible) {
       const miss = ((m2.kit.right === "rail" ? 0.44 : 0.68) + range * 0.023) * [1.58, 1, 0.83, 0.68][this.difficulty], noise = () => miss * (this.random() * 2 - 1);
       const focus = (this.relay ? m2.id % 3 === 2 : m2.id === 2) && b2.kit.right !== "empty" ? 1 : 0;
+      const pack = this.relay && this.carrier === b2 && b2.kit.back !== "empty" && (m2.pos.x - b2.pos.x) * Math.sin(b2.yaw) + (m2.pos.z - b2.pos.z) * Math.cos(b2.yaw) < -0.58 * range;
       i2.aim = offset(
-        b2.pos,
+        b2.evadeAim && b2.evadeEnd > this.clock ? b2.evadeAim : b2.pos,
         b2.yaw,
-        focus + noise(),
-        b2.size * 2.15 + noise(),
-        m2.id === 3 && !this.relay ? -0.7 : 0
+        (pack ? 0 : focus) + noise(),
+        b2.size * (pack ? 2.48 : 2.15) + noise(),
+        pack ? -0.73 : m2.id === 3 && !this.relay ? -0.7 : 0
       );
       const turn = Math.atan2(i2.aim.x - m2.pos.x, i2.aim.z - m2.pos.z) - m2.yaw;
       i2.yaw += clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -0.094, 0.094);
@@ -13384,6 +13468,17 @@ var Match = class {
     } else if (dist > 1) {
       const turn = Math.atan2(dir.x, dir.z) - m2.yaw;
       i2.yaw += clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -0.09, 0.09);
+    }
+    if (m2.forwardSpawn && this.carrier !== m2 && m2.kit.left === "shield" && m2.energy > 14 && m2.lastHit > this.clock - 0.62)
+      i2.left = true;
+    if (m2.evadeUntil > this.clock) {
+      i2.dash = false;
+      if (m2.evadeUntil - this.clock < tuning.evadeWindow - tuning.evadeReaction[this.difficulty]) {
+        const v2 = this.slipDirection(m2);
+        i2.x = v2.x;
+        i2.z = v2.z;
+        i2.dash = true;
+      }
     }
     if (m2.size > 1) {
       i2.use = false;

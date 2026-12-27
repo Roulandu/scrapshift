@@ -453,6 +453,16 @@ export class View {
           0.055,
         );
     }
+    if (e.type === "evade" && e.dir)
+      rig.juke =
+        0.17 *
+        (e.dir.x * Math.cos(rig.root.rotation.y) -
+          e.dir.z * Math.sin(rig.root.rotation.y));
+    if (!e.id && e.type === "evade" && e.dir) {
+      const side = e.dir.x * Math.cos(this.yaw) - e.dir.z * Math.sin(this.yaw);
+      this.rollImpulse = clamp(this.rollImpulse - side * 0.037, -0.055, 0.055);
+      this.shake = Math.max(this.shake, 0.055);
+    }
     if (!e.id && (e.type === "ram" || e.type === "dash")) this.shake = 0.095;
     if (e.type === "spawn") {
       rig.flex.fill(0);
@@ -461,7 +471,7 @@ export class View {
       rig.recoil.fill(0);
       rig.speedV.fill(0);
       rig.travel.fill(0);
-      rig.impactRoll = rig.impactPitch = rig.hit = rig.slashStop = 0;
+      rig.juke = rig.impactRoll = rig.impactPitch = rig.hit = rig.slashStop = 0;
     }
     if (!e.id && e.type === "spawn") {
       this.kick =
@@ -502,7 +512,8 @@ export class View {
       mesh.dispose();
     }
     for (const r of this.rigs) {
-      r.guard =
+      r.juke =
+        r.guard =
         r.walk =
         r.damp =
         r.hit =

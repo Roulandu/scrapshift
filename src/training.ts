@@ -3,6 +3,27 @@ import { p } from "./arena";
 // Run the real combat pipeline without competing for score or duplicating salvage.
 export class Training extends Match {
   moving = false;
+  crossfire = false;
+  drillStart = 0;
+  volley = 0;
+  impacts = 0;
+  escaped = false;
+  aimPoint = p();
+  get drillTime() {
+    return this.clock - this.drillStart;
+  }
+  override get emergencyEnabled() {
+    return this.crossfire;
+  }
+  cycle() {
+    if (this.crossfire) {
+      this.crossfire = false;
+      this.moving = false;
+    } else if (this.moving) {
+      this.moving = false;
+      this.crossfire = true;
+    } else this.moving = true;
+  }
   shots = 0;
   hits = 0;
   breaks = 0;
@@ -21,12 +42,42 @@ export class Training extends Match {
   resetRange() {
     Object.assign(this.player, new Mech(0), { kit: { ...this.startingKit } });
     this.target();
+    this.bots[4].dead = Infinity;
+    this.drillStart = this.clock;
+    this.escaped = false;
+    this.volley = this.impacts = 0;
+    if (this.crossfire) {
+      this.aimPoint = this.player.eye;
+      for (const id of [3, 4]) {
+        const b = this.bots[id];
+        Object.assign(b, new Mech(id), {
+          pos: p(id === 3 ? -4.2 : 4.2, 0, -21),
+          callsign: id === 3 ? "A-01" : "A-02",
+        });
+        b.kit.right = "gat";
+        b.kit.left = "rail";
+        this.emit("spawn", b);
+      }
+    }
     this.shots = this.hits = this.damage = this.breaks = 0;
     this.missiles.length = 0;
     for (const d of [...this.drops]) this.remove(d);
     this.emit("spawn", this.player);
   }
-  override ai(m: Mech) {
+  override ai(m: Mech): Input {
+    if (this.crossfire) {
+      if (m.dead) return idle();
+      const t = this.drillTime;
+      const aim = this.aimPoint;
+      // A single ranging burst, then two charged shots at the last marked location.
+      return {
+        ...idle(),
+        yaw: Math.atan2(aim.x - m.pos.x, aim.z - m.pos.z),
+        aim,
+        right: t >= 1.1 && t < 1.2 && m.kit.right === "gat",
+        left: t >= 1.68 && t < 1.76 && m.kit.left === "rail",
+      };
+    }
     if (m.pos.x > 3.82) this.direction = -1;
     else if (m.pos.x < -1.95) this.direction = 1;
     return {
@@ -39,11 +90,20 @@ export class Training extends Match {
   override tick(i: Input) {
     const first = this.events.length;
     this.time = 300;
+    if (this.crossfire && this.drillTime < 1.1) this.aimPoint = this.player.eye;
     super.tick(i);
-    if (this.boss.dead > 1.6) this.boss.dead = 1.6;
-    if (!this.boss.dead && this.boss.immune > 0) this.target();
+    if (!this.crossfire && this.boss.dead > 1.6) this.boss.dead = 1.6;
+    if (!this.crossfire && !this.boss.dead && this.boss.immune > 0)
+      this.target();
     for (let j = first; j < this.events.length; j++) {
       const e = this.events[j];
+      if (this.crossfire) {
+        if (e.type === "evade" && !e.id) this.escaped = true;
+        if (e.id >= 3 && e.type === "fire" && e.gear === "rail") {
+          this.volley++;
+          if (e.hit) this.impacts++;
+        }
+      }
       if (
         !e.id &&
         (e.type === "fire" || e.type === "pellet" || e.type === "detonate")

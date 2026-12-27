@@ -1,0 +1,4210 @@
+{
+  "after": [
+    {
+      "seed": 26500,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26501,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26502,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26503,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26504,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26505,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26506,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26507,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26508,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26509,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26510,
+      "arms": 1,
+      "missiles": 1,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26511,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26512,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26513,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26514,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26515,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26516,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26517,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26518,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26519,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26520,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26521,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26522,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26523,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26524,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26525,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26526,
+      "arms": 0,
+      "missiles": 1,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26527,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26528,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26529,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26530,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26531,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26532,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26533,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26534,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26535,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26536,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26537,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26538,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26539,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26540,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26541,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26542,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26543,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26544,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26545,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26546,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26547,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26548,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26549,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26550,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26551,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26552,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26553,
+      "arms": 4,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26554,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26555,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26556,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26557,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26558,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26559,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26560,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26561,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26562,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26563,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26564,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26565,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26566,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26567,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26568,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26569,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26570,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26571,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26572,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26573,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26574,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26575,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26576,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26577,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26578,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26579,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26580,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26581,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26582,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26583,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26584,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26585,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26586,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26587,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26588,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26589,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26590,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26591,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26592,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26593,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26594,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26595,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26596,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26597,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26598,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26599,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26600,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26601,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26602,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26603,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26604,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26605,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26606,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26607,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26608,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26609,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26610,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26611,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26612,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26613,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26614,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26615,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26616,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26617,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26618,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26619,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26620,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26621,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26622,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26623,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26624,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26625,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26626,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26627,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26628,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26629,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26630,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26631,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26632,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26633,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26634,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26635,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26636,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26637,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26638,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26639,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26640,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26641,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26642,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26643,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26644,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26645,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26646,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26647,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26648,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26649,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    }
+  ],
+  "before": [
+    {
+      "seed": 26500,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26501,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26502,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26503,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26504,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26505,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26506,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26507,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26508,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26509,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26510,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26511,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26512,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26513,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26514,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26515,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26516,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26517,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26518,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26519,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26520,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26521,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26522,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26523,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26524,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26525,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26526,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26527,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26528,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26529,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26530,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26531,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26532,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26533,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26534,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26535,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26536,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26537,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26538,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26539,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26540,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26541,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26542,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26543,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26544,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26545,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26546,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26547,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26548,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26549,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26550,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26551,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26552,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26553,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26554,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26555,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26556,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26557,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26558,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26559,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26560,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26561,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26562,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26563,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26564,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26565,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26566,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26567,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26568,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26569,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26570,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26571,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26572,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26573,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26574,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26575,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26576,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26577,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26578,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26579,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26580,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26581,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26582,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26583,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26584,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26585,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26586,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26587,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26588,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26589,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26590,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26591,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26592,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26593,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26594,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26595,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26596,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26597,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26598,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26599,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26600,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26601,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26602,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26603,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26604,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26605,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26606,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26607,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26608,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26609,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26610,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26611,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26612,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26613,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26614,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26615,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26616,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26617,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26618,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26619,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26620,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26621,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26622,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26623,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26624,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26625,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26626,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26627,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26628,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26629,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26630,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26631,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26632,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26633,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26634,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26635,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26636,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26637,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26638,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26639,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26640,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26641,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26642,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 26643,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26644,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26645,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26646,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26647,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26648,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 26649,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    }
+  ],
+  "check4": [
+    {
+      "seed": 38800,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38801,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38802,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38803,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38804,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38805,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38806,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38807,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38808,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38809,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38810,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38811,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38812,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38813,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38814,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38815,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38816,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38817,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38818,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38819,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38820,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38821,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38822,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38823,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38824,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38825,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38826,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38827,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38828,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38829,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38830,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38831,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38832,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38833,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38834,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38835,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38836,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38837,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38838,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38839,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38840,
+      "arms": 4,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38841,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38842,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38843,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38844,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38845,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38846,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38847,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38848,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38849,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38850,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38851,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38852,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38853,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38854,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38855,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38856,
+      "arms": 5,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38857,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38858,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38859,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38860,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38861,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38862,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38863,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38864,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38865,
+      "arms": 4,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38866,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38867,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38868,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38869,
+      "arms": 4,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38870,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38871,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38872,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38873,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38874,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38875,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38876,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38877,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38878,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38879,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38880,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38881,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38882,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38883,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38884,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38885,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38886,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38887,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38888,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38889,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38890,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38891,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38892,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38893,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38894,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38895,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38896,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38897,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38898,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38899,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38900,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38901,
+      "arms": 2,
+      "missiles": 1,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38902,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38903,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38904,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38905,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38906,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38907,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38908,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38909,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38910,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38911,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38912,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38913,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38914,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38915,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38916,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38917,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38918,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38919,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38920,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38921,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38922,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38923,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38924,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38925,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38926,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38927,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38928,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38929,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38930,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38931,
+      "arms": 0,
+      "missiles": 1,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38932,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38933,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38934,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38935,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38936,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38937,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 2
+    },
+    {
+      "seed": 38938,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38939,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38940,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38941,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38942,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38943,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38944,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38945,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38946,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38947,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38948,
+      "arms": 4,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38949,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38950,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38951,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 2
+    },
+    {
+      "seed": 38952,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38953,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38954,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38955,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38956,
+      "arms": 4,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38957,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38958,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38959,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38960,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38961,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38962,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38963,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38964,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38965,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38966,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38967,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38968,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38969,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38970,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38971,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38972,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38973,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38974,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38975,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38976,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38977,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38978,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38979,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38980,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38981,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38982,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38983,
+      "arms": 3,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38984,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38985,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38986,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38987,
+      "arms": 2,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38988,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38989,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38990,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38991,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38992,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38993,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38994,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38995,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38996,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38997,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38998,
+      "arms": 0,
+      "missiles": 0,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38999,
+      "arms": 1,
+      "missiles": 0,
+      "legacyPulse": 0
+    }
+  ],
+  "check3": [
+    {
+      "seed": 38800,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38801,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38802,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38803,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38804,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38805,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38806,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38807,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38808,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38809,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38810,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38811,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38812,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38813,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38814,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38815,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38816,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38817,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38818,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38819,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38820,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38821,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38822,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38823,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38824,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38825,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38826,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38827,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38828,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38829,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38830,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38831,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38832,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 2
+    },
+    {
+      "seed": 38833,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38834,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38835,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38836,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38837,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38838,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38839,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38840,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38841,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38842,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38843,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38844,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38845,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38846,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38847,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38848,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38849,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38850,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38851,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38852,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38853,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38854,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38855,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38856,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38857,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38858,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38859,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38860,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38861,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38862,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38863,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38864,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38865,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38866,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38867,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38868,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38869,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38870,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38871,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38872,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38873,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38874,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38875,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38876,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38877,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38878,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38879,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38880,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38881,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38882,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38883,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38884,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38885,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38886,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38887,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38888,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38889,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38890,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38891,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38892,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38893,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38894,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38895,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38896,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38897,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38898,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38899,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38900,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38901,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38902,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38903,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38904,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38905,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38906,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38907,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38908,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38909,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38910,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38911,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38912,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38913,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38914,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38915,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38916,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38917,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38918,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38919,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38920,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38921,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38922,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38923,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38924,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38925,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38926,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38927,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 2
+    },
+    {
+      "seed": 38928,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38929,
+      "arms": 4,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38930,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38931,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38932,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38933,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38934,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38935,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38936,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38937,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38938,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38939,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38940,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38941,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38942,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38943,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38944,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38945,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38946,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38947,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38948,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38949,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38950,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38951,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38952,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38953,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38954,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38955,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38956,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38957,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38958,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38959,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38960,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38961,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38962,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38963,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38964,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38965,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38966,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38967,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38968,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38969,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38970,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38971,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38972,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38973,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38974,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38975,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38976,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38977,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38978,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38979,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38980,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38981,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38982,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38983,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38984,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38985,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38986,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38987,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38988,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38989,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38990,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38991,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38992,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38993,
+      "arms": 2,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38994,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38995,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38996,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 1
+    },
+    {
+      "seed": 38997,
+      "arms": 1,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38998,
+      "arms": 0,
+      "missiles": null,
+      "legacyPulse": 0
+    },
+    {
+      "seed": 38999,
+      "arms": 3,
+      "missiles": null,
+      "legacyPulse": 0
+    }
+  ]
+}

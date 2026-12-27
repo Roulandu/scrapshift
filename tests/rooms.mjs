@@ -3,6 +3,10 @@ import { connect, until, sleep, sockets } from "./room-client.mjs";
 let timer;
 try {
   assert.equal(
+    (await connect("preview3", "", 0, 0, "", 8)).error?.why,
+    "version",
+  );
+  assert.equal(
     (await connect("preview2", "", 0, 0, "", 7)).error?.why,
     "version",
   );
@@ -14,7 +18,7 @@ try {
     (await connect("legacy", "", 0, 0, "", 5)).error?.why,
     "version",
   );
-  console.log("Protocols 5, 6 and 7 explicitly rejected");
+  console.log("Protocols 5, 6, 7 and 8 explicitly rejected");
   const a = await connect("host", "", 1, 0);
   const id = a.room.id;
   const all = [a];

@@ -42,6 +42,10 @@ for (const map of [0, 1, 2, 3]) {
   g.usedIntercept = [0, 2];
   g.winner = 1;
   g.bots[4].forwardSpawn = true;
+  g.bots[4].evadeUntil = 1.15;
+  g.bots[5].evadeEnd = 0.29;
+  g.linkedTeam = 1;
+  g.emit("evade", g.bots[5], undefined, { dir: p(1, 0, 0) });
   g.events.push({
     type: "spawn",
     id: 4,
@@ -76,6 +80,10 @@ for (const map of [0, 1, 2, 3]) {
     assert.deepEqual(game.usedIntercept, flip ? [2, 0] : [0, 2]);
     assert.equal(game.winner, flip ? 0 : 1);
     assert.equal(game.bots[r.remap(4)].forwardSpawn, true);
+    assert.equal(game.bots[r.remap(4)].evadeUntil, 1.15);
+    assert.equal(game.bots[r.remap(5)].evadeEnd, 0.29);
+    assert.equal(game.linkedTeam, flip ? 0 : 1);
+    assert.equal(game.events.find((e) => e.type === "evade")?.dir?.x, s);
     assert.deepEqual(
       game.events.find((e) => e.type === "spawn")?.dir,
       p(s * 0.8, 0, -0.6 * s),
