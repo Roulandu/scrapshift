@@ -41,6 +41,13 @@ for (const map of [0, 1, 2, 3]) {
   g.score = [13, 37];
   g.usedIntercept = [0, 2];
   g.winner = 1;
+  g.bots[4].forwardSpawn = true;
+  g.events.push({
+    type: "spawn",
+    id: 4,
+    pos: g.bots[4].pos,
+    dir: p(0.8, 0, -0.6),
+  });
   g.carrier = g.bots[4];
   g.sector = 1;
   g.occupation = 0;
@@ -68,6 +75,11 @@ for (const map of [0, 1, 2, 3]) {
     assert.equal(game.score[0], flip ? 37 : 13);
     assert.deepEqual(game.usedIntercept, flip ? [2, 0] : [0, 2]);
     assert.equal(game.winner, flip ? 0 : 1);
+    assert.equal(game.bots[r.remap(4)].forwardSpawn, true);
+    assert.deepEqual(
+      game.events.find((e) => e.type === "spawn")?.dir,
+      p(s * 0.8, 0, -0.6 * s),
+    );
     assert.equal(game.occupation, flip ? 1 : 0);
     assert.equal(game.carrier!.id, r.remap(4));
     assert.equal(game.tags[0].pos.x, s * 5);

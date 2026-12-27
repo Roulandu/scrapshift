@@ -78,6 +78,15 @@ for (const team of [0, 1]) {
   }
   g.updateMech(a, { ...idle(), boost: true });
   assert.deepEqual(a.pos, q);
+  const aim = Math.atan2(b.pos.x - a.pos.x, b.pos.z - a.pos.z);
+  assert.ok(Math.abs(a.yaw - aim) < 1e-6 && a.immune > 0 && a.forwardSpawn);
+  const spawn = g.events
+    .filter((e) => e.type === "spawn" && e.id === a.id)
+    .at(-1)!;
+  assert.ok(Math.abs(spawn.dir!.x - Math.sin(aim)) < 1e-6);
+  g.updateMech(a, { ...idle(), yaw: aim, aim: b.eye, right: true });
+  assert.equal(a.immune, 0);
+  a.pos = q;
   assert.equal(g.interceptsLeft(team), 0);
   assert.equal(g.interceptPoint(a), undefined);
   assert.equal(g.events.filter((e) => e.type === "intercept").length, 1);
@@ -85,7 +94,14 @@ for (const team of [0, 1]) {
   const side = team ? -1 : 1;
   g.bots
     .filter((m) => m.team !== team)
-    .forEach((m, i) => (m.pos = p((i - 1) * 12 * side, 0, -11 * side)));
+    .forEach((m, i) => {
+      const [x, z] = [
+        [-12, 8],
+        [11, 8],
+        [-2, -11],
+      ][i];
+      m.pos = p(x * side, 0, z * side);
+    });
   assert.equal(g.interceptPoint(a), undefined);
   a.dead = step;
   g.updateMech(a, { ...idle(), boost: true });

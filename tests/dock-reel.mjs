@@ -1,4 +1,8 @@
-const results = process.env.DRIVE_RESULTS || "comparisons/rally/";
+const duel = process.argv.includes("duel");
+const stem = duel ? "last-run" : "dock-reel";
+const results =
+  process.env.DRIVE_RESULTS ||
+  (duel ? "comparisons/return/" : "comparisons/rally/");
 import { writeFileSync, appendFileSync, renameSync, statSync } from "node:fs";
 import { build } from "vite";
 import { chromium } from "./headless.mjs";
@@ -35,7 +39,10 @@ try {
   );
   mkdirSync(".qa", { recursive: true });
   mkdirSync(results, { recursive: true });
-  const name = ".qa/dock-reel-verified.webm";
+  await p.evaluate((d) => {
+    window.duel = d;
+  }, duel);
+  const name = ".qa/" + stem + "-verified.webm";
   writeFileSync(name, Buffer.alloc(0));
   await p.exposeFunction("saveChunk", (c) =>
     appendFileSync(name, Buffer.from(c, "base64")),
@@ -49,10 +56,11 @@ try {
   const result = await p.evaluate(async () => (await window.reel)());
   assert.deepEqual(errors, []);
   assert.ok(result.events.some((x) => x[1] === "score"));
+  if (duel) assert.deepEqual(result.score, [3, 2]);
   console.log(result);
-  writeFileSync(results + "dock-reel.json", JSON.stringify(result, null, 2));
+  writeFileSync(results + stem + ".json", JSON.stringify(result, null, 2));
   assert.ok(statSync(name).size > 1000000);
-  renameSync(name, results + "dock-reel.webm");
+  renameSync(name, results + stem + ".webm");
 } finally {
   await b.close();
 }

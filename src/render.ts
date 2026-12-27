@@ -318,10 +318,44 @@ export class View {
   config = { lens: 46, chase: 53, dynamic: 1 };
   shoulder = 1;
   sideBlend = 1;
+  // The shoulder transition revolves around the distance under the reticle at key-down.
+  // Store no target reference. Mouse input is additive and a moving target remains free.
+  private pivot?: { radius: number; height: number };
+  swapShoulder(g: Match) {
+    this.pivot = undefined;
+    if (!g.player.dead && this.zoom > 0.45 && this.boom > 0.995) {
+      const v = delta(g.player.pos, this.aim(g).end);
+      const r = Math.hypot(v.x, v.z);
+      if (r >= 5.8 && r < 95 && this.boom > 0.995)
+        this.pivot = { radius: r, height: v.y - 3.32 };
+    }
+    this.shoulder *= -1;
+  }
   relayRings: Mesh[] = [];
   camera(m: Mech, dt = 0) {
+    const lastSide = this.sideBlend;
     this.sideBlend +=
       (this.shoulder - this.sideBlend) * (1 - Math.exp(-dt * 21));
+    if (Math.abs(this.sideBlend - this.shoulder) < 0.001)
+      this.sideBlend = this.shoulder;
+    if (this.pivot && dt > 0) {
+      if (this.boom > 0.995 && !m.dead && this.zoom > 0.15) {
+        const { radius, height } = this.pivot;
+        const prev = lastSide * tuning.shoulder,
+          next = this.sideBlend * tuning.shoulder;
+        this.yaw += Math.asin(prev / radius) - Math.asin(next / radius);
+        const angle = (x: number) =>
+          Math.atan2(height, Math.sqrt(radius * radius - x * x));
+        this.pitch = clamp(this.pitch + angle(next) - angle(prev), -1.15, 0.85);
+      }
+      if (
+        this.boom <= 0.995 ||
+        this.sideBlend === this.shoulder ||
+        m.dead ||
+        this.zoom <= 0.15
+      )
+        this.pivot = undefined;
+    }
     const zoom = this.zoom * this.zoom * (3 - 2 * this.zoom);
     const range = 6.35 + this.config.chase * 0.042;
     const dir = offset(
@@ -333,13 +367,7 @@ export class View {
     );
     const eye = offset(m.pos, 0, 0, 3.32, 0);
     const to = along(
-      offset(
-        eye,
-        this.yaw,
-        this.sideBlend * (tuning.shoulder - 0.165 * zoom),
-        0,
-        0,
-      ),
+      offset(eye, this.yaw, this.sideBlend * tuning.shoulder, 0, 0),
       dir,
       -range + (range - 3.9) * zoom,
     );
@@ -364,6 +392,7 @@ export class View {
       rig.hit = Math.min(1, rig.hit + Math.min(1, (e.amount ?? 16) / 38));
       if (e.dir) rig.impact(e.dir, e.amount ?? 15);
       if (e.surface === "shield") rig.shieldHit = 1;
+      else rig.absorb(e.part, e.amount ?? 15);
     }
     if (e.type === "swap" || e.type === "break") {
       if (e.hand === "left" || e.hand === "right")
@@ -371,6 +400,15 @@ export class View {
       rig.lock = 0.39;
       rig.pending = e.hand || "";
     }
+    // Later shotgun pellets may connect even if the first ray missed.
+    if (
+      e.type === "pellet" &&
+      !e.id &&
+      e.hit &&
+      e.surface === "armor" &&
+      e.gear === "shot"
+    )
+      rig.hold[e.hand === "left" ? 1 : 0] = 0.028;
     if (e.type === "fire" || e.type === "launch") {
       const [power, stiffness, stroke, impulse] = (
         {
@@ -417,6 +455,8 @@ export class View {
     }
     if (!e.id && (e.type === "ram" || e.type === "dash")) this.shake = 0.095;
     if (e.type === "spawn") {
+      rig.flex.fill(0);
+      rig.flexV.fill(0);
       rig.hold.fill(0);
       rig.recoil.fill(0);
       rig.speedV.fill(0);
@@ -434,11 +474,16 @@ export class View {
         this.shake =
         this.footShock =
           0;
-      this.yaw = 0;
+      this.pivot = undefined;
+      this.boom = 1;
+      this.sideBlend = this.shoulder;
+      this.zoom = 0;
+      this.yaw = e.dir ? Math.atan2(e.dir.x, e.dir.z) : 0;
       this.pitch = -0.052;
     }
   }
   reset() {
+    this.pivot = undefined;
     this.yaw = 0;
     this.pitch = -0.052;
     this.kick = this.kickV = this.zoom = this.side = this.spread = 0;
@@ -472,6 +517,8 @@ export class View {
         r.shieldHit =
           0;
       r.old = p();
+      r.flex.fill(0);
+      r.flexV.fill(0);
       r.hold.fill(0);
       r.impactRoll = r.impactPitch = r.slashStop = 0;
       r.spin.fill(0);

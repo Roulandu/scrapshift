@@ -56,6 +56,18 @@ try {
       path: (process.env.DRIVE_RESULTS || "comparisons/") + "range-aim.jpg",
       quality: 95,
     });
+  const anchor = await action("anchor");
+  console.log("ADS pivot deviation, target, part, shoulder", anchor);
+  assert.ok(anchor[0] < 0.005);
+  assert.deepEqual(anchor.slice(1), [3, "right", -1]);
+  if (!gpu)
+    await p.screenshot({
+      path: (process.env.DRIVE_RESULTS || "comparisons/") + "range-left.jpg",
+      quality: 95,
+    });
+  const back = await action("returnShoulder");
+  assert.ok(back[0] === 1 && Math.abs(back[1]) < 0.001);
+  assert.deepEqual(await action("flex"), [true, true, true]);
   const broken = await action("fire");
   console.log("detached", broken);
   assert.deepEqual(broken, ["empty", true, true, true, true]);

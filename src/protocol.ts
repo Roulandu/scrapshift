@@ -128,6 +128,7 @@ export function snapshot(g: Match, round: number) {
       ramWindup: num(b.ramWindup),
       spool: b.spool,
       immune: num(b.immune),
+      forwardSpawn: b.forwardSpawn,
       lastHit: num(b.lastHit),
       f: +b.boost + 2 * +b.focused + 4 * +b.shield,
       kit: b.kit,
@@ -305,4 +306,4 @@ export class Replica {
   }
 }
 
-export const protocolVersion = 7;
+export const protocolVersion = 8;

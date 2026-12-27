@@ -1,3 +1,4 @@
+import { LastRun } from "./last-run";
 import { Induction } from "./induction";
 import { caption, defaults } from "./bindings";
 import { Training } from "./training";
@@ -82,7 +83,9 @@ export class Hud {
       });
     }
     if (e.type === "intercept" && !e.id) {
-      this.notice = english ? "Forward deployment" : "前线拦截 · 已部署";
+      this.notice = english
+        ? "Flank deployed · Attacking ends protection"
+        : "已切入侧翼 · 开火或撞击解除保护";
       this.until = time + 1.2;
     }
     if (e.type === "damage" && e.source === 0 && e.amount) {
@@ -477,23 +480,27 @@ export class Hud {
           }
         c.restore();
         const hint =
-          k === "body" || t.kit[k] === "empty"
-            ? ""
-            : k === "back"
-              ? t === g.carrier && g.relay
-                ? english
-                  ? "Drop core"
-                  : "击落核心"
-                : english
-                  ? "Disable pack"
-                  : "破坏背挂"
-              : k === "legs"
-                ? english
-                  ? "Slow"
-                  : "减速"
-                : english
-                  ? "Disarm"
-                  : "卸武";
+          t.immune > 0
+            ? english
+              ? "Protected"
+              : "重生保护"
+            : k === "body" || t.kit[k] === "empty"
+              ? ""
+              : k === "back"
+                ? t === g.carrier && g.relay
+                  ? english
+                    ? "Drop core"
+                    : "击落核心"
+                  : english
+                    ? "Disable pack"
+                    : "破坏背挂"
+                : k === "legs"
+                  ? english
+                    ? "Slow"
+                    : "减速"
+                  : english
+                    ? "Disarm"
+                    : "卸武";
         const width = (hint ? 260 : 182) * z;
         panel(x - width / 2, y + 43 * z, width, 31 * z, gold);
         text(
@@ -582,7 +589,17 @@ export class Hud {
         "center",
         !g.ot,
       );
-      text(g.rule.name + " · " + scoreHint(g.mode), x, 71 * z, 10, "#c4d6e1");
+      text(
+        g instanceof LastRun
+          ? english
+            ? "DUEL · NEXT POINT WINS"
+            : "单人决胜 · 先得分者胜"
+          : g.rule.name + " · " + scoreHint(g.mode),
+        x,
+        71 * z,
+        10,
+        "#c4d6e1",
+      );
       const ly = (g.mode === 4 || g.mode === 2 ? 151 : 112) * z;
       if (g.mode === 4) {
         panel(x - 197 * z, 82 * z, 394 * z, 43 * z, red);
@@ -924,6 +941,18 @@ export class Hud {
         h - 35 * z,
         13,
       );
+    if (m.forwardSpawn && m.immune > 0 && !m.dead && !tab) {
+      const width = 174 * z;
+      rect(x - width / 2, h * 0.598, width, 4 * z, "#061726db");
+      rect(x - width / 2, h * 0.598, (width * m.immune) / 2, 4 * z, blue);
+      text(
+        english ? "Protection · attack to cancel" : "投送保护 · 攻击解除",
+        x,
+        h * 0.598 - 8 * z,
+        13,
+        blue,
+      );
+    }
     if (m.dead) {
       rect(0, 0, w, h, "#00152b77");
       text("机甲损毁", x, y - 25 * z, 36);
@@ -957,6 +986,14 @@ export class Hud {
           16,
           this.deploying ? blue : gold,
         );
+        text(
+          english
+            ? "Release for base · Firing or ramming ends forward protection"
+            : "松开从基地出发 · 前线投送后开火或撞击会解除保护",
+          x,
+          y + 142 * z,
+          14,
+        );
       }
     }
     if (tab && !(g instanceof Induction)) {
@@ -977,26 +1014,28 @@ export class Hud {
         0,
         "white",
       );
-      g.bots.forEach((b, j) =>
-        list(
-          [
-            b.name,
-            b.human
-              ? english
-                ? "Pilot"
-                : "真人"
-              : b.size > 1
-                ? "首领"
-                : roles[j],
-            "" + b.kills,
-            "" + b.deaths,
-            "" + b.salvage,
-            "" + b.captures,
-          ],
-          j + 1,
-          b.team ? red : blue,
-        ),
-      );
+      g.bots
+        .filter((b) => Number.isFinite(b.dead))
+        .forEach((b, j) =>
+          list(
+            [
+              b.name,
+              b.human
+                ? english
+                  ? "Pilot"
+                  : "真人"
+                : b.size > 1
+                  ? "首领"
+                  : roles[j],
+              "" + b.kills,
+              "" + b.deaths,
+              "" + b.salvage,
+              "" + b.captures,
+            ],
+            j + 1,
+            b.team ? red : blue,
+          ),
+        );
       text(
         slots
           .map(

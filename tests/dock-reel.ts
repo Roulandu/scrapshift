@@ -1,5 +1,7 @@
 // Reproduce the benchmark with the real renderer, HUD and audio. Seat 0 uses normal bot decisions.
 import R from "@dimforge/rapier3d-compat";
+import { LastRun } from "../src/last-run";
+import { duelInput } from "./duel-pilot";
 import { Match, step } from "../src/match";
 import { create } from "../src/render";
 import { Hud } from "../src/hud";
@@ -9,7 +11,16 @@ async function prepare() {
   const world = document.querySelector<HTMLCanvasElement>("#world")!;
   const hud = new Hud(document.querySelector<HTMLCanvasElement>("#hud")!);
   const view = await create(world, false);
-  const g = new Match(840, 0);
+  const g = (window as any).duel
+    ? new LastRun(
+        { right: "gat", left: "shield", back: "jet", legs: "spring" },
+        1,
+      )
+    : new Match(840, 0);
+  if (g instanceof LastRun) {
+    view.yaw = g.player.yaw;
+    view.pitch = -0.052;
+  }
   view.settings(2);
   const sound = new Sound();
   view.draw(g, 0, 0);
@@ -56,7 +67,7 @@ async function prepare() {
           last = t;
           acc += dt;
           while (acc >= step) {
-            g.tick(g.ai(g.player));
+            g.tick(g instanceof LastRun ? duelInput(g) : g.ai(g.player));
             acc -= step;
             for (const e of g.events) {
               if (
@@ -79,14 +90,14 @@ async function prepare() {
           }
           sound.ambience(g.player, true);
           view.yaw = g.player.yaw;
-          view.pitch = -0.11;
+          view.pitch = g instanceof LastRun && g.clock <= 1.55 ? -0.052 : -0.11;
           view.draw(g, dt, 0.35);
           hud.deploying = !!g.player.dead;
           hud.draw(g, view, false);
           c.drawImage(world, 0, 0, out.width, out.height);
           c.drawImage(hud.canvas, 0, 0);
           frames++;
-          if (g.clock >= 90.25) done();
+          if (g instanceof LastRun ? g.winner >= 0 : g.clock >= 90.25) done();
           else requestAnimationFrame(frame);
         } catch (e) {
           reject(e);
@@ -97,7 +108,13 @@ async function prepare() {
     rec.stop();
     await end;
     await saved;
-    const data = { seed: 840, simulationSeconds: g.clock, frames, events };
+    const data = {
+      seed: g instanceof LastRun ? 7403 : 840,
+      score: g.score,
+      simulationSeconds: g.clock,
+      frames,
+      events,
+    };
     g.dispose();
     return data;
   };

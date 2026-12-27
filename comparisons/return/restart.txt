@@ -1,0 +1,13 @@
+Match 1 40 MiB JS heap after GC 78 MiB backing storage 10 s
+Match 2 42 MiB JS heap after GC 79 MiB backing storage 18 s
+Match 3 42 MiB JS heap after GC 76 MiB backing storage 24 s
+Match 4 42 MiB JS heap after GC 77 MiB backing storage 30 s
+Match 5 42 MiB JS heap after GC 82 MiB backing storage 36 s
+Match 6 42 MiB JS heap after GC 76 MiB backing storage 43 s
+Match 7 42 MiB JS heap after GC 78 MiB backing storage 48 s
+Match 8 43 MiB JS heap after GC 79 MiB backing storage 54 s
+Match 9 43 MiB JS heap after GC 78 MiB backing storage 60 s
+Match 10 43 MiB JS heap after GC 77 MiB backing storage 66 s
+Match 11 43 MiB JS heap after GC 77 MiB backing storage 72 s
+Match 12 43 MiB JS heap after GC 78 MiB backing storage 79 s
+PASS 12 complete matches, no page exceptions

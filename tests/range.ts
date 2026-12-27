@@ -183,6 +183,44 @@ async function run() {
         hud.defended && hud.hit > 4,
       ];
     },
+    anchor() {
+      const initial = view.aim(game).end;
+      let error = 0;
+      view.swapShoulder(game);
+      for (let i = 0; i < 24; i++) {
+        frame();
+        const { pos, dir } = view.camera(a);
+        const v = delta(pos, initial);
+        const depth = v.x * dir.x + v.y * dir.y + v.z * dir.z;
+        error = Math.max(
+          error,
+          Math.hypot(
+            v.x - depth * dir.x,
+            v.y - depth * dir.y,
+            v.z - depth * dir.z,
+          ),
+        );
+      }
+      const hit = view.aim(game);
+      return [error, hit.target?.id, hit.part, view.sideBlend];
+    },
+    returnShoulder() {
+      view.swapShoulder(game);
+      draw(24);
+      return [view.sideBlend, view.yaw];
+    },
+    flex() {
+      const r = view.rigs[3];
+      r.absorb("right", 52);
+      r.settle(0.04);
+      const a = [...r.flex];
+      r.settle(1.2);
+      return [
+        a[0] > 0.25,
+        a.slice(1).every((x) => x === 0),
+        r.flex.every((x) => Math.abs(x) < 0.001),
+      ];
+    },
     acquire() {
       const hit = aim();
       frame({ ...idle(), focus: true, aim: hit.end });

@@ -4187,6 +4187,7 @@ function snapshot(g2, round) {
       ramWindup: num(b2.ramWindup),
       spool: b2.spool,
       immune: num(b2.immune),
+      forwardSpawn: b2.forwardSpawn,
       lastHit: num(b2.lastHit),
       f: +b2.boost + 2 * +b2.focused + 4 * +b2.shield,
       kit: b2.kit,
@@ -4214,7 +4215,7 @@ function snapshot(g2, round) {
   };
 }
 var cpu = ["\u5148\u950B", "\u78D0\u77F3", "\u75BE\u98CE", "\u730E\u96BC", "\u62FE\u8352\u8005", "\u94C1\u536B"];
-var protocolVersion = 7;
+var protocolVersion = 8;
 
 // node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs
 var A = class _A2 {
@@ -12335,6 +12336,7 @@ var Mech = class {
   energy = 100;
   dead = 0;
   immune = 0;
+  forwardSpawn = false;
   dash = 0;
   dx = 0;
   dz = 0;
@@ -12907,6 +12909,7 @@ var Match = class {
     if (["empty", "shield"].includes(g2) && hand === "right" && ["empty", "shield"].includes(m2.kit.left))
       g2 = "pulse";
     if (m2.cd[hand] > 0 || !(g2 in guns)) return;
+    if (m2.forwardSpawn) m2.immune = 0;
     const [damage, delay, spread, range, heat, n2] = guns[g2];
     m2.cd[hand] = g2 === "gat" && hand !== "skill" ? delay + 0.066 * (1 - m2.spool[hand]) : delay;
     if (hand !== "skill") {
@@ -12976,7 +12979,14 @@ var Match = class {
     if (!this.relay || !this.interceptsLeft(m2.team) || !carrier || carrier.team === m2.team || this.needsRelay && this.score[m2.team] >= this.score[carrier.team])
       return;
     const side = m2.team ? -1 : 1;
-    const goal = this.needsRelay ? this.closestRelay(carrier.pos) : carrier.pos;
+    const cutting = !this.needsRelay || this.attune >= 0.7;
+    const relay = this.closestRelay(carrier.pos);
+    const gate = base(carrier.team);
+    const goal = cutting ? along(
+      carrier.pos,
+      unit(delta(carrier.pos, gate)),
+      Math.min(9, distance(carrier.pos, gate))
+    ) : relay;
     let best;
     let cost = Infinity;
     for (const [x2, z2] of [
@@ -12985,7 +12995,15 @@ var Match = class {
       [7, -12],
       [-5, -9],
       [10, -16],
-      [-13, -18]
+      [-13, -18],
+      ...cutting ? [
+        [11, 14],
+        [-13, 18],
+        [-6, 20],
+        [3, 12],
+        [16, 17],
+        [-17, 6]
+      ] : []
     ]) {
       const q2 = p(x2 * side, 0, z2 * side);
       if (floor(q2.x, q2.z, 1.1) > 0 || platform(q2.x, q2.z, 1)) continue;
@@ -12993,7 +13011,7 @@ var Match = class {
         (b2) => b2 !== m2 && !b2.dead && (distance(b2.pos, q2) < (b2.team === m2.team ? 3 : 15) || b2.team !== m2.team && distance(b2.pos, q2) < 32 && clear(b2.eye, p(q2.x, 2.5, q2.z)))
       ))
         continue;
-      const rank = distance(q2, goal);
+      const rank = distance(q2, goal) + 0.32 * distance(q2, carrier.pos);
       if (rank < cost) {
         best = q2;
         cost = rank;
@@ -13044,6 +13062,9 @@ var Match = class {
       const point = this.interceptPoint(m2);
       if (point) {
         m2.pos = point;
+        m2.forwardSpawn = true;
+        const target = this.carrier.pos;
+        m2.yaw = Math.atan2(target.x - point.x, target.z - point.z);
         this.usedIntercept[m2.team]++;
         this.emit("intercept", m2);
       }
@@ -13074,7 +13095,12 @@ var Match = class {
           }
         }
     }
-    this.emit("spawn", m2);
+    this.emit(
+      "spawn",
+      m2,
+      void 0,
+      m2.forwardSpawn ? { dir: p(Math.sin(m2.yaw), 0, Math.cos(m2.yaw)) } : {}
+    );
   }
   updateMech(m2, i2) {
     if (m2.dead) {
@@ -13202,6 +13228,7 @@ var Match = class {
       m2.cd.skill = cd;
     }
     if (i2.ram && !m2.cd.ram) {
+      if (m2.forwardSpawn) m2.immune = 0;
       m2.cd.ram = 1.6;
       m2.ramWindup = 0.09;
       this.emit("windup", m2);

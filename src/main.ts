@@ -1,3 +1,4 @@
+import { LastRun } from "./last-run";
 import { Induction } from "./induction";
 import {
   actions,
@@ -782,7 +783,14 @@ function pause() {
       : "") +
       btn("resume", "继续战斗", true) +
       btn("telemetry", english ? "Export local run data" : "导出本局数据") +
-      (match instanceof Training ? btn("garage", "返回工坊") : "") +
+      (match instanceof Training
+        ? btn("garage", "返回工坊")
+        : match instanceof LastRun
+          ? btn(
+              match.lane === 1 ? "run-east" : "run-west",
+              english ? "Restart duel" : "重试决胜局",
+            )
+          : "") +
       btn("settings", "游戏设置") +
       btn("guide", "操作指南") +
       btn("home", "返回主菜单"),
@@ -821,6 +829,78 @@ function result() {
   view.scene.render();
   view.engine.endFrame();
   unlock();
+  if (match instanceof LastRun) {
+    const won = match.winner === 0;
+    const lane = match.lane === 1;
+    const stat = (name: string, v: string) =>
+      '<div class="row">' + name + "<b>" + v + "</b></div>";
+    const tip = won
+      ? english
+        ? "You recovered the core. Try the other flank with the same build."
+        : "核心已回收。换一侧出击，试试不同的拦截路线。"
+      : match.expired
+        ? english
+          ? "Time expired. Return the linked core to the blue base within 90 seconds."
+          : "行动超时。夺核后在蓝圈完成充能，90 秒内送回基地。"
+        : match.firstSteal == null
+          ? english
+            ? "Shoot the pack before R-13 turns. Close the gap and steal the core."
+            : "趁 R-13 没转身，瞄准背挂。核心落地后冲刺接近，优先夺核。"
+          : !match.secured
+            ? english
+              ? "Secure either relay after stealing. A contested relay charges slowly."
+              : "换队后充能会减半。抢核后进入任一充能站，尽量避开争夺。"
+            : english
+              ? "Use cover on the way home. The carrier cannot dash."
+              : "携核时无法冲刺。回程走掩体侧面，避开电磁炮的射线。";
+    modal(
+      "run-result",
+      won
+        ? english
+          ? "Core secured"
+          : "逆转成功"
+        : match.expired
+          ? english
+            ? "Time expired"
+            : "行动超时"
+          : english
+            ? "Core lost"
+            : "拦截失败",
+      "<p>" +
+        tip +
+        "</p>" +
+        stat(
+          english ? "Time / First steal" : "用时 / 首次夺核",
+          match.clock.toFixed(1) +
+            " s　/　" +
+            (match.firstSteal == null
+              ? "—"
+              : match.firstSteal.toFixed(1) + " s"),
+        ) +
+        stat(
+          english ? "Packs shot off / Reversals" : "卸核 / 夺械反杀",
+          recorder.stats.forcedDrops + " / " + recorder.stats.counters,
+        ) +
+        stat(
+          english ? "Kills / Deaths" : "击毁 / 阵亡",
+          match.player.kills + " / " + match.player.deaths,
+        ) +
+        btn(
+          lane ? "run-east" : "run-west",
+          english ? "Retry same lane" : "同路线再战",
+          true,
+        ) +
+        btn(
+          lane ? "run-west" : "run-east",
+          english ? "Switch flank" : "换侧挑战",
+        ) +
+        btn("telemetry", english ? "Export run data" : "导出本局数据") +
+        btn("home", "返回主菜单"),
+      "02　 /　 LAST DELIVERY　 ·　 " + (lane ? "EAST" : "WEST"),
+      false,
+    );
+    return;
+  }
   if (match instanceof Induction) {
     if (match.winner === 0) {
       if (!options.induction) {
@@ -870,6 +950,10 @@ function result() {
               true,
             )
           : btn("deploy-intro", english ? "Retry" : "重新出击", true)) +
+        btn(
+          "run-brief",
+          english ? "02 · Last Delivery" : "02　末班运送 · 决胜局",
+        ) +
         btn("telemetry", english ? "Export local run data" : "导出本局数据") +
         btn("home", "返回主菜单"),
       "01   /   EMERGENCY START",
@@ -936,6 +1020,47 @@ let last = performance.now(),
   acc = 0,
   samples = 0,
   sampleTime = 0;
+async function runBrief() {
+  if (state !== "garage") await launch(false);
+  if (state !== "garage") return;
+  view.angle = 2.44;
+  const kit = active().kit;
+  modal(
+    "brief",
+    english ? "Last Delivery" : "末班运送",
+    '<div class="dispatch"><strong>' +
+      (english
+        ? "SHIPYARD　/　DUEL　·　2–2"
+        : "拆船厂　/　单人决胜　·　2 比 2") +
+      "</strong><p>" +
+      (english
+        ? "R-13 has the core. Shoot its pack or destroy it. Steal with "
+        : "R-13 正在充能。击断背挂或击毁敌机，按 ") +
+      caption(options.bindings.KeyV) +
+      (english
+        ? ", finish linking at either relay and return to the blue base within 90 seconds. Practice only."
+        : " 夺核。到任一蓝色中继站充满后，90 秒内送回蓝色基地。不计战绩与入库。") +
+      '</p><div class="row">' +
+      (english ? "Your loadout" : "当前方案") +
+      "<b>" +
+      tr(names[kit.right]) +
+      " / " +
+      tr(names[kit.left]) +
+      "</b></div></div>" +
+      btn(
+        "run-east",
+        english ? "East · Shotgun cache" : "东侧出击　/　霰弹炮补给",
+        true,
+      ) +
+      btn(
+        "run-west",
+        english ? "West · Blade cache" : "西侧出击　/　激光刀补给",
+      ) +
+      btn("garage", "返回工坊"),
+    "02　 /　 LAST DELIVERY",
+  );
+  overlay.className = "garage briefing";
+}
 async function briefing() {
   await launch(false);
   if (state !== "garage") return;
@@ -959,6 +1084,10 @@ async function briefing() {
       (english ? "Railgun" : "电磁炮") +
       "</b></div></div>" +
       btn("deploy-intro", english ? "Deploy" : "启动机甲", true) +
+      btn(
+        "run-brief",
+        english ? "02 · Last Delivery · Duel" : "02　末班运送 · 决胜局",
+      ) +
       btn("play", english ? "Skip to skirmish" : "跳过教学，直接对战"),
     "FIRST SORTIE   /   01",
   );
@@ -969,6 +1098,7 @@ async function launch(
   practice = false,
   online = false,
   intro = false,
+  lane?: 1 | -1,
 ) {
   if (state === "load") return;
   state = "load";
@@ -977,7 +1107,9 @@ async function launch(
   refresh();
   if (play && !online) lock();
   try {
-    const location = play && !practice && !intro ? options.field : 0;
+    const location = play && !practice && !intro && !lane ? options.field : 0;
+    if (lane)
+      $("#load small").textContent = english ? "Last Delivery" : "末班运送";
     if (intro)
       $("#load small").textContent = english ? "Emergency Start" : "紧急启动";
     if (practice) $("#load small").textContent = tr("工坊试射");
@@ -997,18 +1129,24 @@ async function launch(
     view.sideBlend = 1;
     view.reset();
     match?.dispose();
-    match = intro
-      ? new Induction(options.induction)
-      : practice
-        ? new Training(active().kit)
-        : new Match(undefined, play ? options.mode : 0, { ...active().kit });
+    match = lane
+      ? new LastRun(active().kit, lane)
+      : intro
+        ? new Induction(options.induction)
+        : practice
+          ? new Training(active().kit)
+          : new Match(undefined, play ? options.mode : 0, { ...active().kit });
     if (!online) match.difficulty = options.difficulty;
-    if (play && !practice) {
+    if (match instanceof LastRun) {
+      view.yaw = match.player.yaw;
+      view.pitch = -0.052;
+    }
+    if (play && !practice && !lane) {
       const key = online ? net.id + "/" + net.room?.round : "";
       if (!online || key !== joined) options.shop.match++;
       joined = key;
       save();
-    } else if (!practice) bench = new Bench();
+    } else if (!practice && !lane) bench = new Bench();
     recorder = new Recorder();
     hud = new Hud(hud.canvas);
     hud.canvas.hidden = !play;
@@ -1043,7 +1181,14 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   const id = b.dataset.do!;
   if (id === "telemetry") {
-    recorder.export(match);
+    recorder.export(
+      match,
+      match instanceof LastRun
+        ? match.lane === 1
+          ? "last-run/east"
+          : "last-run/west"
+        : undefined,
+    );
     return;
   }
   sound.start();
@@ -1097,6 +1242,9 @@ document.addEventListener("click", (e) => {
     ).catch(() => {});
   }
   if (id === "induction") void briefing();
+  if (id === "run-brief") void runBrief();
+  if (id === "run-east" || id === "run-west")
+    void launch(true, false, false, false, id === "run-east" ? 1 : -1);
   if (id === "deploy-intro") void launch(true, false, false, true);
   if (id === "practice") void launch(true, true);
   if (id === "play" || id === "garage") void launch(id === "play");
@@ -1348,7 +1496,7 @@ function frame(now: number) {
   stick = next;
   view.yaw += next.yaw;
   view.pitch = clamp(view.pitch + next.pitch, -1.15, 0.85);
-  if (pressed.delete("KeyX")) view.shoulder *= -1;
+  if (pressed.delete("KeyX")) view.swapShoulder(match);
   view.config = options;
   hud.bindings = options.bindings;
   hud.deploying = held.has("Space") || pad.previous.has("Space");

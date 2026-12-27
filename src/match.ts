@@ -95,6 +95,7 @@ export class Mech {
   energy = 100;
   dead = 0;
   immune = 0;
+  forwardSpawn = false;
   dash = 0;
   dx = 0;
   dz = 0;
@@ -797,6 +798,7 @@ export class Match {
     )
       g = "pulse";
     if (m.cd[hand] > 0 || !(g in guns)) return;
+    if (m.forwardSpawn) m.immune = 0;
     const [damage, delay, spread, range, heat, n] =
       guns[g as keyof typeof guns];
     m.cd[hand] =
@@ -885,7 +887,16 @@ export class Match {
     )
       return;
     const side = m.team ? -1 : 1;
-    const goal = this.needsRelay ? this.closestRelay(carrier.pos) : carrier.pos;
+    const cutting = !this.needsRelay || this.attune >= 0.7;
+    const relay = this.closestRelay(carrier.pos);
+    const gate = base(carrier.team);
+    const goal = cutting
+      ? along(
+          carrier.pos,
+          unit(delta(carrier.pos, gate)),
+          Math.min(9, distance(carrier.pos, gate)),
+        )
+      : relay;
     let best: Point | undefined;
     let cost = Infinity;
     for (const [x, z] of [
@@ -895,6 +906,16 @@ export class Match {
       [-5, -9],
       [10, -16],
       [-13, -18],
+      ...(cutting
+        ? [
+            [11, 14],
+            [-13, 18],
+            [-6, 20],
+            [3, 12],
+            [16, 17],
+            [-17, 6],
+          ]
+        : []),
     ]) {
       const q = p(x * side, 0, z * side);
       if (floor(q.x, q.z, 1.1) > 0 || platform(q.x, q.z, 1)) continue;
@@ -910,7 +931,7 @@ export class Match {
         )
       )
         continue;
-      const rank = distance(q, goal);
+      const rank = distance(q, goal) + 0.32 * distance(q, carrier.pos);
       if (rank < cost) {
         best = q;
         cost = rank;
@@ -961,6 +982,9 @@ export class Match {
       const point = this.interceptPoint(m);
       if (point) {
         m.pos = point;
+        m.forwardSpawn = true;
+        const target = this.carrier!.pos;
+        m.yaw = Math.atan2(target.x - point.x, target.z - point.z);
         this.usedIntercept[m.team]++;
         this.emit("intercept", m);
       }
@@ -997,7 +1021,12 @@ export class Match {
           }
         }
     }
-    this.emit("spawn", m);
+    this.emit(
+      "spawn",
+      m,
+      undefined,
+      m.forwardSpawn ? { dir: p(Math.sin(m.yaw), 0, Math.cos(m.yaw)) } : {},
+    );
   }
   updateMech(m: Mech, i: Input) {
     if (m.dead) {
@@ -1155,6 +1184,7 @@ export class Match {
       m.cd.skill = cd;
     }
     if (i.ram && !m.cd.ram) {
+      if (m.forwardSpawn) m.immune = 0;
       m.cd.ram = 1.6;
       m.ramWindup = 0.09;
       this.emit("windup", m);

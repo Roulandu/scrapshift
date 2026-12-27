@@ -1,4 +1,5 @@
 // Each worker owns its Rapier world and arena. No wall-clock or player input enters the replay.
+import { observe } from "./pursuit";
 import R from "@dimforge/rapier3d-compat";
 import { Match } from "../src/match";
 import { selectField, base, distance } from "../src/arena";
@@ -10,6 +11,7 @@ for (
   seed++
 ) {
   const g = new Match(seed, 0);
+  const pursuit = process.env.PURSUIT ? observe(g) : undefined;
   let inserts = 0,
     forced = 0,
     hit = 0,
@@ -57,6 +59,7 @@ for (
     const prev = g.carrier;
     const before = g.needsRelay;
     g.tick(g.ai(g.player));
+    pursuit?.read();
     if (before && !g.needsRelay && g.carrier) lastCharge = g.clock;
     if (prev && prev.dead) passes++;
     for (const e of g.events) {
@@ -100,6 +103,7 @@ for (
   console.log(
     JSON.stringify({
       seed,
+      pursuit: pursuit?.entries,
       inserts,
       forced,
       winner: g.winner,

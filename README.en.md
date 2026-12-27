@@ -1,10 +1,16 @@
-# SCRAPSHIFT 6.0 combat preview 2
+# SCRAPSHIFT 6.0 combat preview 3
 
 Open **SCRAPSHIFT.html** in a desktop browser with hardware acceleration, then use **EN** in the upper right. The single file contains the engine, artwork, fonts, sound logic, physics, and third-party notices. No account or network connection is required. Use a desktop browser window if an embedded view restricts mouse capture.
 
-[First sortie](comparisons/rally/first-sortie.webm) · [Before and after](comparisons/rally/index.html) · [Performance data](comparisons/rally/webgl-performance.json)
+[Last Delivery](comparisons/return/last-run.webm) · [First sortie](comparisons/return/first-sortie.webm) · [Paired matches](comparisons/return/index.html) · [Performance data](comparisons/return/webgl-performance.json)
 
 Choose **First sortie** for the guided encounter. Dash to the marker, shoot R-13, then use your backup pulse gun on the marked shoulder. Mount the dropped railgun with E, hold fire on the torso, then extract at the blue ring. Your first win grants a unique recovery record. Adjust bindings, camera distance, field of view and handling in Settings. The classic movement option is offline only. Esc opens local run export.
+
+## Last Delivery
+
+Choose **First sortie** or **Replay sortie** and open **02 · Last Delivery · Duel**. Start tied 2–2 with your own loadout against a live AI carrier. East has a shotgun cache, west a blade. Aim at the pack with Ctrl, shoot it off and press V nearby to steal the core. Finish charging at either blue relay and return home within 90 seconds. You can retry or switch lanes. This drill gives no persistent trophies or match credit.
+
+Press X while aiming to pivot around the point under the crosshair. Keep tracking moving targets manually. Close cover takes priority over the pivot. A forward deployment turns you toward the carrier. Firing, swinging a blade or ramming cancels forward protection.
 
 ## Intercept a delivery
 
@@ -37,7 +43,7 @@ In Core Run, return the gold core to your blue base three times to win. At the d
 
 ## Multiplayer
 
-Use protocol 7 on all devices. Run `node server.cjs` in the extracted server bundle, or double-click Start-Server.cmd on Windows. Open [the game](http://127.0.0.1:5180/) and choose **EN → Multiplayer → Create private room → Copy invite**. Friends on the same network can open the invite directly. Choose a vacant AI slot to switch teams. Four competitive modes support up to six pilots. The boss hunt supports three co-op pilots. AI fills empty seats and takes over on disconnect. Seats are held for 18 seconds for reconnects. Esc opens a menu while the match continues. See [hosting](SERVER.md) for internet play. This release does not include public hosting.
+Use protocol 8 on all devices. Run `node server.cjs` in the extracted server bundle, or double-click Start-Server.cmd on Windows. Open [the game](http://127.0.0.1:5180/) and choose **EN → Multiplayer → Create private room → Copy invite**. Friends on the same network can open the invite directly. Choose a vacant AI slot to switch teams. Four competitive modes support up to six pilots. The boss hunt supports three co-op pilots. AI fills empty seats and takes over on disconnect. Seats are held for 18 seconds for reconnects. Esc opens a menu while the match continues. See [hosting](SERVER.md) for internet play. This release does not include public hosting.
 
 From source, run `npm ci`, `npm run release`, then `npm start`. Run `npm run test:online` with the server running for multi-client checks.
 

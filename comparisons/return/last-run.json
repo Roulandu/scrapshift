@@ -1,0 +1,41 @@
+{
+  "seed": 7403,
+  "score": [
+    3,
+    2
+  ],
+  "simulationSeconds": 14.56666666666697,
+  "frames": 1029,
+  "events": [
+    [
+      0.52,
+      "take",
+      3,
+      null
+    ],
+    [
+      1.78,
+      "take",
+      3,
+      null
+    ],
+    [
+      3.27,
+      "take",
+      3,
+      null
+    ],
+    [
+      3.28,
+      "take",
+      0,
+      null
+    ],
+    [
+      14.57,
+      "score",
+      0,
+      null
+    ]
+  ]
+}

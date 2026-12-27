@@ -1,6 +1,6 @@
-# 拆机狂潮 · SCRAPSHIFT 6.0 战斗预览二
+# 拆机狂潮 · SCRAPSHIFT 6.0 战斗预览三
 
-[English quick start](README.en.md) · [战斗复盘与实机录像](comparisons/rally/index.html) · [预览一](comparisons/drive/index.html) · [开发路线与待办](DEVELOPMENT.md) · [匿名试玩表](PLAYTEST.html) · [测试报告](TEST-RESULTS.md)
+[English quick start](README.en.md) · [决胜局与逐局对照](comparisons/return/index.html) · [预览二](comparisons/rally/index.html) · [预览一](comparisons/drive/index.html) · [开发路线与待办](DEVELOPMENT.md) · [匿名试玩表](PLAYTEST.html) · [测试报告](TEST-RESULTS.md)
 
 双击项目根目录中的 `SCRAPSHIFT.html` 即可在电脑浏览器里离线游玩，推荐使用启用硬件加速的 Chrome 或 Edge。若内嵌浏览器无法锁定鼠标，请用独立浏览器打开。[初版与 5.0 同机位对照](comparisons/index.html?from=before) 可切换各历史版本。主菜单是原创生成插画，车库和对局使用程序化 3D 模型。
 
@@ -9,6 +9,12 @@
 主菜单点「紧急启动」→「启动机甲」。本次使用配发的 M-07，保留原工坊方案。先冲刺到标记，用加特林击中 R-13。右臂被击毁后，按住 Ctrl，用左键应急脉冲打断标出的炮臂。靠近掉落物，按 E 安装电磁炮，瞄准胸口按住左键。最后回到蓝色撤离圈。首胜可将带来源的电磁炮带回工坊，重玩不重复入库。想自己摸索可直接选「开始战斗」。
 
 在游戏设置里可改键、调横纵灵敏度、镜距、视野和动态视野，离线可以切换「惯性驾驶」与「经典 5.0」。经典选项只对照移动手感。按 Esc 可导出本局数据，包含移动轨迹、按键到渲染的时间样本及战斗事件。数据留在本机，试玩问卷另行保存。
+
+## 末班运送 · 单人决胜局
+
+「紧急启动」或「重温首战」→「02　末班运送 · 决胜局」。也可以从首战结算进入。带着当前工坊方案从 2 比 2 开始。东侧有霰弹炮，西侧有激光刀。对手 R-13 正带核充能，放任它约 11 秒就会失分。先按住 Ctrl 瞄背挂，击断后靠近按 V 夺核，去任一蓝色中继站充满，再送回蓝色基地。你也可以击毁它、抢装或绕路。90 秒内没有送回即失败，可在结算重试或换路线。练习不计入战绩，不发放收藏。
+
+精瞄时按 X 换肩，镜头会尽量保持当前瞄准距离上的落点。贴墙时优先避障，移动目标需要自己跟枪。前线复活会朝向携核者，开火、挥刀或撞击会提前结束投送保护。若侧翼很危险，可以松开跳跃键从基地出发。
 
 ## 潮汐拆船厂 · 能源争夺
 
@@ -20,7 +26,7 @@
 
 ## 多人联机
 
-本版使用协议 7。请从同一版服务进入，旧版客户端不能加入。单文件离线版独立运行。
+本版使用协议 8。请从同一版服务进入，旧版客户端不能加入。单文件离线版独立运行。
 
 下载联机服务包的主机可直接运行 `node server.cjs` 或双击 `Start-Server.cmd`。从源码启动时先执行 `npm ci` 和 `npm run release`。打开 [联机版](http://127.0.0.1:5180/)，选择「多人联机 → 创建好友房间 → 复制邀请链接」，将链接发给同一网络的朋友。点击空位换队，房主选地图与规则后开始。支持六人对抗或三人围猎，人数不足自动补 AI，支持中途加入、断线重连及移交房主。异地朋友需要双方都可以访问的服务，详见 [服务说明](SERVER.md)。
 
@@ -122,6 +128,8 @@ M-07「浪涌」采用宽肩、内嵌头盔与斜切胸甲，新增独立机械�
 - `node tests/performance.mjs` 和 `node tests/performance.mjs gpu` 依次测试两条渲染路径，各测 60 秒以上，记录默认保存到 `comparisons`。可用环境变量 `PERF_GAME` 指向对照版 HTML，`PERF_PREFIX` 改变文件名前缀，`PERF_BUILD` 写入构建标签，`DRIVE_RESULTS` 指向以斜线结尾的现有输出目录。浏览器以 1920 × 1080 运行，并拦截外部 HTTP 请求。
 - `node scripts/rally.mjs .qa/current.json 4200 150 5` 用五个进程重跑验证 A，验证 B 用 10000 和 200。末尾加 `--previous` 从本机 Git 标签 v6.0.0-preview.1 读取旧版源文件，源码包不含 Git 历史。使用 `node scripts/rally-data.mjs` 重建离线复盘数据，`node tests/rally-page.mjs` 校验链接、筛选、视频和手机宽度。
 - `node tests/drive-compare.mjs` 复拍当前版本，旧版需将 5.0 单文件放到 `.qa/v5.html` 后加参数 `old`。
+- 在 PowerShell 设置 `$env:PURSUIT="1"` 后，用 `node scripts/rally.mjs .qa/after.json 13000 150 5` 验证本版，加 `--p2` 并换用另一输出文件对照本地标签 v6.0.0-preview.2。调校组用 830 和 100。用 `node scripts/return-data.mjs` 从归档数据重建复盘页数据，再用 `node tests/return-page.mjs` 验证。
+- 先设置 `$env:DRIVE_RESULTS="comparisons/return/"` 或指定其他已有目录，执行 `node tests/run-ui.mjs` 复测两路开局和结算，`node tests/dock-reel.mjs duel` 录制东侧决胜，`node tests/sortie.mjs` 录制教学。
 - `npm run pace --silent -- 100` 复测 100 局。更新三组 JSON 后用 `node scripts/pace-view.mjs` 校验同组样本并生成离线分布图数据。浏览器下用 `node tests/input-export.mjs` 验证手柄模拟与导出，`node tests/preview.mjs` 验证对照页和匿名表。
 - `node tests/sortie.mjs` 用浏览器模拟键鼠通关并重新录制紧急启动，`node tests/dock-reel.mjs` 录制 90 秒 AI 对战。两者都会覆盖对应录像。
 - `node tests/fields.mjs all` 依次部署全部组合，附加 `gpu` 切换后端。无参数运行会拍摄精选地图画面和部署页。

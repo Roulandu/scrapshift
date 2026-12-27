@@ -16,7 +16,7 @@ async function connect(
   map = 0,
   mode = 0,
   token = "",
-  version = 7,
+  version = 8,
 ) {
   const w = new WebSocket(
     base.replace("http", "ws").replace(/\/$/, "") + "/match",

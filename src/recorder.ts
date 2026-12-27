@@ -100,10 +100,11 @@ export class Recorder {
         reason: e.type === "boom" ? e.text : undefined,
       });
   }
-  export(g: Match) {
+  export(g: Match, scenario?: string) {
     const payload = {
       format: "scrapshift/telemetry/1",
       mode: g.mode,
+      scenario,
       duration: g.clock,
       score: g.score,
       stats: this.stats,

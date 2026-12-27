@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>末班运送 · 拆机狂潮 6.0 预览三</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #09141e;
+      color: #eaf4fb;
+      font:
+        16px/1.65 "Microsoft Yahei",
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main,
+    nav {
+      width: min(1120px, 91%);
+      margin: auto;
+    }
+    nav,
+    header,
+    .row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    nav {
+      padding: 22px 0;
+      border-bottom: 1px solid #2d4051;
+    }
+    a {
+      color: #81d6ff;
+      text-underline-offset: 4px;
+    }
+    nav b,
+    small {
+      color: #ffac59;
+      font:
+        700 14px/1.4 Consolas,
+        monospace;
+      letter-spacing: 0.12em;
+    }
+    .cta {
+      background: #ff8727;
+      color: #09141e;
+      font-weight: bold;
+      padding: 10px 22px;
+      text-decoration: none;
+    }
+    header {
+      padding: 48px 0 20px;
+      align-items: start;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0 0 14px;
+    }
+    h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.3;
+      letter-spacing: 0.035em;
+    }
+    h2 {
+      font-size: clamp(24px, 3vw, 34px);
+    }
+    p,
+    figcaption,
+    footer {
+      color: #adc2d3;
+    }
+    header article {
+      flex: 1 1 305px;
+    }
+    header figure {
+      flex: 1.75 1 440px;
+    }
+    figure {
+      margin: 0;
+      min-width: 0;
+    }
+    video,
+    img {
+      display: block;
+      width: 100%;
+      background: #01080f;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    section {
+      padding: 34px 0;
+      border-top: 1px solid #334956;
+      margin-top: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    select,
+    button {
+      font: inherit;
+      color: #edf4ff;
+      background: #152c3f;
+      border: 1px solid #466278;
+      padding: 8px;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      border-color: #ff983c;
+      color: #ffb16d;
+    }
+    button:hover,
+    select:hover {
+      background: #26445c;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+    }
+    td,
+    th {
+      padding: 8px;
+      text-align: right;
+      border-bottom: 1px solid #223749;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    td:last-child {
+      color: #7cddff;
+    }
+    tr.risk td:last-child {
+      color: #ffb05d;
+    }
+    aside {
+      border-left: 3px solid #ff922c;
+      background: #192732;
+      padding: 15px 18px;
+      margin: 18px 0;
+    }
+    #detail article {
+      background: #102435;
+      padding: 16px;
+    }
+    .goal {
+      display: inline-block;
+      padding: 5px 8px;
+      font-size: 14px;
+      background: #224a64;
+      color: #a2e2ff;
+      margin: 0 6px 8px 0;
+    }
+    .red {
+      background: #562d38;
+      color: #ffb4b1;
+    }
+    footer {
+      padding: 24px 0 60px;
+    }
+    label {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+    }
+    #count {
+      margin: 12px 0;
+    }
+    @media (max-width: 680px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        gap: 9px;
+      }
+      header {
+        padding-top: 28px;
+      }
+      td,
+      th {
+        padding: 7px 3px;
+        font-size: 14px;
+      }
+      nav b {
+        letter-spacing: 0;
+      }
+      body {
+        font-size: 15px;
+      }
+      .row {
+        gap: 10px;
+      }
+    }
+  </style>
+  <nav>
+    <b>SCRAPSHIFT　/　6.0 PREVIEW 03</b
+    ><a href="../../SCRAPSHIFT.html" class="cta">离线出击 ↗</a>
+  </nav>
+  <main>
+    <header>
+      <article>
+        <small>02　/　LAST DELIVERY</small>
+        <h1>末班运送</h1>
+        <p>
+          2 比 2，R-13 已经拿到核心。你有 90 秒把它抢回来。先打背挂，靠近按 V
+          夺核，在任一蓝色中继站充满，再送回己方基地。
+        </p>
+        <p>
+          从「紧急启动」或「重温首战」进入「末班运送」。东侧有霰弹炮，西侧有激光刀。可带工坊方案，不计战绩和收藏。
+        </p>
+        <a href="first-sortie.webm">先看首次出击与夺械反杀</a>
+      </article>
+      <figure>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="sever.jpg"
+          src="last-run.webm"
+        ></video>
+        <figcaption>
+          东侧连续实机录像，自动输入。开火 1.55 秒后由 AI 驾驶。<a
+            href="last-run.json"
+            >事件记录</a
+          >
+        </figcaption>
+      </figure>
+    </header>
+    <section>
+      <small>01　/　HANDLING</small>
+      <h2>换肩时，瞄准同一块装甲</h2>
+      <div class="grid">
+        <figure>
+          <img id="target" src="range-aim.jpg" alt="固定靶场精瞄炮臂" />
+          <figcaption>
+            同一静止炮臂。精瞄时绕准星对应的距离转动镜头，不跟踪移动目标。贴墙时优先避免穿模。
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="west-left.jpg" alt="西侧切左肩瞄准背挂" />
+          <figcaption>
+            西侧左肩视角。背挂断裂会击落核心。双臂、背挂和腿部现在会分别对命中作出反应。
+          </figcaption>
+        </figure>
+      </div>
+      <div class="row" style="margin-top: 16px; justify-content: flex-start">
+        <button data-src="../rally/range-aim.jpg">预览二 · 右肩</button
+        ><button data-src="range-aim.jpg" aria-pressed="true">
+          预览三 · 右肩</button
+        ><button data-src="range-left.jpg">预览三 · 左肩</button>
+      </div>
+    </section>
+    <section>
+      <small>02　/　BALANCE</small>
+      <div class="row">
+        <h2>侧翼拦截能争回多少机会？</h2>
+        <select id="group" aria-label="样本">
+          <option value="0">独立验证 · 150 局</option>
+          <option value="1">调校样本 · 100 局</option>
+        </select>
+      </div>
+      <p>
+        潮汐拆船厂 · 能源争夺 · 双方
+        AI。按相同随机种子配对，每个版本独立模拟。首个决策发生变化后，后续战况会分岔。
+      </p>
+      <div class="grid">
+        <table id="game"></table>
+        <table id="insert"></table>
+      </div>
+      <aside id="warning"></aside>
+      <p>
+        右表以每次投送为单位，观察至己方取得核心、投送者阵亡、得分或约 5
+        秒。开火按当时的携核目标判断，命中含护盾。多次投送可能来自同一场对局。自动样本不能衡量真人的反击体验。
+      </p>
+      <h3>按种子复盘</h3>
+      <div class="row">
+        <label
+          >筛选<select id="filter">
+            <option value="new">新增零封</option>
+            <option value="saved">打破零封</option>
+            <option value="both">两版均零封</option>
+            <option value="all">所有对局</option>
+          </select></label
+        >
+        <label>对局<select id="seed"></select></label
+        ><button id="next">下一局 →</button>
+      </div>
+      <p id="count"></p>
+      <div id="detail" class="grid" aria-live="polite"></div>
+    </section>
+    <footer>
+      原始记录　<a href="before.json">验证 · 预览二</a>　<a href="after.json"
+        >验证 · 预览三</a
+      >　<a href="tune2.json">调校 · 预览二</a>　<a href="tune3.json"
+        >调校 · 预览三</a
+      ><br /><a href="webgl-performance.json">1080p 帧时间</a>　<a
+        href="../rally/index.html"
+        >预览二复盘</a
+      >　<a href="../../TEST-RESULTS.md">完整报告</a>　<a
+        href="../../PLAYTEST.html"
+        >匿名试玩表</a
+      >
+    </footer>
+  </main>
+  <script src="evidence.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    document.querySelectorAll("[data-src]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          document
+            .querySelectorAll("[data-src]")
+            .forEach((c) => c.setAttribute("aria-pressed", String(b === c)));
+          $("target").src = b.dataset.src;
+        }),
+    );
+    function table(id, title, fields) {
+      const s = samples[$("group").value];
+      $(id).innerHTML =
+        "<tr><th>" +
+        title +
+        "</th><th>预览二</th><th>预览三</th></tr>" +
+        fields
+          .map(
+            ([key, label, unit = "", risk = false]) =>
+              '<tr class="' +
+              (risk ? "risk" : "") +
+              '"><td>' +
+              label +
+              "</td><td>" +
+              s.a[key] +
+              unit +
+              "</td><td>" +
+              s.b[key] +
+              unit +
+              "</td></tr>",
+          )
+          .join("");
+    }
+    function update() {
+      table("game", "每版对局", [
+        ["sweeps", "3 比 0"],
+        ["deciders", "打到决胜分"],
+        ["short", "不足 3 分钟"],
+        ["long", "超过 6 分钟"],
+        ["blue", "蓝方胜局"],
+        ["duration", "时长中位数", " s"],
+        ["forced", "击断背挂卸核", "", true],
+        ["counters", "夺械反杀"],
+      ]);
+      table("insert", "投送后", [
+        ["inserts", "投送次数"],
+        ["sight", "2 秒内视线畅通", "%"],
+        ["fire", "2 秒内对携核者开火", "%", true],
+        ["contact", "命中携核者", "%"],
+        ["miss", "未向携核者开火便丢分", "%"],
+        ["early", "不足 4 秒阵亡", "%", true],
+      ]);
+      const { rows } = samples[$("group").value],
+        n = (k) => rows.filter((r) => r.change === k).length;
+      $("warning").textContent =
+        "本组打破 " +
+        n("saved") +
+        " 场零封，新增 " +
+        n("new") +
+        " 场，仍有 " +
+        n("both") +
+        " 场两版均被零封。拦截更容易接敌，代价是短时间内阵亡增加，击断背挂卸核次数也减少。";
+      const list = rows.filter(
+        (r) => $("filter").value === "all" || r.change === $("filter").value,
+      );
+      $("count").textContent =
+        "共 " + list.length + " 局 · 色块按顺序显示得分方与得分时间。";
+      $("seed").innerHTML = list
+        .map((r) => "<option>" + r.seed + "</option>")
+        .join("");
+      show();
+    }
+    function show() {
+      const r = samples[$("group").value].rows.find(
+        (r) => r.seed === Number($("seed").value),
+      );
+      $("detail").innerHTML = [r.a, r.b]
+        .map(
+          (v, i) =>
+            "<article><h3>预览" +
+            (i ? "三" : "二") +
+            "　" +
+            v.pts.join(" ∶ ") +
+            "　·　" +
+            v.secs +
+            " s</h3>" +
+            v.goals
+              .map(
+                (g, j) =>
+                  '<span class="goal ' +
+                  (g ? "red" : "") +
+                  '">' +
+                  (g ? "红" : "蓝") +
+                  " " +
+                  v.t[j] +
+                  "s</span>",
+              )
+              .join("") +
+            "<p>投送 " +
+            v.ins +
+            " 次，未开火便丢分 " +
+            v.miss +
+            " 次，4 秒内阵亡 " +
+            v.early +
+            " 次。</p></article>",
+        )
+        .join("");
+    }
+    $("next").onclick = () => {
+      const d = $("seed");
+      d.selectedIndex = (d.selectedIndex + 1) % d.length;
+      show();
+    };
+    $("seed").onchange = show;
+    $("group").onchange = $("filter").onchange = update;
+    update();
+  </script>
+</html>

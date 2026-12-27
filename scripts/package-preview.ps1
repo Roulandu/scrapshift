@@ -3,15 +3,15 @@ $ErrorActionPreference="Stop"
 $base = (Get-Location).Path
 if ($Source -and $Playtest) {throw "Choose either the source archive or the playtest archive"}
 if ($Playtest) {
-  $name = "SCRAPSHIFT-6.0-preview2-playtest.zip"
+  $name = "SCRAPSHIFT-6.0-preview3-playtest.zip"
   $root = $base
   $inputs = @("SCRAPSHIFT.html","PLAYTEST.html")
 } elseif ($Source) {
-  $name = "SCRAPSHIFT-6.0-preview2-source.zip"
+  $name = "SCRAPSHIFT-6.0-preview3-source.zip"
   $root = $base
   $inputs = @('src','dist','server','server.cjs','Start-Server.cmd','SERVER.md','SERVER-NOTICES.txt','public','assets','scripts','tests','comparisons','index.html','tsconfig.json','package.json','package-lock.json','README.md','README.en.md','TEST-RESULTS.md','DEVELOPMENT.md','PLAYTEST.html','SCRAPSHIFT.html','.gitignore')
 } else {
-  $name = "SCRAPSHIFT-6.0-preview2-server.zip"
+  $name = "SCRAPSHIFT-6.0-preview3-server.zip"
   $inputs = @("dist","server.cjs","Start-Server.cmd","SERVER.md","SERVER-NOTICES.txt")
   $root = $base
 }

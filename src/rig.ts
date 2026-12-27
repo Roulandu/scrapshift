@@ -25,6 +25,27 @@ export class Rig {
   impactRoll = 0;
   impactPitch = 0;
   hold = [0, 0];
+  // Critically limited springs keep repeated pellets from rotating joints through the hull.
+  flex = [0, 0, 0, 0];
+  flexV = [0, 0, 0, 0];
+  absorb(part: Slot | "body" | undefined, damage: number) {
+    if (!part || part === "body") return;
+    const i =
+      part === "right" ? 0 : part === "left" ? 1 : part === "back" ? 2 : 3;
+    this.flexV[i] = Math.min(33, this.flexV[i] + Math.min(28, damage * 0.69));
+  }
+  settle(dt: number) {
+    for (let i = 0; i < 4; i++) {
+      if (!this.flex[i] && !this.flexV[i]) continue;
+      for (let left = dt; left > 0; left -= 0.006) {
+        const h = Math.min(0.006, left);
+        this.flexV[i] -= h * (this.flex[i] * 570 + this.flexV[i] * 26);
+        this.flex[i] = clamp(this.flex[i] + this.flexV[i] * h, -0.12, 0.87);
+      }
+      if (Math.abs(this.flex[i]) + Math.abs(this.flexV[i]) < 0.0002)
+        this.flexV[i] = this.flex[i] = 0;
+    }
+  }
   impact(direction: { x: number; z: number }, amount: number) {
     const yaw = this.root.rotation.y;
     const strength = clamp(amount / 70, 0.06, 1);
@@ -396,6 +417,7 @@ export class Rig {
     }
     this.lean +=
       ((m.dash ? 0.182 : this.walk * 0.058) - this.lean) * Math.min(1, dt * 12);
+    this.settle(dt);
     this.impactRoll *= Math.exp(-11 * dt);
     this.impactPitch *= Math.exp(-11 * dt);
     this.hit *= Math.exp(-16 * dt);
@@ -458,11 +480,14 @@ export class Rig {
     const pack = this.node("back");
     if (pack)
       pack.rotation.x =
-        0.052 * walk * Math.sin(m.stride * 2) - this.thrust * 0.17;
+        0.052 * walk * Math.sin(m.stride * 2) -
+        this.thrust * 0.17 +
+        this.flex[2] * 0.29;
     body.position.y =
       (m.kit.legs === "spring" ? 0.192 : 0) -
       this.land -
       0.066 * this.stance -
+      this.flex[3] * 0.18 -
       0.095 * this.thrust +
       0.055 * walk * Math.abs(Math.sin(m.stride)) +
       0.009 * Math.sin(2 * time);
@@ -511,6 +536,7 @@ export class Rig {
             lift -
             this.land -
             stepUp -
+            this.flex[3] * 0.18 -
             0.066 * this.stance -
             0.095 * this.thrust,
           alpha = Math.acos(clamp(Math.hypot(y, reach) / 1.3552, 0, 1));
@@ -533,7 +559,11 @@ export class Rig {
           shin.rotation.x +
           (air ? 0.23 : lift * 0.862 * this.reverse);
         hip.position.y =
-          1.548 - this.land - 0.066 * this.stance - 0.095 * this.thrust;
+          1.548 -
+          this.land -
+          this.flex[3] * 0.18 -
+          0.066 * this.stance -
+          0.095 * this.thrust;
         foot.rotation.y = 0.143 * s + 0.13 * turn;
         foot.rotation.x += this.thrust * (0.14 + s * 0.07);
         hip.rotation.z = s * (0.119 - 0.048 * walk);
@@ -594,6 +624,7 @@ export class Rig {
         -m.pitch * 0.25 +
         phase * 0.082 * (1 - this.stance * 0.89) -
         this.travel[j] * 0.159 -
+        this.flex[j] * 0.25 -
         this.lean;
       const tuck =
         !this.id && !this.v.garage
@@ -633,6 +664,7 @@ export class Rig {
         s *
         (-0.059 +
           brace * 0.091 +
+          this.flex[j] * 0.17 +
           (this.v.garage ? 0.033 * Math.sin(time * 1.5) : 0));
       const shield = this.node("guard" + s);
       if (shield) {

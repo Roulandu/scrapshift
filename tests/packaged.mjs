@@ -31,7 +31,7 @@ try {
     assert.equal(res.status, 200);
     return res;
   };
-  assert.equal((await (await get("/health")).json()).protocol, 7);
+  assert.equal((await (await get("/health")).json()).protocol, 8);
   const html = await (await get("/")).text();
   const script = html.match(/src="([^"]+\.js)"/)[1];
   assert.ok((await (await get(script)).arrayBuffer()).byteLength > 10000);
