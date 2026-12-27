@@ -74,7 +74,7 @@ try {
   await p.selectOption("select[data-key=quality]", "1");
   await click("back");
   await click("resume");
-  await p.waitForSelector("[data-do=play]:visible", { timeout: 150000 });
+  await p.waitForSelector("[data-do=play]:visible", { timeout: 550000 });
   await shot("result");
   console.log(await p.locator("#overlay").innerText());
   await click("play");

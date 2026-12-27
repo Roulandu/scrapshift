@@ -30,9 +30,10 @@ export const arena: {
 type Block = [number, number, number, number, number, string];
 const blocks: Block[][] = [
   [
+    [0, 15.8, 9.6, 4.7, 3.2, "blast"],
     [10, 25, 10, 3.6, 4, "rust"],
     [-12, 27, 5, 5.5, 9, "hangar"],
-    [-6, 15, 4, 3.6, 9, "blue"],
+    [-8.7, 16, 3.8, 3.6, 6, "blue"],
     [12, 10, 9, 3.6, 4, "blue"],
     [22, 20, 5, 3.6, 10, "white"],
     [-21, 12, 11, 4.6, 7, "deck"],

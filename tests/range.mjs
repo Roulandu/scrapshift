@@ -51,30 +51,55 @@ try {
   assert.deepEqual(target.slice(0, 2), [3, "right"]);
   assert.ok(target[2]);
   if (!gpu)
-    await p.screenshot({ path: "comparisons/range-aim.jpg", quality: 95 });
+    await p.screenshot({
+      path: (process.env.DRIVE_RESULTS || "comparisons/") + "range-aim.jpg",
+      quality: 95,
+    });
   const broken = await action("fire");
   console.log("detached", broken);
   assert.deepEqual(broken, ["empty", true, true, true, true]);
   if (!gpu)
-    await p.screenshot({ path: "comparisons/range-break.jpg", quality: 95 });
+    await p.screenshot({
+      path: (process.env.DRIVE_RESULTS || "comparisons/") + "range-break.jpg",
+      quality: 95,
+    });
   const flight = await action("flight");
   console.log("airborne", flight);
   assert.ok(flight[0] > 2.25 && flight[1]);
   if (!gpu)
-    await p.screenshot({ path: "comparisons/range-flight.jpg", quality: 95 });
+    await p.screenshot({
+      path: (process.env.DRIVE_RESULTS || "comparisons/") + "range-flight.jpg",
+      quality: 95,
+    });
   const swapped = await action("collect");
   console.log("salvaged", swapped);
   assert.equal(swapped[0], "rail");
   assert.match(swapped[1], /rail/);
   assert.ok(swapped.slice(2).every(Boolean));
   if (!gpu)
-    await p.screenshot({ path: "comparisons/range-rail.jpg", quality: 95 });
+    await p.screenshot({
+      path: (process.env.DRIVE_RESULTS || "comparisons/") + "range-rail.jpg",
+      quality: 95,
+    });
   const thrust = await action("thrust");
   console.log(
     "WebGPU, heat enabled, frames refracted, heat after release",
     thrust,
   );
   assert.deepEqual(thrust, [gpu, true, 4, false]);
+  const camera = await action("cameraRoute");
+  assert.ok(
+    camera.near[0] < 0.24 && camera.near[1] > -14.2 && camera.near[2] < 1,
+  );
+  assert.ok(camera.releasing > camera.near[0] && camera.releasing < 1);
+  assert.ok(camera.boom === 1 && camera.visible === 1);
+  assert.ok(
+    camera.right > 1.9 && camera.left < -1.9 && camera.aim < camera.wide * 0.7,
+  );
+  console.log(
+    "Wall occlusion, fade, recovery, shoulders and ADS passed",
+    camera,
+  );
   assert.deepEqual(errors, []);
 } finally {
   await b.close();

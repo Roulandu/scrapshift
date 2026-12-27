@@ -1,8 +1,10 @@
-# SCRAPSHIFT 5.0
+# SCRAPSHIFT 6.0 combat preview
 
 Open **SCRAPSHIFT.html** in a desktop browser with hardware acceleration, then use **EN** in the upper right. The single file contains the engine, artwork, fonts, sound logic, physics, and third-party notices. No account or network connection is required. Use a desktop browser window if an embedded view restricts mouse capture.
 
-[In-game footage](comparisons/action.webm) · [Before and after](comparisons/index.html) · [Performance data](comparisons/webgl-performance.json)
+[First sortie](comparisons/drive/first-sortie.webm) · [Before and after](comparisons/drive/index.html) · [Performance data](comparisons/drive/webgl-performance.json)
+
+Choose **First sortie** for the guided encounter. Dash to the marker, shoot R-13, then use your backup pulse gun on the marked shoulder. Mount the dropped railgun with E, hold fire on the torso, then extract at the blue ring. Your first win grants a unique recovery record. Adjust bindings, camera distance, field of view and handling in Settings. The classic movement option is offline only. Esc opens local run export.
 
 ## Build your first mech
 
@@ -21,14 +23,15 @@ Aim at the enemy's gun arm and shoot until it falls off. Approach and use **E** 
 | Precision aim | Hold left Ctrl or middle mouse |
 | Dash, jump, boost | Shift, Space, hold Space |
 | Pack ability, ram, vent | Q, F, R |
-| Interact or take core | E |
+| Fit right, fit left | E, C |
+| Swap shoulder, take core | X, V |
 | Scoreboard, pause | Hold Tab, Esc |
 
-In Core Run, return the gold core to your blue base three times to win. Your jets switch off while carrying it. Choose from four maps and five modes in the deployment menu. Single-player matches run locally with five AI pilots.
+In Core Run, return the gold core to your blue base three times to win. At the docks, prime the core in the yellow zone, take it with V and charge at either side relay before returning. An interception halves the charge. Overtime skips the relay. Your jets switch off while carrying it. Choose from four maps and five modes in the deployment menu. Single-player matches run locally with five AI pilots.
 
 ## Multiplayer
 
-Run `node server.cjs` in the extracted server bundle, or double-click Start-Server.cmd on Windows. Open [the game](http://127.0.0.1:5180/) and choose **EN → Multiplayer → Create private room → Copy invite**. Friends on the same network can open the invite directly. Choose a vacant AI slot to switch teams. Four competitive modes support up to six pilots. The boss hunt supports three co-op pilots. AI fills empty seats and takes over on disconnect. Seats are held for 18 seconds for reconnects. Esc opens a menu while the match continues. See [hosting](SERVER.md) for internet play. This release does not include public hosting.
+Use protocol 6 on all devices. Run `node server.cjs` in the extracted server bundle, or double-click Start-Server.cmd on Windows. Open [the game](http://127.0.0.1:5180/) and choose **EN → Multiplayer → Create private room → Copy invite**. Friends on the same network can open the invite directly. Choose a vacant AI slot to switch teams. Four competitive modes support up to six pilots. The boss hunt supports three co-op pilots. AI fills empty seats and takes over on disconnect. Seats are held for 18 seconds for reconnects. Esc opens a menu while the match continues. See [hosting](SERVER.md) for internet play. This release does not include public hosting.
 
 From source, run `npm ci`, `npm run release`, then `npm start`. Run `npm run test:online` with the server running for multi-client checks.
 

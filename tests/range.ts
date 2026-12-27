@@ -11,8 +11,9 @@ async function run() {
     a = game.player,
     b = game.bots[3];
   game.ai = (m) => ({ ...idle(), yaw: m.yaw });
-  a.pos = p(0, 0, -19);
-  b.pos = p(3.005, 0, -9);
+  b.kit.right = "rail";
+  a.pos = p(0, 0, -9);
+  b.pos = p(3.005, 0, 1);
   const view = await create(
     document.querySelector("#world")!,
     !!(window as any).gpuTest,
@@ -52,6 +53,38 @@ async function run() {
   }
   return {
     draw,
+    cameraRoute() {
+      view.reset();
+      a.focused = false;
+      a.pos = p(0, 0, -13);
+      frame();
+      const near = [
+        view.boom,
+        view.cam.position.z,
+        view.rigs[0].parts[0].visibility,
+      ];
+      a.pos = p(0, 0, -3);
+      frame();
+      const releasing = view.boom;
+      for (let n = 0; n < 22; n++) frame();
+      const right = view.cam.position.x;
+      const wide = view.cam.fov;
+      view.shoulder = -1;
+      for (let n = 0; n < 20; n++) frame();
+      const left = view.cam.position.x;
+      a.focused = true;
+      for (let n = 0; n < 12; n++) frame();
+      return {
+        near,
+        releasing,
+        right,
+        left,
+        wide,
+        aim: view.cam.fov,
+        boom: view.boom,
+        visible: view.rigs[0].parts[0].visibility,
+      };
+    },
     thrust() {
       const engine = view.engine;
       let draws = 0;

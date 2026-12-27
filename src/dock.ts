@@ -154,13 +154,15 @@ export function dock(
   for (const item of arena) {
     const { x, z, w, h, d, kind } = item;
     const col =
-      kind === "rust"
-        ? 0xd74a1b
-        : kind === "blue"
-          ? 0x196199
-          : kind === "case"
-            ? 0xd48a24
-            : 0xc5d4d6;
+      kind === "blast"
+        ? dark
+        : kind === "rust"
+          ? 0xd74a1b
+          : kind === "blue"
+            ? 0x196199
+            : kind === "case"
+              ? 0xd48a24
+              : 0xc5d4d6;
     b(x, h / 2, z, w, h, d, col, 0.11);
     for (const s of [-1, 1]) {
       for (const y of [0.15, h - 0.15]) {
@@ -229,6 +231,29 @@ export function dock(
           0,
           -0.32,
         );
+      if (kind === "blast") {
+        for (const u of [-1, 1]) {
+          b(x + u * 3.9, 2.3, z + s * 1.72, 0.73, 4.5, 0.39, steel);
+          b(x + u * 3.9, 3.42, z + s * 1.94, 0.42, 1.62, 0.09, orange);
+          b(x + u * 2.65, 3.74, z + s * 1.74, 1.43, 0.16, 0.14, 0xffdc88);
+          for (let j = 0; j < 3; j++)
+            for (const v of [-1, 1])
+              b(
+                x + u * (0.88 + j * 0.81),
+                1.93 + v * 0.29,
+                z + s * 1.76,
+                0.72,
+                0.15,
+                0.09,
+                yellow,
+                0.02,
+                0,
+                -v * u * 0.76,
+              );
+        }
+        b(x, 0.48, z + s * 1.71, w, 0.38, 0.25, orange);
+        continue;
+      }
       if (kind === "hangar" || kind === "deck") {
         b(x, h - 0.75, z + (s * d) / 2, w + 0.3, 1, 0.28, dark);
         b(x, h - 0.65, z + s * (d / 2 + 0.17), w, 0.22, 0.1, orange);

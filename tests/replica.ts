@@ -86,10 +86,14 @@ for (const map of [0, 1, 2, 3]) {
           aim: p(-5, 1, 10),
           right: true,
           dash: true,
+          use: true,
+          coreOnly: true,
         },
         flip,
       ),
     )!;
+    assert.equal(cmd.coreOnly, true);
+    assert.equal(cmd.use, true);
     assert.equal(cmd.right, true);
     assert.equal(cmd.dash, true);
     assert.equal(cmd.x, s * 0.7);
@@ -111,4 +115,45 @@ for (const map of [0, 1, 2, 3]) {
 }
 console.log(
   "4 maps x 6 seats: perspective, score, sectors, pilot, salvage, input, interpolation and stale frames passed",
+);
+
+selectField(0);
+{
+  const server = new Match(692, 0);
+  const room: Lobby = {
+    type: "room",
+    id: "DOCK23",
+    host: 0,
+    round: 2,
+    map: 0,
+    mode: 0,
+    phase: "playing",
+    seats: Array(6).fill(null),
+  };
+  server.unlock = 0.63;
+  const replicas = [0, 3].map((seat) => ({
+    game: new Match(21, 0),
+    r: new Replica(seat),
+  }));
+  for (const { game, r } of replicas) {
+    r.receive(game, structuredClone(snapshot(server, 2)), room);
+    assert.equal(game.priming, true);
+    assert.equal(game.unlock, 0.63);
+  }
+  server.clock += 0.05;
+  server.unlock = 1;
+  server.attune = 0.4;
+  server.carrier = server.bots[3];
+  for (const { game, r } of replicas) {
+    r.receive(game, structuredClone(snapshot(server, 2)), room);
+    assert.equal(game.priming, false);
+    assert.equal(game.needsRelay, true);
+    assert.equal(game.attune, 0.4);
+    assert.equal(game.carrier?.id, r.remap(3));
+    game.dispose();
+  }
+  server.dispose();
+}
+console.log(
+  "Dock priming, charge, carrier and dedicated core key replicated on both teams",
 );

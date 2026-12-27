@@ -1,4 +1,4 @@
-import { Drive,handling } from "./drive";
+import { Drive, handling } from "./drive";
 import { rules } from "./operations";
 import { field, pads, sectors } from "./arena";
 import R from "@dimforge/rapier3d-compat";
@@ -100,17 +100,17 @@ export class Mech {
   dz = 0;
   boost = false;
   shield = false;
-  guardLock=0;
-  ramWindup=0;
-  salvo=0;
-  spool={right:0,left:0};
+  guardLock = 0;
+  ramWindup = 0;
+  salvo = 0;
+  spool = { right: 0, left: 0 };
   cd = { right: 0, left: 0, skill: 0, ram: 0, dash: 0, use: 0, vent: 0 };
   charge = { right: 0, left: 0 };
   heat = { right: 0, left: 0 };
   armor = { ...durability };
   kit: Loadout;
   // Only unregistered field hardware may enter the permanent inventory.
-  takenFrom: Partial<Record<Slot,number>>={};
+  takenFrom: Partial<Record<Slot, number>> = {};
   registered: Partial<Record<Slot, boolean>> = {};
   issued: Partial<Record<Slot, number>> = {};
   kills = 0;
@@ -119,7 +119,7 @@ export class Mech {
   salvage = 0;
   team: number;
   stride = 0;
-  drive=new Drive();
+  drive = new Drive();
   speed = 0;
   focused = false;
   pitch = 0;
@@ -226,6 +226,23 @@ export class Match {
   core = p();
   reset = 0;
   loose = 0;
+  // Dock relay. Either team can finish priming. A change of team halves the stored charge.
+  relay = false;
+  difficulty = 1;
+  unlock = 0;
+  attune = 0;
+  linkedTeam = -1;
+  get priming() {
+    return this.relay && this.unlock < 1 && !this.ot;
+  }
+  get needsRelay() {
+    return this.relay && this.attune < 1 && !this.ot;
+  }
+  closestRelay(q: Point) {
+    return distance(q, sectors[1]) < distance(q, sectors[2])
+      ? sectors[1]
+      : sectors[2];
+  }
   nextId = 0;
   drops: Drop[] = [];
   events: Effect[] = [];
@@ -265,6 +282,11 @@ export class Match {
     public mode = 0,
     readonly startingKit?: Loadout,
   ) {
+    this.relay = field === 0 && mode === 0;
+    if (this.relay) {
+      for (const id of [3, 4, 5])
+        this.bots[id].kit = { ...this.bots[id - 3].kit };
+    }
     if (startingKit) this.player.kit = { ...startingKit };
     this.markStarting(this.player);
     this.time = this.rule.duration;
@@ -393,16 +415,20 @@ export class Match {
   }
   // Both the HUD and the simulation rank visible loot by reticle and distance.
   nearby(m: Mech, r = 3.2, aim?: Point) {
-    let best=Infinity;
-    const ray=aim && unit(delta(m.eye,aim));
+    let best = Infinity;
+    const ray = aim && unit(delta(m.eye, aim));
     let found: Drop | undefined;
     for (const d of this.drops) {
       if (d.owner === m.id && this.clock < d.ready) continue;
       const n = length(delta(m.pos, d.pos));
       if (n < r && clear(m.eye, d.pos)) {
-        const v=unit(delta(m.eye,d.pos));
-        const cost=n+(ray?1.65*(1-v.x*ray.x-v.y*ray.y-v.z*ray.z):0);
-        if(cost<best){best=cost;found=d;}
+        const v = unit(delta(m.eye, d.pos));
+        const cost =
+          n + (ray ? 1.65 * (1 - v.x * ray.x - v.y * ray.y - v.z * ray.z) : 0);
+        if (cost < best) {
+          best = cost;
+          found = d;
+        }
       }
     }
     return found;
@@ -411,42 +437,58 @@ export class Match {
     return (
       this.mode === 0 &&
       !this.carrier &&
+      !this.priming &&
       !this.reset &&
       distance(m.pos, this.core) < 3.2 &&
       Math.abs(this.core.y - m.pos.y) < 3
     );
   }
   // Resolve the complete set before movement, damage or newly dropped items can change eligibility.
-  private resolveUse(inputs: Input[]){
-    const bids=new Map<number,{m:Mech,d?:Drop,dist:number,alt:boolean}[]>();
-    for (const m of this.bots){
-      const i=inputs[m.id];
-      if(!i?.use||m.dead||m.cd.use>0)continue;
-      const d=i.coreOnly?undefined:this.nearby(m,3.2,i.aim);
-      if(!d&&(i.alt||!this.canTake(m)))continue;
-      const id=d?.id??-1;
-      const list=bids.get(id)??[];
-      list.push({m,d,alt:!!i.alt,dist:length(delta(m.pos,d?.pos??this.core))});
-      bids.set(id,list);
+  private resolveUse(inputs: Input[]) {
+    const bids = new Map<
+      number,
+      { m: Mech; d?: Drop; dist: number; alt: boolean }[]
+    >();
+    for (const m of this.bots) {
+      const i = inputs[m.id];
+      if (!i?.use || m.dead || m.cd.use > 0) continue;
+      const d = i.coreOnly ? undefined : this.nearby(m, 3.2, i.aim);
+      if (!d && (i.alt || !this.canTake(m))) continue;
+      const id = d?.id ?? -1;
+      const list = bids.get(id) ?? [];
+      list.push({
+        m,
+        d,
+        alt: !!i.alt,
+        dist: length(delta(m.pos, d?.pos ?? this.core)),
+      });
+      bids.set(id, list);
     }
-    for(const list of bids.values()){
-      const nearest=Math.min(...list.map(b=>b.dist));
-      const ties=list.filter(b=>Math.abs(b.dist-nearest)<1e-6);
-      const {m,d,alt}=ties.length===1?ties[0]:ties[Math.floor(this.random()*ties.length)];
-      if(d&&!this.drops.includes(d))continue;
-      this.use(m,alt,d??null);
+    for (const list of bids.values()) {
+      const nearest = Math.min(...list.map((b) => b.dist));
+      const ties = list.filter((b) => Math.abs(b.dist - nearest) < 1e-6);
+      const { m, d, alt } =
+        ties.length === 1
+          ? ties[0]
+          : ties[Math.floor(this.random() * ties.length)];
+      if (d && !this.drops.includes(d)) continue;
+      this.use(m, alt, d ?? null);
     }
   }
-  use(m: Mech, alt = false, selected?:Drop|null) {
+  use(m: Mech, alt = false, selected?: Drop | null) {
     if (m.cd.use > 0 || m.dead) return;
     if (!selected && this.canTake(m)) {
+      if (this.relay && this.linkedTeam !== m.team) {
+        if (this.linkedTeam >= 0) this.attune *= 0.5;
+        this.linkedTeam = m.team;
+      }
       this.carrier = m;
       this.loose = 0;
       this.emit("take", m, m.name + " 夺取了能源核心");
       m.cd.use = 0.4;
       return;
     }
-    const d = selected===undefined?this.nearby(m):selected;
+    const d = selected === undefined ? this.nearby(m) : selected;
     if (!d) return;
     const k = socket(d.gear, alt),
       old = m.kit[k];
@@ -464,14 +506,14 @@ export class Match {
       (d.issued !== undefined ? d.issued !== m.id : !d.registered);
     m.issued[k] = claim ? undefined : d.issued;
     m.registered[k] = this.controlled(m.id) || d.registered;
-    if(k==="back")m.salvo=0;
+    if (k === "back") m.salvo = 0;
     m.kit[k] = d.gear;
-    m.takenFrom[k]=d.owner;
+    m.takenFrom[k] = d.owner;
     m.armor[k] = durability[k];
     m.salvage++;
     m.cd.use = 0.4;
     if (k === "left" || k === "right") {
-      m.spool[k]=0;
+      m.spool[k] = 0;
       m.heat[k] = 0;
       m.charge[k] = 0;
       m.cd[k] = 0;
@@ -561,7 +603,11 @@ export class Match {
     ) {
       b.energy = Math.max(0, b.energy - damage * 0.34);
       damage *= 0.22;
-      if(b.energy<1){b.guardLock=1.35;b.shield=false;this.emit("overload",b,"护盾过载");}
+      if (b.energy < 1) {
+        b.guardLock = 1.35;
+        b.shield = false;
+        this.emit("overload", b, "护盾过载");
+      }
     }
     if (key !== "body" && b.kit[key] !== "empty") {
       b.armor[key] -= damage;
@@ -688,7 +734,7 @@ export class Match {
       });
     }
   }
-  barrel(m:Mech,hand:"right"|"left"|"skill",aim:Point){
+  barrel(m: Mech, hand: "right" | "left" | "skill", aim: Point) {
     const joint = offset(
       m.pos,
       m.yaw,
@@ -702,7 +748,13 @@ export class Match {
       blocked < 1 ? along(m.eye, arm, Math.max(0, blocked - 0.015)) : joint;
     const dir = blocked < 1 ? unit(arm) : unit(delta(origin, aim));
 
-    return {origin,dir,blocked:blocked<1||wall(origin,dir)<Math.min(2.9,length(delta(origin,aim))-.04)};
+    return {
+      origin,
+      dir,
+      blocked:
+        blocked < 1 ||
+        wall(origin, dir) < Math.min(2.9, length(delta(origin, aim)) - 0.04),
+    };
   }
   shoot(m: Mech, hand: "right" | "left" | "skill", aim: Point) {
     let g = hand === "skill" ? ("pod" as Gear) : m.kit[hand];
@@ -715,7 +767,10 @@ export class Match {
     if (m.cd[hand] > 0 || !(g in guns)) return;
     const [damage, delay, spread, range, heat, n] =
       guns[g as keyof typeof guns];
-    m.cd[hand] = g==="gat"&&hand!=="skill"?delay+.066*(1-m.spool[hand]):delay;
+    m.cd[hand] =
+      g === "gat" && hand !== "skill"
+        ? delay + 0.066 * (1 - m.spool[hand])
+        : delay;
     if (hand !== "skill") {
       m.heat[hand] += heat;
       if (m.heat[hand] >= 100) {
@@ -725,7 +780,7 @@ export class Match {
           this.emit("info", m, labels[hand] + "过热 · 冷却中");
       }
     }
-    const {origin,dir}=this.barrel(m,hand,aim);
+    const { origin, dir } = this.barrel(m, hand, aim);
     if (g === "pod") {
       this.missiles.push({ pos: origin, dir, owner: m, left: range });
       this.events.push({
@@ -754,8 +809,12 @@ export class Match {
       );
       if (target) {
         this.hurt(target, m, part, damage);
-        if(target.dead && hand!=="skill" && m.takenFrom[hand]===target.id)
-          this.emit("counter",m,"夺械反杀 · "+names[g],{gear:g,hand,victim:target.id});
+        if (target.dead && hand !== "skill" && m.takenFrom[hand] === target.id)
+          this.emit("counter", m, "夺械反杀 · " + names[g], {
+            gear: g,
+            hand,
+            victim: target.id,
+          });
       }
       const muzzle =
         g === "rail" ? 2.89 : g === "shot" ? 1.59 : g === "gat" ? 2.23 : 0.88;
@@ -790,6 +849,7 @@ export class Match {
         const kit =
           this.kits.get(id) ?? (id === 0 ? this.startingKit : undefined);
         if (kit) m.kit = { ...kit };
+        else if (this.relay && id >= 3) m.kit = new Mech(id - 3).kit;
         this.markStarting(m);
         this.emit("spawn", m);
       }
@@ -803,15 +863,17 @@ export class Match {
     m.focused = !!i.focus;
 
     const jet = m.kit.back === "jet" && this.carrier !== m;
-    m.guardLock=Math.max(0,m.guardLock-dt);
-    m.shield = !m.guardLock&&!!(
-      ((i.left && m.kit.left === "shield") ||
-        (i.right &&
-          m.kit.right === "shield" &&
-          !["empty", "shield"].includes(m.kit.left)) ||
-        (i.left && m.kit.left === "empty" && m.kit.right === "shield")) &&
-      m.energy > 1
-    );
+    m.guardLock = Math.max(0, m.guardLock - dt);
+    m.shield =
+      !m.guardLock &&
+      !!(
+        ((i.left && m.kit.left === "shield") ||
+          (i.right &&
+            m.kit.right === "shield" &&
+            !["empty", "shield"].includes(m.kit.left)) ||
+          (i.left && m.kit.left === "empty" && m.kit.right === "shield")) &&
+        m.energy > 1
+      );
     const ground = floor(m.pos.x, m.pos.z, 0.88, m.pos.y),
       on = m.pos.y <= ground + 0.001;
     if (
@@ -833,7 +895,7 @@ export class Match {
         this.emit("swap", m, "推进能源已充满");
       }
     }
-    if (m.drive.jump(i,on,dt))
+    if (m.drive.jump(i, on, dt))
       m.vy = m.kit.legs === "spring" ? 14.6 : m.kit.legs === "tank" ? 10 : 7;
     m.boost = !!(i.boost && jet && !on && m.energy > 1 && m.pos.y < 10);
     if (m.boost) m.vy = Math.min(10, m.vy + 39 * dt);
@@ -843,7 +905,7 @@ export class Match {
       m.cd.skill = 2;
       this.emit("dash", m);
     }
-    const dashCost=(i.classic?15:handling(m).cost)+m.mass;
+    const dashCost = (i.classic ? 15 : handling(m).cost) + m.mass;
     if (i.dash && jet && !m.cd.dash && m.energy >= dashCost) {
       m.dash = 0.21;
       m.cd.dash = 0.82;
@@ -872,7 +934,7 @@ export class Match {
       (m.kit.legs === "empty" ? 0.59 : 1) *
       (this.carrier === m ? 0.62 : 1) *
       (m.shield ? 0.8 : 1);
-    const {vx,vz}=m.drive.move(m,i,dt,v);
+    const { vx, vz } = m.drive.move(m, i, dt, v);
     m.dash = Math.max(0, m.dash - dt);
     const x = clamp(m.pos.x + vx * dt, -31, 31),
       z = clamp(m.pos.z + vz * dt, -43, 43);
@@ -885,9 +947,9 @@ export class Match {
       return floor(u, v, 0.88) <= m.pos.y + 0.01;
     };
     if (canMove(x, oz)) m.pos.x = x;
-    else m.drive.x=0;
+    else m.drive.x = 0;
     if (canMove(m.pos.x, z)) m.pos.z = z;
-    else m.drive.z=0;
+    else m.drive.z = 0;
     m.speed = Math.hypot(m.pos.x - ox, m.pos.z - oz) / dt;
     const cycle = m.stride;
     m.stride += m.speed * dt * 1.35;
@@ -913,12 +975,17 @@ export class Match {
         0,
         m.heat[k] - dt * (m.cd[k] > 0.4 || !i[k] ? 53 : 12),
       );
-      m.spool[k]=clamp(m.spool[k]+dt*(i[k]&&m.kit[k]==="gat"&&m.cd[k]<.4?2.7:-2.1),0,1);
-      if (m.kit[k] === "rail"||m.kit[k]==="blade") {
+      m.spool[k] = clamp(
+        m.spool[k] +
+          dt * (i[k] && m.kit[k] === "gat" && m.cd[k] < 0.4 ? 2.7 : -2.1),
+        0,
+        1,
+      );
+      if (m.kit[k] === "rail" || m.kit[k] === "blade") {
         if (i[k] && !m.cd[k] && !m.charge[k]) {
-          const blade=m.kit[k]==="blade";
-          m.charge[k] = blade?.105:.32;
-          this.emit(blade?"windup":"charge", m,undefined,{hand:k});
+          const blade = m.kit[k] === "blade";
+          m.charge[k] = blade ? 0.105 : 0.32;
+          this.emit(blade ? "windup" : "charge", m, undefined, { hand: k });
         }
         if (
           m.charge[k] > 0 &&
@@ -927,16 +994,25 @@ export class Match {
           this.shoot(m, k, aim);
       } else if (i[k]) this.shoot(m, k, aim);
     }
-    if(m.kit.back!=="pod")m.salvo=0;
-    if (i.skill && m.kit.back === "pod"&&!m.cd.skill) {
-      this.shoot(m,"skill",aim);m.salvo=.19;
-    }else if(m.salvo>0&&(m.salvo=Math.max(0,m.salvo-dt))===0){
-      const cd=m.cd.skill;m.cd.skill=0;this.shoot(m,"skill",aim);m.cd.skill=cd;
+    if (m.kit.back !== "pod") m.salvo = 0;
+    if (i.skill && m.kit.back === "pod" && !m.cd.skill) {
+      this.shoot(m, "skill", aim);
+      m.salvo = 0.19;
+    } else if (m.salvo > 0 && (m.salvo = Math.max(0, m.salvo - dt)) === 0) {
+      const cd = m.cd.skill;
+      m.cd.skill = 0;
+      this.shoot(m, "skill", aim);
+      m.cd.skill = cd;
     }
     if (i.ram && !m.cd.ram) {
-      m.cd.ram = 1.6;m.ramWindup=.09;this.emit("windup",m);
+      m.cd.ram = 1.6;
+      m.ramWindup = 0.09;
+      this.emit("windup", m);
     }
-    if(m.ramWindup>0&&(m.ramWindup=Math.max(0,m.ramWindup-dt))===0){
+    if (
+      m.ramWindup > 0 &&
+      (m.ramWindup = Math.max(0, m.ramWindup - dt)) === 0
+    ) {
       this.emit("ram", m);
       for (const b of this.bots)
         if (
@@ -974,7 +1050,7 @@ export class Match {
       const d = distance(m.pos, b.pos),
         angle = Math.atan2(b.pos.x - m.pos.x, b.pos.z - m.pos.z);
       if (
-        d > 62 ||
+        d > (this.priming ? 17 : 62) ||
         (d > 10 && Math.cos(angle - m.yaw) < -0.38) ||
         !clear(m.eye, b.eye)
       )
@@ -991,7 +1067,11 @@ export class Match {
         m.memory = this.clock + 1.1;
       }
     }
-    if (m.target !== target) m.react = this.clock + 0.24 + this.random() * 0.28;
+    if (m.target !== target)
+      m.react =
+        this.clock +
+        [0.62, 0.29, 0.2, 0.135][this.difficulty] +
+        this.random() * 0.23;
     m.target = target;
     const side = m.team ? -1 : 1;
     let dest = this.core;
@@ -1021,12 +1101,17 @@ export class Match {
         distance(m.pos, enemy.pos) < (m.id === 3 ? 22 : 9)
       )
         dest = m.pos;
-    } else if (carry === m) dest = home;
+    } else if (carry === m)
+      dest = this.needsRelay ? this.closestRelay(m.pos) : home;
     else if (carry) {
       dest =
         carry.team === m.team
           ? offset(carry.pos, 0, m.id % 2 ? 3 : -3, 0, side * 3)
           : carry.pos;
+    } else if (this.relay && !this.loose) {
+      const role = m.id % 3;
+      if (this.priming && role === 1) dest = p(-side * 5, 0, -side * 3);
+      if (this.priming && role === 2) dest = p(side * 4, 0, -side * 1);
     } else if (!urgent && !this.loose) {
       if (m.id === 3 && this.clock % 25 < 13)
         dest = field ? sectors[2] : p(-20, 4.6, 12);
@@ -1040,15 +1125,41 @@ export class Match {
       !urgent &&
       target < 0 &&
       m.memory > this.clock &&
-      m.id === 2
+      (this.relay ? m.id % 3 === 2 : m.id === 2)
     )
       dest = m.lastSeen;
+    if (
+      this.relay &&
+      carry &&
+      carry.team !== m.team &&
+      !this.needsRelay &&
+      m.id % 3 === 1
+    )
+      dest = base(carry.team);
+    if (carry && this.needsRelay && carry !== m) {
+      const relay = this.closestRelay(carry.pos);
+      if (m.team !== carry.team && m.id % 3 !== 1) dest = relay;
+      if (m.team === carry.team && m.id % 3 === 2) dest = relay;
+    }
+    if (this.priming && Math.abs(m.pos.z) > 18 && m.pos.z * side < 0) {
+      // Take one of two protected entry lanes before committing to the central pit.
+      dest =
+        m.id % 3 === 1
+          ? p(14 * side, 0, -16 * side)
+          : p(-15 * side, 0, -16 * side);
+    }
     if (m !== carry && !urgent && !m.cd.use) {
-      const d = this.nearby(m, m.id === 4 ? 11 : 4.5);
+      const d = this.nearby(
+        m,
+        (this.relay ? m.id % 3 === 2 : m.id === 4) ? 11 : 4.5,
+      );
       if (
         d &&
         (m.kit[socket(d.gear)] === "empty" ||
-          (m.id === 4 && m.kit.right !== "rail" && d.gear === "rail"))
+          ((this.relay ? m.id % 3 === 2 : m.id === 4) &&
+            m.kit.right !== "rail" &&
+            (d.owner >= 0 || !this.relay || this.clock > 12) &&
+            d.gear === "rail"))
       )
         dest = d.pos;
     }
@@ -1091,17 +1202,22 @@ export class Match {
       dist < 5 &&
       this.carrier !== b
     ) {
-      i.x += Math.sin(this.clock * 2 + m.id) * 0.7;
-      i.z += Math.cos(this.clock * 2 + m.id) * 0.5;
+      const side = this.relay && m.team ? -1 : 1;
+      const role = this.relay ? m.id % 3 : m.id;
+      i.x += side * Math.sin(this.clock * 2 + role) * 0.7;
+      i.z += side * Math.cos(this.clock * 2 + role) * 0.5;
     }
     const near = this.nearby(m);
-    i.coreOnly=this.canTake(m);
+    i.coreOnly = this.canTake(m);
     i.use =
       i.coreOnly ||
       !!(
         near &&
         (m.kit[socket(near.gear)] === "empty" ||
-          (m.id === 4 && near.gear === "rail" && m.kit.right !== "rail"))
+          ((this.relay ? m.id % 3 === 2 : m.id === 4) &&
+            (near.owner >= 0 || !this.relay || this.clock > 12) &&
+            near.gear === "rail" &&
+            m.kit.right !== "rail"))
       );
     const blocked =
       floor(m.pos.x + dir.x * 1.6, m.pos.z + dir.z * 1.6, 0.88) >
@@ -1109,24 +1225,33 @@ export class Match {
     i.jump = blocked && dist > 1;
     i.boost = i.jump;
     i.skill = !!(i.jump && m.kit.back === "jet" && m.vy < 1);
-    i.dash = dist > 9 && m.energy > 78 && distance(m.pos, m.waypoint) > 8;
+    i.dash =
+      !this.priming &&
+      dist > 9 &&
+      m.energy > 78 &&
+      distance(m.pos, m.waypoint) > 8;
     if (visible) {
-      const miss = (m.id === 3 ? 0.44 : 0.68) + range * 0.023,
+      const miss =
+          ((m.kit.right === "rail" ? 0.44 : 0.68) + range * 0.023) *
+          [1.58, 1, 0.83, 0.68][this.difficulty],
         noise = () => miss * (this.random() * 2 - 1);
-      const focus = m.id === 2 && b.kit.right !== "empty" ? 1 : 0;
+      const focus =
+        (this.relay ? m.id % 3 === 2 : m.id === 2) && b.kit.right !== "empty"
+          ? 1
+          : 0;
       i.aim = offset(
         b.pos,
         b.yaw,
         focus + noise(),
         b.size * 2.15 + noise(),
-        m.id === 3 ? -0.7 : 0,
+        m.id === 3 && !this.relay ? -0.7 : 0,
       );
       const turn = Math.atan2(i.aim.x - m.pos.x, i.aim.z - m.pos.z) - m.yaw;
       i.yaw += clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -0.094, 0.094);
       if (this.clock > m.react && Math.cos(turn) > 0.98) {
         i.right =
           range < (m.kit.right === "shot" ? 23 : 65) &&
-          Math.sin(this.clock * 3 + m.id) > -0.67;
+          Math.sin(this.clock * 3 + (this.relay ? m.id % 3 : m.id)) > -0.67;
         i.left =
           m.kit.left === "shield"
             ? m.energy > 22 && range < 21 && Math.cos(this.clock * 2) > -0.2
@@ -1256,32 +1381,69 @@ export class Match {
       this.emit("info", this.player, "加时 · 下一分定胜负");
     }
     this.reset = Math.max(0, this.reset - step);
-    const inputs=this.bots.map(m=>this.drivers
-          ? (this.drivers.get(m.id) ?? this.ai(m))
-          : m.id ? this.ai(m) : input);
+    if (this.priming && !this.reset) {
+      const active = this.bots.filter(
+        (b) => !b.dead && distance(b.pos, this.core) < 7 && b.pos.y < 5,
+      );
+      if (active.length) {
+        const contested = active.some((b) => b.team !== active[0].team);
+        this.unlock = Math.min(1, this.unlock + step / (contested ? 18 : 12));
+        if (this.unlock === 1) this.emit("info", this.player, "核心已激活");
+      }
+    }
+    const inputs = this.bots.map((m) =>
+      this.drivers
+        ? (this.drivers.get(m.id) ?? this.ai(m))
+        : m.id
+          ? this.ai(m)
+          : input,
+    );
     this.resolveUse(inputs);
-    for (const m of this.bots) this.updateMech(m, inputs[m.id]);
+    // Alternate first simulation priority instead of resolving every volley blue-first.
+    const start = this.relay
+      ? Math.round(this.clock / step) % this.bots.length
+      : 0;
+    for (let n = 0; n < this.bots.length; n++) {
+      const m = this.bots[(n + start) % this.bots.length];
+      this.updateMech(m, inputs[m.id]);
+    }
     this.advanceMissiles();
     this.objectives();
     if (this.carrier) {
       const m = this.carrier;
       this.core = { ...m.pos };
-      if (distance(m.pos, base(m.team)) < 4.5) {
+      if (
+        this.needsRelay &&
+        distance(m.pos, this.closestRelay(m.pos)) < 4 &&
+        m.pos.y < 3
+      ) {
+        const contested = this.bots.some(
+          (b) =>
+            b.team !== m.team &&
+            !b.dead &&
+            distance(b.pos, this.closestRelay(m.pos)) < 4 &&
+            b.pos.y < 3,
+        );
+        this.attune = Math.min(1, this.attune + step / (contested ? 14 : 6));
+        if (this.attune === 1) this.emit("info", m, "充能完成 · 护送回基地");
+      }
+      if (!this.needsRelay && distance(m.pos, base(m.team)) < 4.5) {
         this.score[m.team]++;
         m.captures++;
         this.emit("score", m, (m.team ? "敌方" : "我方") + "成功送回核心");
         if (this.ot || this.score[m.team] === 3) this.winner = m.team;
         this.reset = 6;
+        this.unlock = this.attune = 0;
         this.missiles.length = 0;
         this.core = p();
         this.carrier = null;
         for (const mech of this.bots) {
           if (mech.dead) continue;
           const spawn = new Mech(mech.id);
-          mech.drive=new Drive();
+          mech.drive = new Drive();
           mech.pos = spawn.pos;
           mech.yaw = spawn.yaw;
-          mech.ramWindup=mech.salvo=mech.guardLock=0;
+          mech.ramWindup = mech.salvo = mech.guardLock = 0;
           mech.vy = mech.dash = mech.nextThink = 0;
           mech.hp = 220;
           mech.energy = 100;
@@ -1300,6 +1462,7 @@ export class Match {
     ) {
       this.loose = 0;
       this.core = p();
+      this.attune = 0;
       this.emit("info", this.player, "核心已重置");
     }
     this.world.step();

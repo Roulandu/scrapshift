@@ -10,7 +10,14 @@ async function until(fn, ms = 12000) {
     await sleep(35);
   }
 }
-async function connect(name, room = "", map = 0, mode = 0, token = "") {
+async function connect(
+  name,
+  room = "",
+  map = 0,
+  mode = 0,
+  token = "",
+  version = 6,
+) {
   const w = new WebSocket(
     base.replace("http", "ws").replace(/\/$/, "") + "/match",
     { origin: new URL(base).origin },
@@ -36,7 +43,7 @@ async function connect(name, room = "", map = 0, mode = 0, token = "") {
   });
   p.send({
     type: "join",
-    version: 6,
+    version,
     token,
     id: room,
     create: !room,

@@ -448,3 +448,29 @@ html[lang="en"] h1 {
 .garage .sortie .deploy {
   width: 100%;
 }
+
+#overlay.briefing .panel {
+  padding: clamp(20px, 2.1vw, 36px);
+  width: min(450px, 92vw);
+}
+#overlay.briefing .panel > small,
+#overlay.briefing .panel > h2 {
+  display: block;
+}
+#overlay.briefing .panel > .close {
+  display: flex;
+  position: absolute;
+  right: 18px;
+  top: 18px;
+}
+#overlay.briefing .panel > h2 {
+  margin: 10px 0 26px;
+  font-size: clamp(28px, 3.4vw, 46px);
+}
+#overlay.briefing .panel .dispatch p {
+  font-size: clamp(14px, 1.08vw, 18px);
+}
+#overlay.briefing .panel > button:not(.close) {
+  padding: 14px 0;
+  font-size: 16px;
+}

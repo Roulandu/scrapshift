@@ -15,6 +15,8 @@ const gpu = process.argv.includes("--gpu");
 const names = [
   "pointer-isolation",
   "delivery",
+  "input-export",
+  "preview",
   "training",
   "salvage",
   "language",
@@ -45,7 +47,7 @@ for (const test of names) {
   const job = spawnSync(process.execPath, ["tests/" + file + ".mjs", ...args], {
     env,
     stdio: "inherit",
-    timeout: 600000,
+    timeout: file === "restart" ? 3600000 : 600000,
   });
   if (job.error) throw job.error;
   if (job.status !== 0)

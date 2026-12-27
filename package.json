@@ -1,6 +1,6 @@
 {
   "name": "scrapshift",
-  "version": "5.0.0",
+  "version": "6.0.0-preview.1",
   "description": "拆机狂潮 | SCRAPSHIFT — 组装机甲、夺取部件，在四座战场挑战五种对战规则",
   "scripts": {
     "start": "node server.cjs",
@@ -9,7 +9,7 @@
     "release": "npm run build && npm run build:server && npm run offline",
     "test:online": "node tests/rooms.mjs && node tests/takeover.mjs && node tests/online.mjs full",
     "pace": "tsx tests/pace.ts",
-    "test": "tsx tests/drive.ts && tsx tests/simulation.ts && tsx tests/operations.ts && tsx tests/geometry.ts && tsx tests/workshop.ts && tsx tests/replica.ts",
+    "test": "tsx tests/induction.ts && tsx tests/drive.ts && tsx tests/simulation.ts && tsx tests/operations.ts && tsx tests/geometry.ts && tsx tests/workshop.ts && tsx tests/replica.ts",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",

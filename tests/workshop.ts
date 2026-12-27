@@ -79,6 +79,7 @@ console.log(n, "compatible loadouts deployed and respawned");
 const g = new Match(411),
   a = g.player,
   b = g.bots[3];
+b.kit.right = "rail";
 b.pos = p(0, 0, -29);
 g.hurt(b, a, "right", 70);
 let drop = g.drops.find((d) => d.owner === 3 && d.gear === "rail")!;
@@ -142,6 +143,7 @@ console.log(
   ]);
   const alpha = battle.player,
     bravo = battle.bots[3];
+  bravo.kit.right = "rail";
   battle.markStarting(alpha);
   battle.markStarting(bravo);
   bravo.pos = p(0, 0, -29);

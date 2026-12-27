@@ -6,6 +6,7 @@ await R.init();
 const m = new Match(837),
   a = m.player,
   b = m.bots[3];
+b.kit.right = "rail";
 a.pos = p(0, 0, -7);
 b.pos = p(0, 0, 0);
 const arm = p(-1.14, 2.25, 0);
@@ -36,6 +37,7 @@ assert.equal(m.core.x, 0);
 m.time = step;
 m.tick(idle());
 assert.ok(m.ot);
+m.attune = 1;
 m.carrier = a;
 a.pos = base(0);
 m.tick(idle());
@@ -66,6 +68,7 @@ for (let i = 0; i < 75; i++) {
   assert.ok(pilot.pos.y < 1.7);
 }
 pilot.pos = p();
+check.unlock = 1;
 pilot.cd.use = 0;
 check.use(pilot);
 check.updateMech(pilot, { ...idle(), dash: true, skill: true });

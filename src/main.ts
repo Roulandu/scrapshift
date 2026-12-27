@@ -1,9 +1,19 @@
-import {actions,defaults,binding,caption,keys,valid,Pad,type Action} from "./bindings";
-const pad=new Pad();
-let capture:Action|undefined;
-let stick={x:0,z:0};
-import {Recorder} from "./recorder";
-let recorder=new Recorder();
+import { Induction } from "./induction";
+import {
+  actions,
+  defaults,
+  binding,
+  caption,
+  keys,
+  valid,
+  Pad,
+  type Action,
+} from "./bindings";
+const pad = new Pad();
+let capture: Action | undefined;
+let stick = { x: 0, z: 0 };
+import { Recorder } from "./recorder";
+let recorder = new Recorder();
 import { Online } from "./online";
 import { Training } from "./training";
 import { tr, localize, language, english } from "./language";
@@ -109,6 +119,13 @@ function save() {
   refresh();
 }
 function refresh() {
+  $("#sortie").textContent = options.induction
+    ? english
+      ? "Replay sortie"
+      : "重温首战"
+    : english
+      ? "First sortie"
+      : "紧急启动";
   $("#location").textContent =
     fields[options.field].name +
     "　/　" +
@@ -164,7 +181,7 @@ function modal(
   en: string,
   close = true,
 ) {
-  capture=undefined;
+  capture = undefined;
   panel = id;
   overlay.hidden = false;
   overlay.className = id === "garage" ? "garage" : "";
@@ -231,9 +248,34 @@ function menu() {
   view?.reset();
   unlock();
 }
+function objective() {
+  const r = rules[options.mode];
+  const key = caption(options.bindings.KeyV);
+  if (options.mode !== 0) return r;
+  const dock = options.field === 0;
+  return {
+    ...r,
+    hint: english
+      ? dock
+        ? "Prime the core · Link at either relay · Return home"
+        : "Take the core with " + key + " and return to base"
+      : dock
+        ? "激活核心 · 侧翼充能 · 送回基地"
+        : "按 " + key + " 拿取核心，返回蓝色基地",
+    detail: dock
+      ? english
+        ? "Hold the gold ring. Use " +
+          key +
+          " to pick up, charge in either blue relay, then return home. A steal halves the charge."
+        : "占住中央黄圈，按 " +
+          key +
+          " 夺核。到任一侧蓝圈充能，再送回己方基地。被敌军抢走会损失一半充能。"
+      : r.detail,
+  };
+}
 function operations() {
   const loc = fields[options.field],
-    rule = rules[options.mode];
+    rule = objective();
   const tiles = fields
     .map(
       (f, i) =>
@@ -303,22 +345,26 @@ function operations() {
   overlay.style.setProperty("--skies", "url(" + horizons + ")");
 }
 function guide() {
+  const key = (a: Action) => caption(options.bindings[a]);
   const guideKeys = [
-    [keys.slice(0,4).map(k=>caption(options.bindings[k])).join(""), "移动"],
-    [caption(options.bindings.KeyX),english?"Swap shoulder":"切换肩侧"],
-    [caption(options.bindings.KeyV),english?"Priority core":"优先夺核"],
+    [
+      ["KeyW", "KeyA", "KeyS", "KeyD"].map((k) => key(k as Action)).join(""),
+      "移动",
+    ],
+    [caption(options.bindings.KeyX), english ? "Swap shoulder" : "切换肩侧"],
+    [caption(options.bindings.KeyV), english ? "Priority core" : "优先夺核"],
     ["鼠标", "转向与瞄准"],
-    ["中键 / 左 Ctrl", "按住精瞄"],
+    [(english ? "MMB" : "中键") + " / " + key("ControlLeft"), "按住精瞄"],
     ["左键", "右臂开火"],
     ["右键", "左臂武器 / 持盾"],
-    ["Shift", "喷射冲刺"],
-    ["空格", "跳跃 / 长按飞行"],
-    ["E", "夺核 / 右臂换装"],
-    ["C", "安装到左臂"],
-    ["Q", "垂直喷射 / 导弹"],
-    ["F", "近战撞击"],
-    ["R", "强制散热"],
-    ["Tab", "战况与耐久"],
+    [key("ShiftLeft"), "喷射冲刺"],
+    [key("Space"), "跳跃 / 长按飞行"],
+    [key("KeyE"), "夺核 / 右臂换装"],
+    [key("KeyC"), "安装到左臂"],
+    [key("KeyQ"), "垂直喷射 / 导弹"],
+    [key("KeyF"), "近战撞击"],
+    [key("KeyR"), "强制散热"],
+    [key("Tab"), "战况与耐久"],
     ["Esc", "暂停 / 设置"],
   ];
   modal(
@@ -327,26 +373,70 @@ function guide() {
     "<p>" +
       rules[options.mode].name +
       " · " +
-      rules[options.mode].hint +
+      objective().hint +
       "。" +
-      rules[options.mode].detail +
+      objective().detail +
       " " +
       fields[options.field].brief +
       '</p><div class="keys">' +
       guideKeys
         .map(([k, t]) => '<div class="row"><kbd>' + k + "</kbd>" + t + "</div>")
         .join("") +
-      "</div><p>瞄准敌方四肢或背部拆下装备。靠近掉落物，按 E 拾取，背包与底盘会自动匹配部位。双臂失效时用左键发射脉冲。</p>",
+      "</div><p>" +
+      (english
+        ? "Aim for a limb to disable it. Fit the drop with " +
+          key("KeyE") +
+          ". LMB fires emergency pulses if both guns are lost."
+        : "瞄准部件将其打断，靠近后按 " +
+          key("KeyE") +
+          " 换装。双臂失效时用左键发射脉冲。") +
+      "</p><p>" +
+      (english
+        ? "Gamepad · Sticks to move and aim · RT/LT fire · LB focus · LS dash · RS shoulder · A jump · B ram · X equip · Y vent · RB back · D-pad up core / down left arm"
+        : "手柄 · 双摇杆移动和瞄准 · RT/LT 开火 · LB 精瞄 · 按左摇杆冲刺，右摇杆换肩 · A 跳跃 · B 撞击 · X 换装 · Y 散热 · RB 背部 · 方向上夺核，下换左臂") +
+      "</p>",
     "FIELD MANUAL",
   );
 }
-function keyMenu(){
-  capture=undefined;
-  modal("keys",english?"Key bindings":"按键设置",'<div class="keys rebind">'+keys.map(k=>'<div class="row"><button class="secondary" data-do="bind-'+k+'">'+caption(options.bindings[k])+'</button>'+actions[k][+english]+'</div>').join("")+'</div><p>'+(english?"Select a key, then press a new key. Esc cancels. G/T/B are reserved for the range.":"点按键后输入新键，重复绑定会交换。Esc 取消，G、T、B 为靶场保留键。")+'</p>'+btn("defaults",english?"Restore defaults":"恢复默认按键")+btn("settings","完成",true),"PILOT  /  INPUT");
+function keyMenu() {
+  capture = undefined;
+  modal(
+    "keys",
+    english ? "Key bindings" : "按键设置",
+    '<div class="keys rebind">' +
+      keys
+        .map(
+          (k) =>
+            '<div class="row"><button class="secondary" data-do="bind-' +
+            k +
+            '">' +
+            caption(options.bindings[k]) +
+            "</button>" +
+            actions[k][+english] +
+            "</div>",
+        )
+        .join("") +
+      "</div><p>" +
+      (english
+        ? "Select a key, then press a new key. Esc cancels. G/T/B are reserved for the range."
+        : "点按键后输入新键，重复绑定会交换。Esc 取消，G、T、B 为靶场保留键。") +
+      "</p>" +
+      btn("defaults", english ? "Restore defaults" : "恢复默认按键") +
+      btn("settings", "完成", true),
+    "PILOT  /  INPUT",
+  );
 }
 function settings() {
   const slider = (
-    k: "sensitivity" | "vertical" | "chase" | "lens" | "volume" | "shake" | "recoil" | "fine",
+    k:
+      | "sensitivity"
+      | "vertical"
+      | "chase"
+      | "lens"
+      | "volume"
+      | "shake"
+      | "recoil"
+      | "fine",
     title: string,
   ) =>
     '<label class="row">' +
@@ -358,7 +448,11 @@ function settings() {
     '" min="0" max="100"><b>' +
     options[k] +
     "</b></label>";
-  const select = (k: "quality" | "gpu" | "classic" | "dynamic", title: string, items: string[]) =>
+  const select = (
+    k: "quality" | "gpu" | "classic" | "dynamic" | "difficulty",
+    title: string,
+    items: string[],
+  ) =>
     '<label class="row">' +
     title +
     '<select data-key="' +
@@ -380,13 +474,28 @@ function settings() {
   modal(
     "settings",
     "游戏设置",
-    select("classic",english?"Handling (offline)":"驾驶模式（离线）",english?["Inertia","Classic 5.0"]:["惯性驾驶","经典 5.0"])+
-      btn("keys",english?"Key bindings":"按键设置")+
-      slider("sensitivity", english?"Horizontal sensitivity":"水平灵敏度") +
-      slider("vertical", english?"Vertical sensitivity":"垂直灵敏度") +
-      slider("chase", english?"Camera distance":"跟随距离") +
-      slider("lens", english?"Field of view":"视野范围") +
-      select("dynamic",english?"Dynamic FOV":"动态视野",english?["Off","On"]:["关闭","开启"])+
+    select(
+      "classic",
+      english ? "Handling (offline)" : "驾驶模式（离线）",
+      english ? ["Inertia", "Classic 5.0"] : ["惯性驾驶", "经典 5.0"],
+    ) +
+      select(
+        "difficulty",
+        english ? "Offline AI" : "单机难度",
+        english
+          ? ["Rookie", "Standard", "Elite", "Expert"]
+          : ["新手", "普通", "精英", "专家"],
+      ) +
+      btn("keys", english ? "Key bindings" : "按键设置") +
+      slider("sensitivity", english ? "Horizontal sensitivity" : "水平灵敏度") +
+      slider("vertical", english ? "Vertical sensitivity" : "垂直灵敏度") +
+      slider("chase", english ? "Camera distance" : "跟随距离") +
+      slider("lens", english ? "Field of view" : "视野范围") +
+      select(
+        "dynamic",
+        english ? "Dynamic FOV" : "动态视野",
+        english ? ["Off", "On"] : ["关闭", "开启"],
+      ) +
       slider("fine", "精瞄灵敏度") +
       slider("recoil", "镜头后坐") +
       slider("shake", "镜头震动") +
@@ -401,7 +510,13 @@ function settings() {
 overlay.oninput = (e) => {
   const el = e.target as HTMLInputElement,
     k = el.dataset.key as
-      | "sensitivity" | "vertical" | "chase" | "lens" | "dynamic" | "classic"
+      | "sensitivity"
+      | "vertical"
+      | "chase"
+      | "lens"
+      | "dynamic"
+      | "classic"
+      | "difficulty"
       | "shake"
       | "volume"
       | "quality"
@@ -415,6 +530,8 @@ overlay.oninput = (e) => {
     options.muted = false;
     sound.play(484, 235, 0.064, 0.22);
   }
+  if (k === "difficulty" && match && !net.live)
+    match.difficulty = options.difficulty;
   if (k === "quality") view?.settings(options.quality);
   save();
 };
@@ -625,6 +742,7 @@ const held = new Set<string>(),
 function unlock() {
   sound.ambience();
   if (document.pointerLockElement) document.exitPointerLock();
+  recorder.pending = undefined;
   held.clear();
   pressed.clear();
 }
@@ -650,7 +768,8 @@ function pause() {
         (english ? "Copy invite" : "复制邀请链接") +
         '</button></div><div id="netError" role="status"></div>'
       : "") +
-      btn("resume", "继续战斗", true) + btn("telemetry",english?"Export local run data":"导出本局数据") +
+      btn("resume", "继续战斗", true) +
+      btn("telemetry", english ? "Export local run data" : "导出本局数据") +
       (match instanceof Training ? btn("garage", "返回工坊") : "") +
       btn("settings", "游戏设置") +
       btn("guide", "操作指南") +
@@ -661,7 +780,15 @@ function pause() {
   if (net.live) ($("#share") as HTMLInputElement).value = net.url;
 }
 function back() {
-  if(panel==="keys"){capture=undefined;settings();return}
+  if (panel === "brief") {
+    menu();
+    return;
+  }
+  if (panel === "keys") {
+    capture = undefined;
+    settings();
+    return;
+  }
   if (state === "online" || state === "warm") {
     net.exit();
     return;
@@ -682,6 +809,62 @@ function result() {
   view.scene.render();
   view.engine.endFrame();
   unlock();
+  if (match instanceof Induction) {
+    if (match.winner === 0) {
+      if (!options.induction) {
+        const t = recover(options.shop, "rail", 3, 0, 1);
+        t.pilot = "R-13";
+        t.sortie = true;
+        if (!options.collections.includes("rail"))
+          options.collections.push("rail");
+      }
+      options.induction = true;
+    }
+    save();
+    const won = match.winner === 0;
+    modal(
+      "debrief",
+      won
+        ? english
+          ? "Extraction complete"
+          : "撤离成功"
+        : english
+          ? "Sortie failed"
+          : "行动失败",
+      "<p>" +
+        (won
+          ? english
+            ? "R-13 destroyed. Your workshop is ready."
+            : "R-13 已击毁。回到机库，在仓库中查看回收的电磁炮。"
+          : english
+            ? "Try again and keep the cannon in your sights."
+            : "瞄准敌机画面左侧的电磁炮，小心靠近后再换装。") +
+        "</p>" +
+        '<div class="row">' +
+        (english ? "Time" : "行动用时") +
+        "<b>" +
+        Math.round(match.clock) +
+        ' s</b></div><div class="row">' +
+        (english ? "Disarms / Reversals" : "拆卸 / 夺械反杀") +
+        "<b>" +
+        recorder.stats.breaks +
+        " / " +
+        recorder.stats.counters +
+        "</b></div>" +
+        (won
+          ? btn(
+              "garage",
+              english ? "Return to workshop" : "带战利品回工坊",
+              true,
+            )
+          : btn("deploy-intro", english ? "Retry" : "重新出击", true)) +
+        btn("telemetry", english ? "Export local run data" : "导出本局数据") +
+        btn("home", "返回主菜单"),
+      "01   /   EMERGENCY START",
+      false,
+    );
+    return;
+  }
   options.games++;
   options.wins += +(match.winner === 0);
   save();
@@ -701,7 +884,14 @@ function result() {
         ["击毁", m.kills],
         ["被击毁", m.deaths],
         ["安装模块", m.salvage],
-        [english?"Disarms / Stolen / Reversals":"拆除 / 夺装 / 反杀", [recorder.stats.breaks, recorder.stats.stolen, recorder.stats.counters].join(" · ")],
+        [
+          english ? "Disarms / Stolen / Reversals" : "拆除 / 夺装 / 反杀",
+          [
+            recorder.stats.breaks,
+            recorder.stats.stolen,
+            recorder.stats.counters,
+          ].join(" · "),
+        ],
         [match.rule.action, m.captures],
       ]
         .map(([k, v]) => '<div class="row">' + k + "<b>" + v + "</b></div>")
@@ -711,6 +901,7 @@ function result() {
       " 件　" +
       loot.slice(-4).map(summary).join("　") +
       "</p>" +
+      btn("telemetry", english ? "Export local run data" : "导出本局数据") +
       (net.live
         ? btn("return-room", "返回房间", true) + btn("home", "返回主菜单")
         : btn("garage", "前往机甲工坊") +
@@ -733,7 +924,40 @@ let last = performance.now(),
   acc = 0,
   samples = 0,
   sampleTime = 0;
-async function launch(play: boolean, practice = false, online = false) {
+async function briefing() {
+  await launch(false);
+  if (state !== "garage") return;
+  view.angle = 2.58;
+  modal(
+    "brief",
+    english ? "Emergency Start" : "紧急启动",
+    '<div class="dispatch"><strong>' +
+      (english ? "TIDAL DOCKS · RECOVERY TEAM" : "潮汐拆船厂　/　07 号回收组") +
+      "</strong><p>" +
+      (english
+        ? "R-13 has gone rogue. Its railgun is our way out. Disable the arm, mount the gun and make it back to the blue ring."
+        : "警戒机 R-13 失控，封锁了船坞。打断它的炮臂，装上电磁炮，用它打开撤离通道。") +
+      '</p><div class="row">' +
+      (english ? "Issued loadout" : "本次配发") +
+      "<b>M-07　/　" +
+      (english ? "Gatling + Shield" : "加特林 + 能量盾") +
+      '</b></div><div class="row">' +
+      (english ? "First recovery" : "首次回收") +
+      "<b>R-13　/　" +
+      (english ? "Railgun" : "电磁炮") +
+      "</b></div></div>" +
+      btn("deploy-intro", english ? "Deploy" : "启动机甲", true) +
+      btn("play", english ? "Skip to skirmish" : "跳过教学，直接对战"),
+    "FIRST SORTIE   /   01",
+  );
+  overlay.className = "garage briefing";
+}
+async function launch(
+  play: boolean,
+  practice = false,
+  online = false,
+  intro = false,
+) {
   if (state === "load") return;
   state = "load";
   hide();
@@ -741,7 +965,9 @@ async function launch(play: boolean, practice = false, online = false) {
   refresh();
   if (play && !online) lock();
   try {
-    const location = play && !practice ? options.field : 0;
+    const location = play && !practice && !intro ? options.field : 0;
+    if (intro)
+      $("#load small").textContent = english ? "Emergency Start" : "紧急启动";
     if (practice) $("#load small").textContent = tr("工坊试射");
     selectField(location);
     if (view && view.location !== location) {
@@ -754,19 +980,24 @@ async function launch(play: boolean, practice = false, online = false) {
       view = await create(canvas, !!options.gpu);
       view.settings(options.quality);
     }
-    view.config=options;view.shoulder=1;view.sideBlend=1;
+    view.config = options;
+    view.shoulder = 1;
+    view.sideBlend = 1;
     view.reset();
     match?.dispose();
-    match = practice
-      ? new Training(active().kit)
-      : new Match(undefined, play ? options.mode : 0, { ...active().kit });
+    match = intro
+      ? new Induction(options.induction)
+      : practice
+        ? new Training(active().kit)
+        : new Match(undefined, play ? options.mode : 0, { ...active().kit });
+    if (!online) match.difficulty = options.difficulty;
     if (play && !practice) {
       const key = online ? net.id + "/" + net.room?.round : "";
       if (!online || key !== joined) options.shop.match++;
       joined = key;
       save();
     } else if (!practice) bench = new Bench();
-    recorder=new Recorder();
+    recorder = new Recorder();
     hud = new Hud(hud.canvas);
     hud.canvas.hidden = !play;
     home.hidden = true;
@@ -799,7 +1030,10 @@ document.addEventListener("click", (e) => {
   const b = (e.target as Element).closest<HTMLElement>("[data-do]");
   if (!b) return;
   const id = b.dataset.do!;
-  if(id==="telemetry"){recorder.export(match);return}
+  if (id === "telemetry") {
+    recorder.export(match);
+    return;
+  }
   sound.start();
   sound.play(640, 285, 0.12, 0.22);
   if (state === "garage") assemble(id);
@@ -850,11 +1084,21 @@ document.addEventListener("click", (e) => {
       : document.documentElement.requestFullscreen()
     ).catch(() => {});
   }
+  if (id === "induction") void briefing();
+  if (id === "deploy-intro") void launch(true, false, false, true);
   if (id === "practice") void launch(true, true);
   if (id === "play" || id === "garage") void launch(id === "play");
-  if(id==="keys")keyMenu();
-  if(id==="defaults"){options.bindings=defaults();save();keyMenu()}
-  if(id.startsWith("bind-")){keyMenu();capture=id.slice(5) as Action;$('[data-do="'+id+'"]').textContent="…"}
+  if (id === "keys") keyMenu();
+  if (id === "defaults") {
+    options.bindings = defaults();
+    save();
+    keyMenu();
+  }
+  if (id.startsWith("bind-")) {
+    keyMenu();
+    capture = id.slice(5) as Action;
+    $('[data-do="' + id + '"]').textContent = "…";
+  }
   if (id === "settings") settings();
   if (id === "guide") guide();
   if (id === "home") menu();
@@ -879,13 +1123,19 @@ document.onpointerlockchange = () => {
   if (!document.pointerLockElement && state === "play") pause();
 };
 window.onkeydown = (e) => {
-  if(capture&&panel==="keys"){
+  if (capture && panel === "keys") {
     e.preventDefault();
-    if(e.code==="Escape"){keyMenu();return}
-    if(!valid(e.code)||e.repeat)return;
-    const other=binding(options.bindings,e.code);
-    if(other)options.bindings[other]=options.bindings[capture];
-    options.bindings[capture]=e.code;save();keyMenu();return;
+    if (e.code === "Escape") {
+      keyMenu();
+      return;
+    }
+    if (!valid(e.code) || e.repeat) return;
+    const other = binding(options.bindings, e.code);
+    if (other) options.bindings[other] = options.bindings[capture];
+    options.bindings[capture] = e.code;
+    save();
+    keyMenu();
+    return;
   }
   if (e.code === "Escape" && !e.repeat) {
     if (state === "play") pause();
@@ -898,6 +1148,7 @@ window.onkeydown = (e) => {
   if (!e.repeat && match instanceof Training) {
     if (e.code === "KeyG") match.moving = !match.moving;
     if (e.code === "KeyT") {
+      recorder = new Recorder();
       match.resetRange();
       view.reset();
       view.livery(active(), options.shop.parts);
@@ -908,12 +1159,17 @@ window.onkeydown = (e) => {
       return;
     }
   }
-  const key=binding(options.bindings,e.code);if(!key)return;
-  e.preventDefault();if (!e.repeat) {pressed.add(key);recorder.press()}
+  const key = binding(options.bindings, e.code);
+  if (!key) return;
+  e.preventDefault();
+  if (!e.repeat) {
+    pressed.add(key);
+    recorder.press();
+  }
   held.add(key);
 };
 window.onkeyup = (e) => {
-  held.delete(binding(options.bindings,e.code)??e.code);
+  held.delete(binding(options.bindings, e.code) ?? e.code);
 };
 canvas.oncontextmenu = (e) => e.preventDefault();
 window.addEventListener(
@@ -973,12 +1229,19 @@ window.onmousemove = (e) => {
     (0.0006 + options.sensitivity * 0.000039) *
     (1 - view.zoom * (1 - options.fine * 0.009 - 0.1));
   view.yaw += e.movementX * f;
-  view.pitch = clamp(view.pitch - e.movementY * f*(.0006+options.vertical*.000039)/(.0006+options.sensitivity*.000039), -1.15, 0.85);
+  view.pitch = clamp(
+    view.pitch -
+      (e.movementY * f * (0.0006 + options.vertical * 0.000039)) /
+        (0.0006 + options.sensitivity * 0.000039),
+    -1.15,
+    0.85,
+  );
 };
 function input(): Input {
-  const check = (k: string) => held.has(k) || pad.previous.has(k)||pressed.has(k);
-  const a = clamp(+check("KeyD") - +check("KeyA")+stick.x,-1,1),
-    b = clamp(+check("KeyW") - +check("KeyS")+stick.z,-1,1),
+  const check = (k: string) =>
+    held.has(k) || pad.previous.has(k) || pressed.has(k);
+  const a = clamp(+check("KeyD") - +check("KeyA") + stick.x, -1, 1),
+    b = clamp(+check("KeyW") - +check("KeyS") + stick.z, -1, 1),
     yaw = view.yaw,
     c = Math.cos(yaw),
     s = Math.sin(yaw);
@@ -987,7 +1250,7 @@ function input(): Input {
     z: b * c - a * s,
     yaw,
     aim: view.aim(match).end,
-    classic: !net.live&&!!options.classic,
+    classic: !net.live && !!options.classic,
     focus: check("ControlLeft") || check("M1"),
     right: check("M0"),
     left: check("M2"),
@@ -1013,13 +1276,14 @@ function processEvents() {
         match.player.kit,
         e.type === "spawn" ? undefined : match.player.registered,
       );
-    recorder.log(e,match.clock);
+    recorder.log(e, match.clock);
     view.event(e);
     sound.effect(e, match.player);
     hud.event(e, match.clock);
     if (
       !e.id &&
       e.type === "swap" &&
+      !(match instanceof Induction) &&
       e.recovered &&
       e.gear &&
       e.source != null
@@ -1065,11 +1329,13 @@ function frame(now: number) {
     view.draw(match, dt, 0);
     return;
   }
-  const next=pad.read(dt,pressed);stick=next;
-  view.yaw+=next.yaw;view.pitch=clamp(view.pitch+next.pitch,-1.15,.85);
-  if(pressed.delete("KeyX"))view.shoulder*=-1;
-  view.config=options;
-  hud.bindings=options.bindings;
+  const next = pad.read(dt, pressed);
+  stick = next;
+  view.yaw += next.yaw;
+  view.pitch = clamp(view.pitch + next.pitch, -1.15, 0.85);
+  if (pressed.delete("KeyX")) view.shoulder *= -1;
+  view.config = options;
+  hud.bindings = options.bindings;
   view.recoil = options.recoil / 100;
   if (net.live) net.tick(dt, view.yaw, input, pressed.size > 0);
   else {
@@ -1081,8 +1347,8 @@ function frame(now: number) {
   }
   processEvents();
   view.draw(match, dt, options.shake / 100);
-  hud.draw(match, view, held.has("Tab"));
-  recorder.draw(match);
+  hud.draw(match, view, held.has("Tab") || pad.previous.has("Tab"));
+  recorder.draw(match, pressed.size === 0);
   if (match.winner >= 0) result();
   if (options.quality === 1) {
     samples++;

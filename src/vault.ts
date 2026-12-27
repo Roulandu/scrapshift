@@ -32,9 +32,14 @@ export class Vault {
       });
       this.revision = data?.revision ?? 0;
       const p = migrate(data);
-      if(data&&!data.driveVersion){
-        const tx=this.db.transaction("profile","readwrite");
-        tx.objectStore("profile").add(data,"before-drive-"+this.revision).onerror=e=>{e.preventDefault();e.stopPropagation()};
+      if (data && !data.driveVersion) {
+        const tx = this.db.transaction("profile", "readwrite");
+        tx
+          .objectStore("profile")
+          .add(data, "before-drive-" + this.revision).onerror = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        };
       }
       this.usable = true;
       return p;
@@ -45,7 +50,11 @@ export class Vault {
             localStorage.getItem("scrapshift.backup") ?? "null",
           );
           const p = migrate(item);
-          if(item&&!item.driveVersion)localStorage.setItem("scrapshift.before-drive",JSON.stringify(item));
+          if (item && !item.driveVersion)
+            localStorage.setItem(
+              "scrapshift.before-drive",
+              JSON.stringify(item),
+            );
           this.revision = item?.revision ?? 0;
           this.fallback = this.usable = true;
           this.warn("主存档不可用，临时使用本机备用存档，请在工坊导出备份");

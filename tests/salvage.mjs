@@ -19,21 +19,25 @@ try {
       .first()
       .click();
   const snap = (name) =>
-    p.screenshot({ path: "comparisons/" + name + ".jpg", quality: 96 });
+    p.screenshot({
+      path: (process.env.DRIVE_RESULTS || "comparisons/") + name + ".jpg",
+      quality: 96,
+    });
   const wait = (ms) => p.waitForTimeout(ms);
-  const read = () =>
+  const read = (key = "settings") =>
     p.evaluate(
-      () =>
+      (key) =>
         new Promise((res) => {
           const req = indexedDB.open("scrapshift");
           req.onsuccess = () => {
             const r = req.result
               .transaction("profile")
               .objectStore("profile")
-              .get("settings");
+              .get(key);
             r.onsuccess = () => res(r.result);
           };
         }),
+      key,
     );
   await p.goto(url);
   await p.waitForSelector("#home:not([inert])");
@@ -68,6 +72,10 @@ try {
   await click("mount-2-left");
   await wait(250);
   const old = await read();
+  const backup = await read("before-drive-0");
+  assert.equal(backup.games, 41);
+  assert.deepEqual(backup.collections, ["tank", "shot", "jet"]);
+  assert.equal(backup.driveVersion, undefined);
   assert.equal(old.games, 41);
   assert.equal(old.wins, 17);
   assert.equal(old.sensitivity, 51);

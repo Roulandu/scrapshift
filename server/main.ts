@@ -102,7 +102,7 @@ async function main() {
   }, 8);
   server.listen(port, host, () =>
     console.log(
-      "SCRAPSHIFT 5.0 | http://127.0.0.1:" +
+      "SCRAPSHIFT 6.0 Preview | http://127.0.0.1:" +
         port +
         " | " +
         (base || "http://" + ip + ":" + port),

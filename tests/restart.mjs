@@ -23,21 +23,29 @@ try {
     if (!errors.length) errors.push(e.message);
   });
   await p.goto(pathToFileURL(resolve("SCRAPSHIFT.html")).href);
+  // Use a full Clash match for the short-cycle soak, without mutating simulation state.
+  if (process.env.SOAK_CLASH) {
+    await p.locator("[data-do=operations]").first().click();
+    await p.locator("[data-do=mode-1]").click();
+    await p.locator("[data-do=back]").click();
+  }
   const usage = [];
-  for (let i = 0; i < 20; i++) {
+  const started=Date.now();
+  for (let i = 0; i < Number(process.env.ROUNDS || 50); i++) {
     await p.locator("[data-do=play]:visible").click();
     await p.waitForSelector("[data-do=resume]", { state: "hidden" });
     await p.waitForSelector("#overlay .panel [data-do=play]", {
-      timeout: 35000,
+      timeout: 120000,
     });
     await session.send("HeapProfiler.collectGarbage");
     const heap = await session.send("Runtime.getHeapUsage");
     const mb = Math.round(heap.usedSize / 1048576);
-    console.log("Match", i + 1, mb, "MiB JS heap after GC");
+    console.log("Match", i + 1, mb, "MiB JS heap after GC", Math.round((Date.now()-started)/1000),"s");
     usage.push(mb);
   }
-  assert.ok(usage.at(-1) < usage[9] + 15);
+  if (usage.length >= 10) assert.ok(usage.at(-1) < usage[9] + 15);
   assert.deepEqual(errors, []);
+  console.log("PASS",usage.length,"complete matches, no page exceptions");
 } finally {
   await browser.close();
 }

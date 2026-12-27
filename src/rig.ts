@@ -48,6 +48,7 @@ export class Rig {
   land = 0;
   lastVy = 0;
   walk = 0;
+  skid = 0;
   lean = 0;
   bodyYaw = 0;
   old = p();
@@ -225,9 +226,19 @@ export class Rig {
           this.parts.push(warning);
         }
       } else {
-        const joint=add("socket"+a,"lock",body,.931*a,2.56,-.06,a);
-        joint.rotation.z=a*Math.PI/2;joint.scaling.setAll(1.65);
-        if(a>0&&["empty","shield"].includes(m.kit.left))add("gun1","pulse",body,.64,2.21,.34);
+        const joint = add(
+          "socket" + a,
+          "lock",
+          body,
+          0.931 * a,
+          2.56,
+          -0.06,
+          a,
+        );
+        joint.rotation.z = (a * Math.PI) / 2;
+        joint.scaling.setAll(1.65);
+        if (a > 0 && ["empty", "shield"].includes(m.kit.left))
+          add("gun1", "pulse", body, 0.64, 2.21, 0.34);
       }
       if (m.kit.legs === "spring") {
         const hip = add("hip" + a, "hip", this.root, 0.537 * a, 1.58, 0, a);
@@ -347,6 +358,12 @@ export class Rig {
       ) * Math.exp(-8 * dt);
     this.previousYaw = m.yaw;
     this.guard += (+m.shield - this.guard) * (1 - Math.exp(-18 * dt));
+    this.skid = clamp(
+      this.skid * Math.exp(-dt * 12) +
+        (air ? 0 : Math.max(0, this.previousSpeed - speed) * 0.32),
+      0,
+      0.29,
+    );
     this.pitchRate += clamp(speed - this.previousSpeed, -1, 1) * 1.05;
     this.previousSpeed = speed;
     for (let t = dt; t > 0; t -= 0.01) {
@@ -390,7 +407,8 @@ export class Rig {
     const body = this.node("body")!,
       head = this.node("head")!;
     body.rotation.set(
-      this.lean - m.ramWindup*1.25+
+      this.lean -
+        m.ramWindup * 1.25 +
         this.damp -
         this.hit * 0.044 -
         0.046 * Math.max(...this.recoil),
@@ -453,7 +471,8 @@ export class Rig {
             : -0.525 * Math.cos((cycle - 0.5) * 2 * Math.PI);
         const reach = air
           ? 0.21 * s
-          : travel * walk * this.reverse + (this.v.garage ? 0.164 * s : 0);
+          : (travel * walk + this.skid * s) * this.reverse +
+            (this.v.garage ? 0.164 * s : 0);
         const ahead = offset(m.pos, m.yaw + turn, s * 0.489, 0, reach);
         const stepUp = clamp(
           floor(ahead.x, ahead.z, 0, m.pos.y) - m.pos.y,
@@ -544,7 +563,12 @@ export class Rig {
         this.lean;
       arm.position.y =
         2.581 + (0.023 * phase - 0.049 * this.travel[j]) + 0.086 * this.stance;
-      arm.rotation.y = -s * (0.139 - 0.071 * this.stance+(g==="blade"?m.charge[hand]*4:0)) + this.yawLag * 0.22;
+      arm.rotation.y =
+        -s *
+          (0.139 -
+            0.071 * this.stance +
+            (g === "blade" ? m.charge[hand] * 4 : 0)) +
+        this.yawLag * 0.22;
       // Roll the elbow outward so the angled forearm clears the shoulder silhouette.
       const brace =
         !this.id && !this.v.garage && ["gat", "rail", "shot"].includes(g)

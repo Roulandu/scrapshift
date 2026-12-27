@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { connect, until, sleep, sockets } from "./room-client.mjs";
 let timer;
 try {
-  const a = await connect("host");
+  assert.equal(
+    (await connect("legacy", "", 0, 0, "", 5)).error?.why,
+    "version",
+  );
+  console.log("Protocol 5 explicitly rejected");
+  const a = await connect("host", "", 1, 0);
   const id = a.room.id;
   const all = [a];
   for (let i = 1; i < 6; i++) all.push(await connect("driver" + i, id));
@@ -59,7 +64,7 @@ try {
     a.events.some((e) => e.type === "hit" && e.id === 0 && e.source === 3),
   );
   console.log(
-    "Six human seats, reciprocal damage and synchronized disarm",
+    "Six automated WS seats, reciprocal damage and synchronized disarm",
     a.frame.clock,
     a.frame.bots[0].hp,
     b.frame.bots[3].hp,

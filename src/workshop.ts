@@ -7,7 +7,7 @@ import {
   weights,
   pilots,
 } from "./match";
-import { defaults,restoreKeys } from "./bindings";
+import { defaults, restoreKeys } from "./bindings";
 import { fields, rules } from "./operations";
 export const choices: Record<Slot, Gear[]> = {
   right: ["gat", "shot", "rail", "blade", "shield"],
@@ -45,6 +45,7 @@ export type Trophy = {
   gear: Gear;
   source: number;
   pilot?: string;
+  sortie?: true;
   map: number;
   mode: number;
   match: number;
@@ -89,9 +90,11 @@ export const origin = (t: Trophy) =>
           ? "焚城者"
           : pilots[t.source];
 export const stamp = (t: Trophy) =>
-  t.source === -2
-    ? "历史档案"
-    : fields[t.map].name + " · " + rules[t.mode].name;
+  t.sortie
+    ? "紧急启动"
+    : t.source === -2
+      ? "历史档案"
+      : fields[t.map].name + " · " + rules[t.mode].name;
 export function recover(
   shop: Shop,
   gear: Gear,
@@ -178,6 +181,7 @@ export function restore(data: unknown, legacy: Gear[] = []) {
         !!rules[t.mode],
     );
     shop.parts.push({
+      ...(t.sortie === true ? { sortie: true as const } : {}),
       gear: t.gear,
       id: t.id,
       map: t.map,
@@ -235,8 +239,15 @@ export function profile() {
     recoil: 70,
     fine: 53,
     sensitivity: 45,
-    vertical:45, lens:46, chase:53, dynamic:1, classic:0, bindings:defaults(),
-    driveVersion:1, induction:false,
+    vertical: 45,
+    lens: 46,
+    chase: 53,
+    dynamic: 1,
+    classic: 0,
+    bindings: defaults(),
+    difficulty: 1,
+    driveVersion: 1,
+    induction: false,
     volume: 48,
     muted: false,
     shake: 55,
@@ -254,11 +265,17 @@ export function migrate(data: unknown): Profile {
   if (data == null) return out;
   const p = data as Profile;
   for (const k of [
+    "difficulty",
     "field",
     "mode",
     "recoil",
     "fine",
-    "sensitivity","vertical","lens","chase","dynamic","classic",
+    "sensitivity",
+    "vertical",
+    "lens",
+    "chase",
+    "dynamic",
+    "classic",
     "volume",
     "shake",
     "quality",
@@ -271,7 +288,10 @@ export function migrate(data: unknown): Profile {
         {
           field: fields.length - 1,
           mode: rules.length - 1,
-          gpu: 1,classic:1,dynamic:1,
+          gpu: 1,
+          classic: 1,
+          dynamic: 1,
+          difficulty: 3,
           quality: 2,
           games: Number.MAX_SAFE_INTEGER,
           wins: Number.MAX_SAFE_INTEGER,
@@ -279,9 +299,9 @@ export function migrate(data: unknown): Profile {
       )[k] ?? 100;
     if (count(p[k]) && p[k] <= cap) out[k] = p[k];
   }
-  out.bindings=restoreKeys(p.bindings);
-  out.induction=p.induction===true;
-  if(p.vertical===undefined)out.vertical=out.sensitivity;
+  out.bindings = restoreKeys(p.bindings);
+  out.induction = p.induction === true;
+  if (p.vertical === undefined) out.vertical = out.sensitivity;
   out.english = p.english === true;
   out.muted = !!p.muted;
   out.shop = restore(p.shop, Array.isArray(p.collections) ? p.collections : []);

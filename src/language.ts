@@ -323,6 +323,19 @@ const catalog: Record<string, string> = {
   "保存失败，请在机甲工坊导出备份":
     "Save failed. Export a backup in the workshop.",
 };
+Object.assign(catalog, {
+  中键: "MMB",
+  紧急启动: "First sortie",
+  重温首战: "Replay sortie",
+  电磁炮已安装: "Railgun ready",
+  反击: "Reversal",
+  护盾过载: "Shield overloaded",
+  核心已激活: "Core online",
+  "充能完成 · 护送回基地": "Charged · Return to base",
+  夺械反杀: "Reversal",
+  夺核: "Core",
+  换肩: "Shoulder",
+});
 const pattern = new RegExp(
   Object.keys(catalog)
     .sort((a, b) => b.length - a.length)

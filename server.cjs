@@ -11803,6 +11803,58 @@ var import_websocket_server = __toESM(require_websocket_server(), 1);
 // server/rooms.ts
 var import_node_crypto = require("node:crypto");
 
+// src/drive.ts
+var tuning = {
+  light: { start: 0.075, stop: 0.09, turn: 0.095, dash: 32, cost: 13 },
+  medium: { start: 0.1, stop: 0.12, turn: 0.135, dash: 29, cost: 15 },
+  heavy: { start: 0.155, stop: 0.175, turn: 0.195, dash: 25, cost: 17 },
+  jumpBuffer: 0.14,
+  edge: 0.095,
+  ads: 0.16,
+  shoulder: 2.03
+};
+function handling(m2) {
+  return m2.kit.legs === "tank" || m2.mass >= 17 ? tuning.heavy : m2.mass <= 11 ? tuning.light : tuning.medium;
+}
+var Drive = class {
+  x = 0;
+  z = 0;
+  buffer = 0;
+  edge = 0;
+  jump(i2, on, dt) {
+    this.edge = on ? tuning.edge : Math.max(0, this.edge - dt);
+    this.buffer = i2.jump ? tuning.jumpBuffer : Math.max(0, this.buffer - dt);
+    if (i2.classic) {
+      this.buffer = this.edge = 0;
+      return i2.jump && on;
+    }
+    if (this.buffer > 0 && this.edge > 0) {
+      this.buffer = this.edge = 0;
+      return true;
+    }
+    return false;
+  }
+  move(m2, i2, dt, speed) {
+    const n2 = Math.max(1, Math.hypot(i2.x, i2.z)), x2 = i2.x * speed / n2, z2 = i2.z * speed / n2;
+    const d2 = handling(m2);
+    if (m2.dash) {
+      const v2 = i2.classic ? 29 : d2.dash;
+      this.x = m2.dx * speed;
+      this.z = m2.dz * speed;
+      return { vx: m2.dx * v2, vz: m2.dz * v2 };
+    }
+    const a2 = x2 - this.x, b2 = z2 - this.z, changing = x2 * this.x + z2 * this.z < 0;
+    const interval = !x2 && !z2 ? d2.stop : changing ? d2.turn * 0.5 : d2.start;
+    const k2 = i2.classic ? 1 : Math.min(
+      1,
+      dt * speed / (interval * Math.max(1e-6, Math.hypot(a2, b2)))
+    );
+    this.x += a2 * k2;
+    this.z += b2 * k2;
+    return { vx: this.x, vz: this.z };
+  }
+};
+
 // src/operations.ts
 var rules = [
   {
@@ -11873,9 +11925,10 @@ var base = (t2) => p2(0, 0, t2 ? 35 : -35);
 var arena = [];
 var blocks = [
   [
+    [0, 15.8, 9.6, 4.7, 3.2, "blast"],
     [10, 25, 10, 3.6, 4, "rust"],
     [-12, 27, 5, 5.5, 9, "hangar"],
-    [-6, 15, 4, 3.6, 9, "blue"],
+    [-8.7, 16, 3.8, 3.6, 6, "blue"],
     [12, 10, 9, 3.6, 4, "blue"],
     [22, 20, 5, 3.6, 10, "white"],
     [-21, 12, 11, 4.6, 7, "deck"],
@@ -12174,12 +12227,17 @@ var Mech = class {
   dz = 0;
   boost = false;
   shield = false;
+  guardLock = 0;
+  ramWindup = 0;
+  salvo = 0;
+  spool = { right: 0, left: 0 };
   cd = { right: 0, left: 0, skill: 0, ram: 0, dash: 0, use: 0, vent: 0 };
   charge = { right: 0, left: 0 };
   heat = { right: 0, left: 0 };
   armor = { ...durability };
   kit;
   // Only unregistered field hardware may enter the permanent inventory.
+  takenFrom = {};
   registered = {};
   issued = {};
   kills = 0;
@@ -12188,6 +12246,7 @@ var Mech = class {
   salvage = 0;
   team;
   stride = 0;
+  drive = new Drive();
   speed = 0;
   focused = false;
   pitch = 0;
@@ -12220,7 +12279,7 @@ var guns = {
   rail: [84, 1.25, 15e-4, 120, 38, 1],
   pulse: [17, 0.28, 9e-3, 58, 8, 1],
   blade: [86, 0.66, 0.01, 5, 10, 1],
-  pod: [64, 5, 0, 65, 0, 1]
+  pod: [43, 5, 0, 65, 0, 1]
 };
 var hitboxes = [
   ["right", 1.225, 2.51, 0.27, 1.07, 1.815, 1.6],
@@ -12240,6 +12299,11 @@ var Match = class {
     this.seed = seed;
     this.mode = mode;
     this.startingKit = startingKit;
+    this.relay = field === 0 && mode === 0;
+    if (this.relay) {
+      for (const id of [3, 4, 5])
+        this.bots[id].kit = { ...this.bots[id - 3].kit };
+    }
     if (startingKit) this.player.kit = { ...startingKit };
     this.markStarting(this.player);
     this.time = this.rule.duration;
@@ -12311,6 +12375,21 @@ var Match = class {
   core = p2();
   reset = 0;
   loose = 0;
+  // Dock relay. Either team can finish priming. A change of team halves the stored charge.
+  relay = false;
+  difficulty = 1;
+  unlock = 0;
+  attune = 0;
+  linkedTeam = -1;
+  get priming() {
+    return this.relay && this.unlock < 1 && !this.ot;
+  }
+  get needsRelay() {
+    return this.relay && this.attune < 1 && !this.ot;
+  }
+  closestRelay(q2) {
+    return distance(q2, sectors[1]) < distance(q2, sectors[2]) ? sectors[1] : sectors[2];
+  }
   nextId = 0;
   drops = [];
   events = [];
@@ -12399,31 +12478,68 @@ var Match = class {
     this.world.removeRigidBody(d2.body);
     this.drops.splice(this.drops.indexOf(d2), 1);
   }
-  nearby(m2, r2 = 3.2) {
+  // Both the HUD and the simulation rank visible loot by reticle and distance.
+  nearby(m2, r2 = 3.2, aim) {
+    let best = Infinity;
+    const ray = aim && unit(delta(m2.eye, aim));
     let found;
     for (const d2 of this.drops) {
       if (d2.owner === m2.id && this.clock < d2.ready) continue;
       const n2 = length(delta(m2.pos, d2.pos));
       if (n2 < r2 && clear(m2.eye, d2.pos)) {
-        r2 = n2;
-        found = d2;
+        const v2 = unit(delta(m2.eye, d2.pos));
+        const cost = n2 + (ray ? 1.65 * (1 - v2.x * ray.x - v2.y * ray.y - v2.z * ray.z) : 0);
+        if (cost < best) {
+          best = cost;
+          found = d2;
+        }
       }
     }
     return found;
   }
   canTake(m2) {
-    return this.mode === 0 && !this.carrier && !this.reset && distance(m2.pos, this.core) < 3.2 && Math.abs(this.core.y - m2.pos.y) < 3;
+    return this.mode === 0 && !this.carrier && !this.priming && !this.reset && distance(m2.pos, this.core) < 3.2 && Math.abs(this.core.y - m2.pos.y) < 3;
   }
-  use(m2, alt = false) {
+  // Resolve the complete set before movement, damage or newly dropped items can change eligibility.
+  resolveUse(inputs) {
+    const bids = /* @__PURE__ */ new Map();
+    for (const m2 of this.bots) {
+      const i2 = inputs[m2.id];
+      if (!i2?.use || m2.dead || m2.cd.use > 0) continue;
+      const d2 = i2.coreOnly ? void 0 : this.nearby(m2, 3.2, i2.aim);
+      if (!d2 && (i2.alt || !this.canTake(m2))) continue;
+      const id = d2?.id ?? -1;
+      const list = bids.get(id) ?? [];
+      list.push({
+        m: m2,
+        d: d2,
+        alt: !!i2.alt,
+        dist: length(delta(m2.pos, d2?.pos ?? this.core))
+      });
+      bids.set(id, list);
+    }
+    for (const list of bids.values()) {
+      const nearest = Math.min(...list.map((b2) => b2.dist));
+      const ties = list.filter((b2) => Math.abs(b2.dist - nearest) < 1e-6);
+      const { m: m2, d: d2, alt } = ties.length === 1 ? ties[0] : ties[Math.floor(this.random() * ties.length)];
+      if (d2 && !this.drops.includes(d2)) continue;
+      this.use(m2, alt, d2 ?? null);
+    }
+  }
+  use(m2, alt = false, selected) {
     if (m2.cd.use > 0 || m2.dead) return;
-    if (this.canTake(m2)) {
+    if (!selected && this.canTake(m2)) {
+      if (this.relay && this.linkedTeam !== m2.team) {
+        if (this.linkedTeam >= 0) this.attune *= 0.5;
+        this.linkedTeam = m2.team;
+      }
       this.carrier = m2;
       this.loose = 0;
       this.emit("take", m2, m2.name + " \u593A\u53D6\u4E86\u80FD\u6E90\u6838\u5FC3");
       m2.cd.use = 0.4;
       return;
     }
-    const d2 = this.nearby(m2);
+    const d2 = selected === void 0 ? this.nearby(m2) : selected;
     if (!d2) return;
     const k2 = socket(d2.gear, alt), old = m2.kit[k2];
     this.remove(d2);
@@ -12437,11 +12553,14 @@ var Match = class {
     const claim = this.controlled(m2.id) && d2.owner !== m2.id && (d2.issued !== void 0 ? d2.issued !== m2.id : !d2.registered);
     m2.issued[k2] = claim ? void 0 : d2.issued;
     m2.registered[k2] = this.controlled(m2.id) || d2.registered;
+    if (k2 === "back") m2.salvo = 0;
     m2.kit[k2] = d2.gear;
+    m2.takenFrom[k2] = d2.owner;
     m2.armor[k2] = durability[k2];
     m2.salvage++;
     m2.cd.use = 0.4;
     if (k2 === "left" || k2 === "right") {
+      m2.spool[k2] = 0;
       m2.heat[k2] = 0;
       m2.charge[k2] = 0;
       m2.cd[k2] = 0;
@@ -12505,6 +12624,11 @@ var Match = class {
     if (b2.shield && Math.cos(Math.atan2(a2.pos.x - b2.pos.x, a2.pos.z - b2.pos.z) - b2.yaw) > 0.12) {
       b2.energy = Math.max(0, b2.energy - damage * 0.34);
       damage *= 0.22;
+      if (b2.energy < 1) {
+        b2.guardLock = 1.35;
+        b2.shield = false;
+        this.emit("overload", b2, "\u62A4\u76FE\u8FC7\u8F7D");
+      }
     }
     if (key !== "body" && b2.kit[key] !== "empty") {
       b2.armor[key] -= damage;
@@ -12530,6 +12654,7 @@ var Match = class {
           gear: b2.kit[key],
           hand: key
         });
+        delete b2.takenFrom[key];
         b2.kit[key] = "empty";
         b2.armor[key] = 0;
         if (key === "right" || key === "left") b2.charge[key] = 0;
@@ -12612,7 +12737,7 @@ var Match = class {
         if (b2 === hit.target || b2.team === owner.team || length(delta(b2.eye, hit.end)) >= 4)
           continue;
         if (clear(along(hit.end, dir, -0.05), b2.eye))
-          this.hurt(b2, owner, "body", 37);
+          this.hurt(b2, owner, "body", 23);
       }
       this.events.push({
         type: "detonate",
@@ -12625,22 +12750,7 @@ var Match = class {
       });
     }
   }
-  shoot(m2, hand, aim) {
-    let g2 = hand === "skill" ? "pod" : m2.kit[hand];
-    if (["empty", "shield"].includes(g2) && hand === "right" && ["empty", "shield"].includes(m2.kit.left))
-      g2 = "pulse";
-    if (m2.cd[hand] > 0 || !(g2 in guns)) return;
-    const [damage, delay, spread, range, heat, n2] = guns[g2];
-    m2.cd[hand] = delay;
-    if (hand !== "skill") {
-      m2.heat[hand] += heat;
-      if (m2.heat[hand] >= 100) {
-        m2.heat[hand] = 100;
-        m2.cd[hand] = 2.1;
-        if (this.controlled(m2.id))
-          this.emit("info", m2, labels[hand] + "\u8FC7\u70ED \xB7 \u51B7\u5374\u4E2D");
-      }
-    }
+  barrel(m2, hand, aim) {
     const joint = offset(
       m2.pos,
       m2.yaw,
@@ -12651,6 +12761,29 @@ var Match = class {
     const arm = delta(m2.eye, joint), blocked = wall(m2.eye, arm);
     const origin = blocked < 1 ? along(m2.eye, arm, Math.max(0, blocked - 0.015)) : joint;
     const dir = blocked < 1 ? unit(arm) : unit(delta(origin, aim));
+    return {
+      origin,
+      dir,
+      blocked: blocked < 1 || wall(origin, dir) < Math.min(2.9, length(delta(origin, aim)) - 0.04)
+    };
+  }
+  shoot(m2, hand, aim) {
+    let g2 = hand === "skill" ? "pod" : m2.kit[hand];
+    if (["empty", "shield"].includes(g2) && hand === "right" && ["empty", "shield"].includes(m2.kit.left))
+      g2 = "pulse";
+    if (m2.cd[hand] > 0 || !(g2 in guns)) return;
+    const [damage, delay, spread, range, heat, n2] = guns[g2];
+    m2.cd[hand] = g2 === "gat" && hand !== "skill" ? delay + 0.066 * (1 - m2.spool[hand]) : delay;
+    if (hand !== "skill") {
+      m2.heat[hand] += heat;
+      if (m2.heat[hand] >= 100) {
+        m2.heat[hand] = 100;
+        m2.cd[hand] = 2.1;
+        if (this.controlled(m2.id))
+          this.emit("info", m2, labels[hand] + "\u8FC7\u70ED \xB7 \u51B7\u5374\u4E2D");
+      }
+    }
+    const { origin, dir } = this.barrel(m2, hand, aim);
     if (g2 === "pod") {
       this.missiles.push({ pos: origin, dir, owner: m2, left: range });
       this.events.push({
@@ -12673,7 +12806,15 @@ var Match = class {
         m2.team,
         range
       );
-      if (target) this.hurt(target, m2, part, damage);
+      if (target) {
+        this.hurt(target, m2, part, damage);
+        if (target.dead && hand !== "skill" && m2.takenFrom[hand] === target.id)
+          this.emit("counter", m2, "\u593A\u68B0\u53CD\u6740 \xB7 " + names[g2], {
+            gear: g2,
+            hand,
+            victim: target.id
+          });
+      }
       const muzzle = g2 === "rail" ? 2.89 : g2 === "shot" ? 1.59 : g2 === "gat" ? 2.23 : 0.88;
       this.events.push({
         type: i2 ? "pellet" : "fire",
@@ -12705,6 +12846,7 @@ var Match = class {
         });
         const kit = this.kits.get(id) ?? (id === 0 ? this.startingKit : void 0);
         if (kit) m2.kit = { ...kit };
+        else if (this.relay && id >= 3) m2.kit = new Mech(id - 3).kit;
         this.markStarting(m2);
         this.emit("spawn", m2);
       }
@@ -12716,9 +12858,9 @@ var Match = class {
     m2.immune = Math.max(0, m2.immune - dt);
     m2.yaw = i2.yaw;
     m2.focused = !!i2.focus;
-    if (i2.use) this.use(m2, i2.alt);
     const jet = m2.kit.back === "jet" && this.carrier !== m2;
-    m2.shield = !!((i2.left && m2.kit.left === "shield" || i2.right && m2.kit.right === "shield" && !["empty", "shield"].includes(m2.kit.left) || i2.left && m2.kit.left === "empty" && m2.kit.right === "shield") && m2.energy > 1);
+    m2.guardLock = Math.max(0, m2.guardLock - dt);
+    m2.shield = !m2.guardLock && !!((i2.left && m2.kit.left === "shield" || i2.right && m2.kit.right === "shield" && !["empty", "shield"].includes(m2.kit.left) || i2.left && m2.kit.left === "empty" && m2.kit.right === "shield") && m2.energy > 1);
     const ground = floor(m2.pos.x, m2.pos.z, 0.88, m2.pos.y), on = m2.pos.y <= ground + 1e-3;
     if (on && m2.pos.y < 0.18 && this.clock >= m2.padReady && pads.some((a2) => distance(a2, m2.pos) < 2.55)) {
       if (field === 1 && m2.size === 1) {
@@ -12734,7 +12876,7 @@ var Match = class {
         this.emit("swap", m2, "\u63A8\u8FDB\u80FD\u6E90\u5DF2\u5145\u6EE1");
       }
     }
-    if (on && i2.jump)
+    if (m2.drive.jump(i2, on, dt))
       m2.vy = m2.kit.legs === "spring" ? 14.6 : m2.kit.legs === "tank" ? 10 : 7;
     m2.boost = !!(i2.boost && jet && !on && m2.energy > 1 && m2.pos.y < 10);
     if (m2.boost) m2.vy = Math.min(10, m2.vy + 39 * dt);
@@ -12744,10 +12886,11 @@ var Match = class {
       m2.cd.skill = 2;
       this.emit("dash", m2);
     }
-    if (i2.dash && jet && !m2.cd.dash && m2.energy >= 15 + m2.mass) {
+    const dashCost = (i2.classic ? 15 : handling(m2).cost) + m2.mass;
+    if (i2.dash && jet && !m2.cd.dash && m2.energy >= dashCost) {
       m2.dash = 0.21;
       m2.cd.dash = 0.82;
-      m2.energy -= 15 + m2.mass;
+      m2.energy -= dashCost;
       const d2 = unit(p2(i2.x, 0, i2.z));
       m2.dx = i2.x || i2.z ? d2.x : Math.sin(i2.yaw);
       m2.dz = i2.x || i2.z ? d2.z : Math.cos(i2.yaw);
@@ -12768,7 +12911,7 @@ var Match = class {
     }
     if (m2.pos.y <= ground) m2.vy = 0;
     const v2 = (9.7 - m2.mass * 0.15) / m2.size * (m2.kit.legs === "empty" ? 0.59 : 1) * (this.carrier === m2 ? 0.62 : 1) * (m2.shield ? 0.8 : 1);
-    const norm = Math.max(1, Math.hypot(i2.x, i2.z)), vx = m2.dash ? m2.dx * 29 : i2.x * v2 / norm, vz = m2.dash ? m2.dz * 29 : i2.z * v2 / norm;
+    const { vx, vz } = m2.drive.move(m2, i2, dt, v2);
     m2.dash = Math.max(0, m2.dash - dt);
     const x2 = clamp(m2.pos.x + vx * dt, -31, 31), z2 = clamp(m2.pos.z + vz * dt, -43, 43);
     const ox = m2.pos.x, oz = m2.pos.z;
@@ -12779,7 +12922,9 @@ var Match = class {
       return floor(u2, v3, 0.88) <= m2.pos.y + 0.01;
     };
     if (canMove(x2, oz)) m2.pos.x = x2;
+    else m2.drive.x = 0;
     if (canMove(m2.pos.x, z2)) m2.pos.z = z2;
+    else m2.drive.z = 0;
     m2.speed = Math.hypot(m2.pos.x - ox, m2.pos.z - oz) / dt;
     const cycle = m2.stride;
     m2.stride += m2.speed * dt * 1.35;
@@ -12801,18 +12946,37 @@ var Match = class {
         0,
         m2.heat[k2] - dt * (m2.cd[k2] > 0.4 || !i2[k2] ? 53 : 12)
       );
-      if (m2.kit[k2] === "rail") {
+      m2.spool[k2] = clamp(
+        m2.spool[k2] + dt * (i2[k2] && m2.kit[k2] === "gat" && m2.cd[k2] < 0.4 ? 2.7 : -2.1),
+        0,
+        1
+      );
+      if (m2.kit[k2] === "rail" || m2.kit[k2] === "blade") {
         if (i2[k2] && !m2.cd[k2] && !m2.charge[k2]) {
-          m2.charge[k2] = 0.32;
-          this.emit("charge", m2);
+          const blade = m2.kit[k2] === "blade";
+          m2.charge[k2] = blade ? 0.105 : 0.32;
+          this.emit(blade ? "windup" : "charge", m2, void 0, { hand: k2 });
         }
         if (m2.charge[k2] > 0 && (m2.charge[k2] = Math.max(0, m2.charge[k2] - dt)) === 0)
           this.shoot(m2, k2, aim);
       } else if (i2[k2]) this.shoot(m2, k2, aim);
     }
-    if (i2.skill && m2.kit.back === "pod") this.shoot(m2, "skill", aim);
+    if (m2.kit.back !== "pod") m2.salvo = 0;
+    if (i2.skill && m2.kit.back === "pod" && !m2.cd.skill) {
+      this.shoot(m2, "skill", aim);
+      m2.salvo = 0.19;
+    } else if (m2.salvo > 0 && (m2.salvo = Math.max(0, m2.salvo - dt)) === 0) {
+      const cd = m2.cd.skill;
+      m2.cd.skill = 0;
+      this.shoot(m2, "skill", aim);
+      m2.cd.skill = cd;
+    }
     if (i2.ram && !m2.cd.ram) {
       m2.cd.ram = 1.6;
+      m2.ramWindup = 0.09;
+      this.emit("windup", m2);
+    }
+    if (m2.ramWindup > 0 && (m2.ramWindup = Math.max(0, m2.ramWindup - dt)) === 0) {
       this.emit("ram", m2);
       for (const b2 of this.bots)
         if (b2.team !== m2.team && !b2.dead && length(delta(b2.eye, m2.eye)) < 4.8 && clear(b2.eye, m2.eye) && Math.cos(Math.atan2(b2.pos.x - m2.pos.x, b2.pos.z - m2.pos.z) - m2.yaw) > 0.15) {
@@ -12833,7 +12997,7 @@ var Match = class {
     let best = Infinity, target = -1;
     for (const b2 of enemies) {
       const d2 = distance(m2.pos, b2.pos), angle = Math.atan2(b2.pos.x - m2.pos.x, b2.pos.z - m2.pos.z);
-      if (d2 > 62 || d2 > 10 && Math.cos(angle - m2.yaw) < -0.38 || !clear(m2.eye, b2.eye))
+      if (d2 > (this.priming ? 17 : 62) || d2 > 10 && Math.cos(angle - m2.yaw) < -0.38 || !clear(m2.eye, b2.eye))
         continue;
       const cost = d2 + (b2 === carry ? -30 : 0) + b2.hp * 0.035 - (m2.target === b2.id ? 7 : 0);
       if (cost < best) {
@@ -12843,7 +13007,8 @@ var Match = class {
         m2.memory = this.clock + 1.1;
       }
     }
-    if (m2.target !== target) m2.react = this.clock + 0.24 + this.random() * 0.28;
+    if (m2.target !== target)
+      m2.react = this.clock + [0.62, 0.29, 0.2, 0.135][this.difficulty] + this.random() * 0.23;
     m2.target = target;
     const side = m2.team ? -1 : 1;
     let dest = this.core;
@@ -12866,20 +13031,38 @@ var Match = class {
       }
       if (enemy && this.mode === 1 && distance(m2.pos, enemy.pos) < (m2.id === 3 ? 22 : 9))
         dest = m2.pos;
-    } else if (carry === m2) dest = home;
+    } else if (carry === m2)
+      dest = this.needsRelay ? this.closestRelay(m2.pos) : home;
     else if (carry) {
       dest = carry.team === m2.team ? offset(carry.pos, 0, m2.id % 2 ? 3 : -3, 0, side * 3) : carry.pos;
+    } else if (this.relay && !this.loose) {
+      const role = m2.id % 3;
+      if (this.priming && role === 1) dest = p2(-side * 5, 0, -side * 3);
+      if (this.priming && role === 2) dest = p2(side * 4, 0, -side * 1);
     } else if (!urgent && !this.loose) {
       if (m2.id === 3 && this.clock % 25 < 13)
         dest = field ? sectors[2] : p2(-20, 4.6, 12);
       if (m2.id === 2 && m2.pos.z < -10) dest = p2(7, 0, -8);
       if (m2.id === 5 && m2.pos.z > 11) dest = p2(-6, 0, 8);
     }
-    if (!this.mode && !carry && !this.loose && !urgent && target < 0 && m2.memory > this.clock && m2.id === 2)
+    if (!this.mode && !carry && !this.loose && !urgent && target < 0 && m2.memory > this.clock && (this.relay ? m2.id % 3 === 2 : m2.id === 2))
       dest = m2.lastSeen;
+    if (this.relay && carry && carry.team !== m2.team && !this.needsRelay && m2.id % 3 === 1)
+      dest = base(carry.team);
+    if (carry && this.needsRelay && carry !== m2) {
+      const relay = this.closestRelay(carry.pos);
+      if (m2.team !== carry.team && m2.id % 3 !== 1) dest = relay;
+      if (m2.team === carry.team && m2.id % 3 === 2) dest = relay;
+    }
+    if (this.priming && Math.abs(m2.pos.z) > 18 && m2.pos.z * side < 0) {
+      dest = m2.id % 3 === 1 ? p2(14 * side, 0, -16 * side) : p2(-15 * side, 0, -16 * side);
+    }
     if (m2 !== carry && !urgent && !m2.cd.use) {
-      const d2 = this.nearby(m2, m2.id === 4 ? 11 : 4.5);
-      if (d2 && (m2.kit[socket(d2.gear)] === "empty" || m2.id === 4 && m2.kit.right !== "rail" && d2.gear === "rail"))
+      const d2 = this.nearby(
+        m2,
+        (this.relay ? m2.id % 3 === 2 : m2.id === 4) ? 11 : 4.5
+      );
+      if (d2 && (m2.kit[socket(d2.gear)] === "empty" || (this.relay ? m2.id % 3 === 2 : m2.id === 4) && m2.kit.right !== "rail" && (d2.owner >= 0 || !this.relay || this.clock > 12) && d2.gear === "rail"))
         dest = d2.pos;
     }
     if (m2.size === 1 && this.mode === 4 && !m2.team && this.bombs.some((b2) => distance(b2.pos, m2.pos) < 4.8))
@@ -12902,30 +13085,33 @@ var Match = class {
       yaw: m2.yaw
     };
     if (this.carrier !== m2 && visible && range < 15 && dist < 5 && this.carrier !== b2) {
-      i2.x += Math.sin(this.clock * 2 + m2.id) * 0.7;
-      i2.z += Math.cos(this.clock * 2 + m2.id) * 0.5;
+      const side = this.relay && m2.team ? -1 : 1;
+      const role = this.relay ? m2.id % 3 : m2.id;
+      i2.x += side * Math.sin(this.clock * 2 + role) * 0.7;
+      i2.z += side * Math.cos(this.clock * 2 + role) * 0.5;
     }
     const near = this.nearby(m2);
-    i2.use = this.canTake(m2) || !!(near && (m2.kit[socket(near.gear)] === "empty" || m2.id === 4 && near.gear === "rail" && m2.kit.right !== "rail"));
+    i2.coreOnly = this.canTake(m2);
+    i2.use = i2.coreOnly || !!(near && (m2.kit[socket(near.gear)] === "empty" || (this.relay ? m2.id % 3 === 2 : m2.id === 4) && (near.owner >= 0 || !this.relay || this.clock > 12) && near.gear === "rail" && m2.kit.right !== "rail"));
     const blocked = floor(m2.pos.x + dir.x * 1.6, m2.pos.z + dir.z * 1.6, 0.88) > m2.pos.y + 0.05;
     i2.jump = blocked && dist > 1;
     i2.boost = i2.jump;
     i2.skill = !!(i2.jump && m2.kit.back === "jet" && m2.vy < 1);
-    i2.dash = dist > 9 && m2.energy > 78 && distance(m2.pos, m2.waypoint) > 8;
+    i2.dash = !this.priming && dist > 9 && m2.energy > 78 && distance(m2.pos, m2.waypoint) > 8;
     if (visible) {
-      const miss = (m2.id === 3 ? 0.44 : 0.68) + range * 0.023, noise = () => miss * (this.random() * 2 - 1);
-      const focus = m2.id === 2 && b2.kit.right !== "empty" ? 1 : 0;
+      const miss = ((m2.kit.right === "rail" ? 0.44 : 0.68) + range * 0.023) * [1.58, 1, 0.83, 0.68][this.difficulty], noise = () => miss * (this.random() * 2 - 1);
+      const focus = (this.relay ? m2.id % 3 === 2 : m2.id === 2) && b2.kit.right !== "empty" ? 1 : 0;
       i2.aim = offset(
         b2.pos,
         b2.yaw,
         focus + noise(),
         b2.size * 2.15 + noise(),
-        m2.id === 3 ? -0.7 : 0
+        m2.id === 3 && !this.relay ? -0.7 : 0
       );
       const turn = Math.atan2(i2.aim.x - m2.pos.x, i2.aim.z - m2.pos.z) - m2.yaw;
       i2.yaw += clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -0.094, 0.094);
       if (this.clock > m2.react && Math.cos(turn) > 0.98) {
-        i2.right = range < (m2.kit.right === "shot" ? 23 : 65) && Math.sin(this.clock * 3 + m2.id) > -0.67;
+        i2.right = range < (m2.kit.right === "shot" ? 23 : 65) && Math.sin(this.clock * 3 + (this.relay ? m2.id % 3 : m2.id)) > -0.67;
         i2.left = m2.kit.left === "shield" ? m2.energy > 22 && range < 21 && Math.cos(this.clock * 2) > -0.2 : range < 4.7;
         if (m2.size > 1) {
           i2.left = range < 57;
@@ -13038,30 +13224,54 @@ var Match = class {
       this.emit("info", this.player, "\u52A0\u65F6 \xB7 \u4E0B\u4E00\u5206\u5B9A\u80DC\u8D1F");
     }
     this.reset = Math.max(0, this.reset - step);
-    for (const m2 of this.bots)
-      this.updateMech(
-        m2,
-        this.drivers ? this.drivers.get(m2.id) ?? this.ai(m2) : m2.id ? this.ai(m2) : input
+    if (this.priming && !this.reset) {
+      const active = this.bots.filter(
+        (b2) => !b2.dead && distance(b2.pos, this.core) < 7 && b2.pos.y < 5
       );
+      if (active.length) {
+        const contested = active.some((b2) => b2.team !== active[0].team);
+        this.unlock = Math.min(1, this.unlock + step / (contested ? 18 : 12));
+        if (this.unlock === 1) this.emit("info", this.player, "\u6838\u5FC3\u5DF2\u6FC0\u6D3B");
+      }
+    }
+    const inputs = this.bots.map(
+      (m2) => this.drivers ? this.drivers.get(m2.id) ?? this.ai(m2) : m2.id ? this.ai(m2) : input
+    );
+    this.resolveUse(inputs);
+    const start = this.relay ? Math.round(this.clock / step) % this.bots.length : 0;
+    for (let n2 = 0; n2 < this.bots.length; n2++) {
+      const m2 = this.bots[(n2 + start) % this.bots.length];
+      this.updateMech(m2, inputs[m2.id]);
+    }
     this.advanceMissiles();
     this.objectives();
     if (this.carrier) {
       const m2 = this.carrier;
       this.core = { ...m2.pos };
-      if (distance(m2.pos, base(m2.team)) < 4.5) {
+      if (this.needsRelay && distance(m2.pos, this.closestRelay(m2.pos)) < 4 && m2.pos.y < 3) {
+        const contested = this.bots.some(
+          (b2) => b2.team !== m2.team && !b2.dead && distance(b2.pos, this.closestRelay(m2.pos)) < 4 && b2.pos.y < 3
+        );
+        this.attune = Math.min(1, this.attune + step / (contested ? 14 : 6));
+        if (this.attune === 1) this.emit("info", m2, "\u5145\u80FD\u5B8C\u6210 \xB7 \u62A4\u9001\u56DE\u57FA\u5730");
+      }
+      if (!this.needsRelay && distance(m2.pos, base(m2.team)) < 4.5) {
         this.score[m2.team]++;
         m2.captures++;
         this.emit("score", m2, (m2.team ? "\u654C\u65B9" : "\u6211\u65B9") + "\u6210\u529F\u9001\u56DE\u6838\u5FC3");
         if (this.ot || this.score[m2.team] === 3) this.winner = m2.team;
         this.reset = 6;
+        this.unlock = this.attune = 0;
         this.missiles.length = 0;
         this.core = p2();
         this.carrier = null;
         for (const mech of this.bots) {
           if (mech.dead) continue;
           const spawn = new Mech(mech.id);
+          mech.drive = new Drive();
           mech.pos = spawn.pos;
           mech.yaw = spawn.yaw;
+          mech.ramWindup = mech.salvo = mech.guardLock = 0;
           mech.vy = mech.dash = mech.nextThink = 0;
           mech.hp = 220;
           mech.energy = 100;
@@ -13075,6 +13285,7 @@ var Match = class {
     } else if (this.loose > 0 && (this.loose -= step) <= 0 || Math.abs(this.core.x) > 32 || Math.abs(this.core.z) > 44 || this.core.y < 0) {
       this.loose = 0;
       this.core = p2();
+      this.attune = 0;
       this.emit("info", this.player, "\u6838\u5FC3\u5DF2\u91CD\u7F6E");
     }
     this.world.step();
@@ -13086,6 +13297,26 @@ var Match = class {
   }
 };
 
+// src/bindings.ts
+var actions = {
+  KeyW: ["\u524D\u8FDB", "Forward"],
+  KeyS: ["\u540E\u9000", "Back"],
+  KeyA: ["\u5DE6\u79FB", "Strafe left"],
+  KeyD: ["\u53F3\u79FB", "Strafe right"],
+  ShiftLeft: ["\u51B2\u523A", "Dash"],
+  Space: ["\u8DF3\u8DC3 / \u98DE\u884C", "Jump / fly"],
+  ControlLeft: ["\u7CBE\u7784", "Focus"],
+  KeyX: ["\u5207\u6362\u80A9\u4FA7", "Swap shoulder"],
+  KeyQ: ["\u80CC\u90E8\u6280\u80FD", "Back module"],
+  KeyF: ["\u649E\u51FB", "Ram"],
+  KeyR: ["\u6563\u70ED", "Vent"],
+  KeyE: ["\u53F3\u81C2\u6362\u88C5", "Fit right"],
+  KeyC: ["\u5DE6\u81C2\u6362\u88C5", "Fit left"],
+  KeyV: ["\u593A\u6838", "Core"],
+  Tab: ["\u6218\u51B5", "Score"]
+};
+var keys = Object.keys(actions);
+
 // src/workshop.ts
 var choices = {
   right: ["gat", "shot", "rail", "blade", "shield"],
@@ -13096,7 +13327,7 @@ var choices = {
 var parts = [...choices.right, ...choices.back, ...choices.legs];
 
 // src/protocol.ts
-var keys = [
+var keys2 = [
   "left",
   "right",
   "boost",
@@ -13107,7 +13338,9 @@ var keys = [
   "use",
   "alt",
   "vent",
-  "focus"
+  "focus",
+  "coreOnly",
+  "classic"
 ];
 var once = [
   "jump",
@@ -13116,7 +13349,8 @@ var once = [
   "ram",
   "use",
   "alt",
-  "vent"
+  "vent",
+  "coreOnly"
 ];
 function decodeInput(data) {
   if (!Array.isArray(data) || data.length !== 7 || !data.every(Number.isFinite))
@@ -13130,7 +13364,7 @@ function decodeInput(data) {
     yaw,
     aim: { x: ax, y: ay, z: az }
   };
-  keys.forEach((k2, j2) => i2[k2] = !!(mask & 1 << j2));
+  keys2.forEach((k2, j2) => i2[k2] = !!(mask & 1 << j2));
   return i2;
 }
 var num = (n2) => Math.round(n2 * 1e3) / 1e3;
@@ -13147,6 +13381,8 @@ function snapshot(g2, round) {
     core: pos(g2.core),
     carrier: g2.carrier?.id ?? -1,
     reset: num(g2.reset),
+    unlock: g2.unlock,
+    attune: g2.attune,
     loose: num(g2.loose),
     sector: g2.sector,
     occupation: g2.occupation,
@@ -13167,6 +13403,9 @@ function snapshot(g2, round) {
       energy: num(b2.energy),
       dead: num(b2.dead),
       dash: num(b2.dash),
+      guardLock: num(b2.guardLock),
+      ramWindup: num(b2.ramWindup),
+      spool: b2.spool,
       immune: num(b2.immune),
       lastHit: num(b2.lastHit),
       f: +b2.boost + 2 * +b2.focused + 4 * +b2.shield,
@@ -13253,7 +13492,7 @@ var Rooms = class {
       if (!m2 || typeof m2 !== "object") return;
       if (m2.type === "ping") return send(ws, { type: "pong", t: m2.t });
       if (!room) {
-        if (m2.type !== "join" || m2.version !== 5) return fail("version");
+        if (m2.type !== "join" || m2.version !== 6) return fail("version");
         const p3 = pilot(m2.pilot);
         if (!p3) return fail("name");
         let r2;
@@ -13309,6 +13548,7 @@ var Rooms = class {
           return;
         const next = decodeInput(m2.data);
         if (!next) return;
+        next.classic = false;
         for (const k2 of once) if (peer.input[k2]) next[k2] = true;
         if (peer.held.left) next.left = true;
         if (peer.held.right) next.right = true;
@@ -13536,7 +13776,7 @@ async function main() {
     if (path === "/health") {
       res.setHeader("Content-Type", "application/json");
       return res.end(
-        JSON.stringify({ ok: true, protocol: 5, rooms: rooms.all.size })
+        JSON.stringify({ ok: true, protocol: 6, rooms: rooms.all.size })
       );
     }
     const file = path === "/" ? "index.html" : path.slice(1);
@@ -13589,7 +13829,7 @@ async function main() {
     port,
     host,
     () => console.log(
-      "SCRAPSHIFT 5.0 | http://127.0.0.1:" + port + " | " + (base2 || "http://" + ip + ":" + port)
+      "SCRAPSHIFT 6.0 Preview | http://127.0.0.1:" + port + " | " + (base2 || "http://" + ip + ":" + port)
     )
   );
 }

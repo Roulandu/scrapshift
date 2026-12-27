@@ -101,6 +101,8 @@ export function snapshot(g: Match, round: number) {
     core: pos(g.core),
     carrier: g.carrier?.id ?? -1,
     reset: num(g.reset),
+    unlock: g.unlock,
+    attune: g.attune,
     loose: num(g.loose),
     sector: g.sector,
     occupation: g.occupation,
@@ -121,7 +123,9 @@ export function snapshot(g: Match, round: number) {
       energy: num(b.energy),
       dead: num(b.dead),
       dash: num(b.dash),
-      guardLock:num(b.guardLock),ramWindup:num(b.ramWindup),spool:b.spool,
+      guardLock: num(b.guardLock),
+      ramWindup: num(b.ramWindup),
+      spool: b.spool,
       immune: num(b.immune),
       lastHit: num(b.lastHit),
       f: +b.boost + 2 * +b.focused + 4 * +b.shield,
@@ -206,6 +210,8 @@ export class Replica {
     g.winner = team(f.winner);
     g.score = [f.score[team(0)], f.score[team(1)]];
     g.reset = f.reset;
+    g.unlock = f.unlock;
+    g.attune = f.attune;
     g.loose = f.loose;
     g.core = this.xyz(f.core);
     g.carrier = g.bots[this.remap(f.carrier)] ?? null;

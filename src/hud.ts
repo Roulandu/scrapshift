@@ -1,3 +1,4 @@
+import { Induction } from "./induction";
 import { caption, defaults } from "./bindings";
 import { Training } from "./training";
 import { tr, english } from "./language";
@@ -29,7 +30,7 @@ const blue = "#51ddff",
   gold = "#ffc343",
   dark = "#061726db";
 export class Hud {
-  bindings=defaults();
+  bindings = defaults();
   numbers = new Map<number, { amount: number; pos: Point; t: number }>();
   c: CanvasRenderingContext2D;
   hit = 0;
@@ -37,7 +38,7 @@ export class Hud {
   defended = false;
   hurtAngle = 0;
   hurtTime = -1;
-  reason="";
+  reason = "";
   confirm = "";
   confirmed = -1;
   news: { txt: string; t: number }[] = [];
@@ -54,8 +55,11 @@ export class Hud {
     this.c.scale(d, d);
   }
   event(e: Effect, time: number) {
-    if(e.type==="boom"&&!e.id)this.reason=e.text||"";
-    if(e.type==="overload"&&!e.id){this.notice=english?"Shield overloaded":"护盾过载";this.until=time+1.35}
+    if (e.type === "boom" && !e.id) this.reason = e.text || "";
+    if (e.type === "overload" && !e.id) {
+      this.notice = english ? "Shield overloaded" : "护盾过载";
+      this.until = time + 1.35;
+    }
     if (e.type === "hit" && !e.id && e.dir) {
       this.hurtTime = time;
       this.hurtAngle = Math.atan2(e.dir.x, e.dir.z);
@@ -82,7 +86,7 @@ export class Hud {
     }
     if (e.text) {
       if (
-        ["take", "score", "info","counter"].includes(e.type) ||
+        ["take", "score", "info", "counter"].includes(e.type) ||
         (!e.id && (e.type === "swap" || e.type === "break"))
       ) {
         this.notice = e.text;
@@ -220,6 +224,58 @@ export class Hud {
         col,
       );
     };
+    if (g instanceof Induction) {
+      const q = g.goal;
+      if (g.phase === 2) {
+        const target = v.project(q);
+        if (
+          target.z > 0 &&
+          target.z < 1 &&
+          target.x > 0 &&
+          target.x < w &&
+          target.y > 0 &&
+          target.y < h
+        ) {
+          const r = clamp(
+            (h / Math.max(1, distance(v.camera(m).pos, q))) * 0.55,
+            12 * z,
+            67 * z,
+          );
+          c.strokeStyle = gold;
+          c.lineWidth = 2 * z;
+          c.beginPath();
+          for (let n = 0; n < 4; n++) {
+            const a = (n * Math.PI) / 2;
+            c.moveTo(
+              target.x + r * Math.cos(a + 0.3),
+              target.y + r * Math.sin(a + 0.3),
+            );
+            c.arc(target.x, target.y, r, a + 0.3, a + 1.23);
+          }
+          c.stroke();
+          text(
+            english ? "CANNON" : "炮臂",
+            target.x,
+            target.y - r - 10 * z,
+            13,
+            gold,
+          );
+        } else point(q, english ? "Cannon" : "炮臂", gold);
+      } else if (g.phase !== 1 && g.phase !== 4)
+        point(
+          offset(q, 0, 0, 1, 0),
+          g.phase === 0
+            ? english
+              ? "Dash"
+              : "冲刺"
+            : g.phase === 3
+              ? names.rail
+              : english
+                ? "Extract"
+                : "撤离",
+          gold,
+        );
+    }
     if (g.mode === 2) {
       point(offset(g.zone, 0, 0, 2.49, 0), "阵地 " + "ABC"[g.sector], gold);
       if (g.zoneTime <= 6)
@@ -237,7 +293,14 @@ export class Hud {
           t.team ? gold : blue,
         );
     if (g.mode === 4) point(offset(g.boss.pos, 0, 0, 8.7, 0), "巨像", red);
-    if (g.mode === 0 && g.carrier === m)
+    if (g.relay && g.carrier === m && g.needsRelay) {
+      for (const i of [1, 2])
+        point(
+          offset(sectors[i], 0, 0, 2.1, 0),
+          english ? "LINK" : "充能站",
+          blue,
+        );
+    } else if (g.mode === 0 && g.carrier === m)
       point(p(0, 2, base(0).z), "送回基地", blue);
     else if (!g.mode && !g.reset)
       point(
@@ -279,10 +342,29 @@ export class Hud {
         );
     }
     const aim = v.aim(g);
-    if(!m.dead){
-      const obstruction=(["left","right"] as const).filter(k=>!["shield","empty","blade"].includes(m.kit[k])&&g.barrel(m,k,aim.end).blocked);
-      if(obstruction.length)text(obstruction.map(k=>labels[k]).join(" / ")+(english?" · BLOCKED":" · 枪口受阻"),x,y-54*z,14,gold);
-      if(m.hp<=65)text(english?"HULL CRITICAL":"机体危急",145*z,h-131*z,15,red);
+    if (!m.dead) {
+      const obstruction = (["left", "right"] as const).filter(
+        (k) =>
+          !["shield", "empty", "blade"].includes(m.kit[k]) &&
+          g.barrel(m, k, aim.end).blocked,
+      );
+      if (obstruction.length)
+        text(
+          obstruction.map((k) => labels[k]).join(" / ") +
+            (english ? " · BLOCKED" : " · 枪口受阻"),
+          x,
+          y - 54 * z,
+          14,
+          gold,
+        );
+      if (m.hp <= 65)
+        text(
+          english ? "HULL CRITICAL" : "机体危急",
+          145 * z,
+          h - 131 * z,
+          15,
+          red,
+        );
     }
     c.save();
     c.translate(x, y);
@@ -404,7 +486,30 @@ export class Hud {
     if (now - this.confirmed < 1.15)
       text(this.confirm, x, y + 99 * z, 18, gold);
 
-    if (g instanceof Training) {
+    if (g instanceof Induction) {
+      const span = Math.min(530 * z, w - 26);
+      panel(x - span / 2, 20 * z, span, 81 * z, gold);
+      text(
+        (english ? "EMERGENCY START" : "紧急启动") +
+          "    /    0" +
+          (g.phase + 1) +
+          "   —   06",
+        x,
+        46 * z,
+        14,
+        gold,
+      );
+      text(g.prompt(this.bindings, english), x, 73 * z, 16);
+      for (let j = 0; j < 6; j++)
+        rect(
+          x - span / 2 + 14 * z + (j * (span - 28 * z)) / 6,
+          88 * z,
+          (span - 28 * z) / 6 - 4 * z,
+          3 * z,
+          j <= g.phase ? gold : "#ffffff40",
+        );
+      if (this.until > now) text(this.notice, x, 134 * z, 16, gold);
+    } else if (g instanceof Training) {
       panel(x - 205 * z, 20 * z, 410 * z, 67 * z, blue);
       text(
         "工坊试射　/　" +
@@ -502,8 +607,54 @@ export class Hud {
           19,
           red,
         );
-      else if (this.until > now) text(this.notice, x, ly, 19, gold);
-      else if (now < 6) text(g.rule.hint, x, ly, 17);
+      else if (
+        g.relay &&
+        !g.reset &&
+        (g.priming || (g.needsRelay && g.carrier))
+      ) {
+        const value = g.priming ? g.unlock : g.attune;
+        const title = g.priming
+          ? english
+            ? "Occupy the central ring"
+            : "进入中央黄圈激活核心"
+          : g.carrier === m
+            ? english
+              ? "Link at either blue relay"
+              : "进入任一蓝色充能站"
+            : g.carrier?.team
+              ? english
+                ? "Intercept the carrier"
+                : "拦截携核者，阻止充能"
+              : english
+                ? "Escort the carrier"
+                : "掩护队友前往充能站";
+        panel(x - 147 * z, 82 * z, 294 * z, 42 * z, gold);
+        text(title + "   " + Math.floor(value * 100) + "%", x, 105 * z, 14);
+        rect(x - 132 * z, 112 * z, 264 * z, 4 * z, "#fff4");
+        rect(x - 132 * z, 112 * z, 264 * z * value, 4 * z, gold);
+        if (this.until > now) text(this.notice, x, 150 * z, 15, gold);
+      } else if (this.until > now) text(this.notice, x, ly, 19, gold);
+      else if (g.relay && !g.carrier && !g.reset)
+        text(
+          (english ? "Take core · " : "夺取核心 · ") +
+            caption(this.bindings.KeyV),
+          x,
+          ly,
+          16,
+          gold,
+        );
+      else if (now < 6)
+        text(
+          g.mode === 0
+            ? g.rule.hint.replace(
+                " E ",
+                " " + caption(this.bindings.KeyV) + " ",
+              )
+            : g.rule.hint,
+          x,
+          ly,
+          17,
+        );
     }
     if (field === 2 && g.heat > 6 && pads.some((q) => distance(q, m.pos) < 5))
       text("熔流警报 · 离开喷口", x, y + 139 * z, 20, red);
@@ -541,6 +692,8 @@ export class Hud {
         c.restore();
       } else diamond(b.pos.x, b.pos.z, 1.6, b.team ? red : blue);
     }
+    if (g.needsRelay && g.carrier)
+      for (const i of [1, 2]) diamond(sectors[i].x, sectors[i].z, 2.4, blue);
     if (!g.mode && !g.reset) diamond(g.core.x, g.core.z, 2.1, gold);
     for (const q of pads)
       diamond(
@@ -606,7 +759,14 @@ export class Hud {
       const a = w - 259 * z,
         b = h - (116 - j * 25) * z,
         k = m.kit[s];
-      text(["左键", "右键", "Q", "底盘"][j], a, b, 12, "#98b4cc", "left");
+      text(
+        ["左键", "右键", caption(this.bindings.KeyQ), "底盘"][j],
+        a,
+        b,
+        12,
+        "#98b4cc",
+        "left",
+      );
       text(
         ["shield", "empty"].includes(k) &&
           s === "right" &&
@@ -622,10 +782,24 @@ export class Hud {
         "left",
       );
       const heat = j < 2 ? m.heat[s as "right" | "left"] : 0;
-      const condition=m.armor[s]/durability[s];
-      bar(a+145*z,b-9*z,73*z,condition,condition<=.25?red:condition<=.55?gold:blue);
-      const wait=k==="shield"?m.guardLock:s==="legs"?m.cd.dash:s==="back"?m.cd.skill:m.cd[s];
-      if(wait>.2)text(wait.toFixed(1),a+241*z,b,13,gold,"right",true);
+      const condition = m.armor[s] / durability[s];
+      bar(
+        a + 145 * z,
+        b - 9 * z,
+        73 * z,
+        condition,
+        condition <= 0.25 ? red : condition <= 0.55 ? gold : blue,
+      );
+      const wait =
+        k === "shield"
+          ? m.guardLock
+          : s === "legs"
+            ? m.cd.dash
+            : s === "back"
+              ? m.cd.skill
+              : m.cd[s];
+      if (wait > 0.2)
+        text(wait.toFixed(1), a + 241 * z, b, 13, gold, "right", true);
       if (heat)
         rect(
           a + 145 * z,
@@ -635,34 +809,64 @@ export class Hud {
           heat > 75 ? red : gold,
         );
     });
-    const key=(k:keyof typeof this.bindings)=>caption(this.bindings[k]);
-    const d = g.nearby(m,3.2,aim.end);
-    let hint = g.canTake(m)&&!d
-      ? key("KeyV")+" / "+key("KeyE")+"　夺取能源核心"
-      : d
-        ? key("KeyE")+"　" +
-          names[d.gear] +
-          " · " +
-          labels[socket(d.gear)] +
-          (socket(d.gear) === "right" ? "　/　"+key("KeyC")+" 装到左臂" : "")
-        : g.carrier === m
-          ? "携核中 · 推进器离线 · 返回蓝色基地"
-          : g.reset
-            ? "核心重启　" + Math.ceil(g.reset)
-            : "";
-    if(d&&g.canTake(m))hint+="　/　"+key("KeyV")+(english?" Core":" 夺核");
-    if (hint) {
-      const width=Math.min(w-18,Math.max(370,hint.length*16+60)*z);
-      rect(x - width/2, h*.67,width,40*z);
-      if(d){
-        const k=socket(d.gear);
-        text(labels[k]+"  "+names[m.kit[k]]+"  →  "+names[d.gear],x,h*.67-9*z,14,"white");
+    const key = (k: keyof typeof this.bindings) => caption(this.bindings[k]);
+    const d = g.nearby(m, 3.2, aim.end);
+    let hint =
+      g.canTake(m) && !d
+        ? key("KeyV") + " / " + key("KeyE") + "　夺取能源核心"
+        : d
+          ? key("KeyE") +
+            "　" +
+            names[d.gear] +
+            " · " +
+            labels[socket(d.gear)] +
+            (socket(d.gear) === "right" && !(g instanceof Induction)
+              ? "　/　" + key("KeyC") + " 装到左臂"
+              : "")
+          : g.carrier === m
+            ? g.needsRelay
+              ? english
+                ? "Relay required · Jets offline"
+                : "先充能，再返回基地 · 推进器离线"
+              : "携核中 · 推进器离线 · 返回蓝色基地"
+            : g.reset
+              ? "核心重启　" + Math.ceil(g.reset)
+              : "";
+    if (d && g.canTake(m))
+      hint += "　/　" + key("KeyV") + (english ? " Core" : " 夺核");
+    if (hint && !m.dead && !tab) {
+      const width = Math.min(w - 18, Math.max(370, hint.length * 16 + 60) * z);
+      rect(x - width / 2, h * 0.67, width, 40 * z);
+      if (d) {
+        const k = socket(d.gear);
+        text(
+          labels[k] + "  " + names[m.kit[k]] + "  →  " + names[d.gear],
+          x,
+          h * 0.67 - 9 * z,
+          14,
+          "white",
+        );
       }
       text(hint, x, h * 0.67 + 27 * z, 16, gold);
     }
-    if (w > 920 && v.zoom < 0.1 && now < 9)
+    if (
+      !m.dead &&
+      !tab &&
+      !(g instanceof Induction) &&
+      w > 920 &&
+      v.zoom < 0.1 &&
+      now < 9
+    )
       text(
-        key("ControlLeft")+"  精瞄    /    "+key("ShiftLeft")+"  冲刺    /    "+key("KeyX")+(english?"  Shoulder":"  换肩")+"    /    "+key("KeyR")+"  散热    /    ESC  暂停",
+        key("ControlLeft") +
+          "  精瞄    /    " +
+          key("ShiftLeft") +
+          "  冲刺    /    " +
+          key("KeyX") +
+          (english ? "  Shoulder" : "  换肩") +
+          "    /    " +
+          key("KeyR") +
+          "  散热    /    ESC  暂停",
         x,
         h - 35 * z,
         13,
@@ -670,10 +874,10 @@ export class Hud {
     if (m.dead) {
       rect(0, 0, w, h, "#00152b77");
       text("机甲损毁", x, y - 25 * z, 36);
-      text(this.reason,x,y+58*z,16,gold);
+      text(this.reason, x, y + 58 * z, 16, gold);
       text("重新部署　" + Math.ceil(m.dead), x, y + 22 * z, 22, gold);
     }
-    if (tab) {
+    if (tab && !(g instanceof Induction)) {
       rect(x - 320 * z, y - 213 * z, 640 * z, 426 * z, "#041220f5");
       text(fields[field].name + "　/　" + g.rule.name, x, y - 165 * z, 26);
       const list = (a: string[], j: number, col: string) =>

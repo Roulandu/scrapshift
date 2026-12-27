@@ -62,12 +62,15 @@ async function open(url) {
     sent,
     click: (k) => p.locator('[data-net="' + k + '"]').click(),
     snap: (k) =>
-      p.screenshot({ path: "comparisons/" + k + ".jpg", quality: 94 }),
+      p.screenshot({
+        path: (process.env.DRIVE_RESULTS || "comparisons/") + k + ".jpg",
+        quality: 94,
+      }),
   };
 }
 try {
   const a = await open(url);
-  await a.snap("v5-home");
+  await a.snap("v6-home");
   await a.p.locator("[data-do=online]").click();
   await a.p.fill("#netName", "Orion");
   await a.click("create");
@@ -89,7 +92,7 @@ try {
   await until(() => b.rooms.at(-1).map === 1);
   await a.p.selectOption("#netMap", "0");
   await until(() => b.rooms.at(-1).map === 0);
-  await a.snap("v5-room");
+  await a.snap("v6-room");
   await a.click("start");
   await until(() => a.frames.length > 10 && b.frames.length > 10, 35000);
   const af = a.frames[5],
@@ -106,7 +109,7 @@ try {
   );
   await Promise.all([trigger(a.p, true), trigger(b.p, true)]);
   await wait(1300);
-  await a.snap("v5-online");
+  await a.snap("v6-online");
   await Promise.all([
     trigger(a.p, false),
     trigger(b.p, false),
@@ -130,7 +133,7 @@ try {
   assert.ok(last.bots.filter((b) => b.speed > 0).length >= 2);
   await b.p.keyboard.down("Tab");
   await wait(220);
-  await b.snap("v5-board");
+  await b.snap("v6-board");
   await b.p.keyboard.up("Tab");
   await b.p.reload();
   await until(() => a.rooms.some((r) => r.seats[3] && !r.seats[3].live));
@@ -157,7 +160,7 @@ try {
   );
   if (process.argv.includes("full")) {
     await b.p.waitForSelector("[data-do=return-room]", { timeout: 550000 });
-    await b.snap("v5-result");
+    await b.snap("v6-result");
     await b.p.locator("[data-do=return-room]").click();
     await b.click("again");
     await b.click("start");

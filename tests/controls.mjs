@@ -40,7 +40,10 @@ const click = (id) =>
     .click();
 const snap = async (name) => {
   if (!gpu)
-    await p.screenshot({ path: "comparisons/" + name + ".jpg", quality: 95 });
+    await p.screenshot({
+      path: (process.env.DRIVE_RESULTS || "comparisons/") + name + ".jpg",
+      quality: 95,
+    });
 };
 try {
   await p.goto(pathToFileURL(resolve("SCRAPSHIFT.html")).href);

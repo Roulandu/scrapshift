@@ -4,6 +4,9 @@ export class Sound {
   context?: AudioContext;
   noise?: AudioBuffer;
   volume = 0.45;
+  voices = 0;
+  // Reserve headroom for the pilot and objective cues when many impacts overlap.
+  private voiceLimit = 96;
   master?: DynamicsCompressorNode;
   bus?: GainNode;
   echo?: DelayNode;
@@ -120,7 +123,10 @@ export class Sound {
     delay = 0,
   ) {
     const c = this.context;
-    if (!c || !this.volume || amp < 0.002) return;
+    if (!c || !this.volume || amp < 0.002 || this.voices >= this.voiceLimit)
+      return;
+    this.voices++;
+    let oc: BiquadFilterNode | undefined;
     const a = c.createGain(),
       s = c.createStereoPanner(),
       t = c.currentTime + delay;
@@ -130,11 +136,27 @@ export class Sound {
     a.gain.exponentialRampToValueAtTime(0.0001, t + len);
     a.connect(s);
     if (this.lowpass < 17000) {
-      const oc = c.createBiquadFilter();
+      oc = c.createBiquadFilter();
       oc.frequency.value = this.lowpass;
       s.connect(oc);
       oc.connect(this.bus!);
     } else s.connect(this.bus!);
+    const schedule = (
+      src: AudioScheduledSourceNode,
+      filter?: BiquadFilterNode,
+    ) => {
+      src.onended = () => {
+        src.onended = null;
+        src.disconnect();
+        filter?.disconnect();
+        a.disconnect();
+        s.disconnect();
+        oc?.disconnect();
+        this.voices--;
+      };
+      src.start(t);
+      src.stop(t + len);
+    };
     if (hiss) {
       const src = c.createBufferSource(),
         filter = c.createBiquadFilter();
@@ -144,20 +166,33 @@ export class Sound {
       filter.frequency.exponentialRampToValueAtTime(to, t + len);
       src.connect(filter);
       filter.connect(a);
-      src.start(t);
-      src.stop(t + len);
+      schedule(src, filter);
     } else {
       const src = c.createOscillator();
       src.type = "triangle";
       src.frequency.setValueAtTime(f, t);
       src.frequency.exponentialRampToValueAtTime(to, t + len);
       src.connect(a);
-      src.start(t);
-      src.stop(t + len);
+      schedule(src);
     }
   }
   effect(e: Effect, m: Mech) {
     if (["trail", "damage", "pellet", "info", "spawn"].includes(e.type)) return;
+    this.voiceLimit = [
+      "boom",
+      "break",
+      "counter",
+      "overload",
+      "take",
+      "swap",
+      "score",
+    ].includes(e.type)
+      ? 96
+      : !e.id
+        ? 80
+        : e.type === "step"
+          ? 32
+          : 56;
     this.lowpass = e.id && !clear(m.eye, e.pos) ? 1100 : 18000;
     const d = distance(m.pos, e.pos),
       v = e.id ? Math.min(0.68, 4 / (1 + d)) : 1;
@@ -170,9 +205,16 @@ export class Sound {
     const tone = (f: number, t: number, l: number, g: number) =>
       this.play(f, t, l, g * v, pan);
     switch (e.type) {
-      case "overload":tone(726,72,.5,.45);noise(7700,250,.23,.36);break;
-      case "windup":noise(310,3400,.11,.4);break;
-      case "counter":tone(303,1090,.21,.4);break;
+      case "overload":
+        tone(726, 72, 0.5, 0.45);
+        noise(7700, 250, 0.23, 0.36);
+        break;
+      case "windup":
+        noise(310, 3400, 0.11, 0.4);
+        break;
+      case "counter":
+        tone(303, 1090, 0.21, 0.4);
+        break;
       case "charge":
         tone(159, 1250, 0.38, 0.22);
         break;
@@ -268,5 +310,6 @@ export class Sound {
         this.play(315, 950, 0.46, 0.29);
     }
     this.lowpass = 18000;
+    this.voiceLimit = 96;
   }
 }

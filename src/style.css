@@ -713,4 +713,47 @@ kbd {
   }
 }
 
-.rebind button{min-width:76px;padding:8px;color:#ffb669}.rebind button:hover{background:#37566f}
+.rebind button {
+  min-width: 76px;
+  padding: 8px;
+  color: #ffb669;
+}
+.rebind button:hover {
+  background: #37566f;
+}
+
+nav .go small {
+  margin-left: auto;
+  font: 700 1.1em "Barlow Condensed";
+  color: #ffe8c8;
+}
+.briefing .panel {
+  padding: clamp(20px, 3vw, 40px);
+  background: linear-gradient(135deg, #10293ef7, #041321f5);
+  border-left: 1px solid #7ebae255;
+}
+.briefing .dispatch strong {
+  color: #ffae55;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+.briefing .dispatch p {
+  line-height: 1.9;
+  font-size: 16px;
+  color: #e0ebf6;
+  margin: 24px 0;
+}
+.briefing .dispatch {
+  margin-bottom: 16px;
+}
+@media (min-aspect-ratio: 6/5) {
+  nav button:not(.go) {
+    height: min(5.85vh, 4vw);
+  }
+  .title {
+    margin-bottom: 3vh;
+  }
+  nav {
+    gap: 0.78vh;
+  }
+}

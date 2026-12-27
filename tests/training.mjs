@@ -39,7 +39,10 @@ try {
   await wait(310);
   await trigger(p, true);
   await wait(810);
-  await p.screenshot({ path: "comparisons/test-range.jpg", quality: 96 });
+  await p.screenshot({
+    path: (process.env.DRIVE_RESULTS || "comparisons/") + "test-range.jpg",
+    quality: 96,
+  });
   await wait(580);
   await trigger(p, false);
   await p.keyboard.up("ControlLeft");

@@ -124,7 +124,9 @@ try {
   };
   console.log(report);
   writeFileSync(
-    "comparisons/" + (gpu ? "webgpu" : "webgl") + "-performance.json",
+    (process.env.DRIVE_RESULTS || "comparisons/") +
+      (gpu ? "webgpu" : "webgl") +
+      "-performance.json",
     JSON.stringify(report, null, 2),
   );
   assert.equal(errors.length + external.length, 0);

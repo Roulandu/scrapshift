@@ -17,7 +17,10 @@ try {
       .first()
       .click();
   const snap = (name) =>
-    p.screenshot({ path: "comparisons/" + name + ".jpg", quality: 94 });
+    p.screenshot({
+      path: (process.env.DRIVE_RESULTS || "comparisons/") + name + ".jpg",
+      quality: 94,
+    });
   await p.addInitScript(() => {
     window.untranslated = new Set();
     const draw = CanvasRenderingContext2D.prototype.fillText;

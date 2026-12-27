@@ -1,7 +1,8 @@
+import { tuning } from "./drive";
 import { Exhaust } from "./exhaust";
 import { serviceBay } from "./bay";
 import { Livery } from "./livery";
-import { field, pads } from "./arena";
+import { field, pads, sectors } from "./arena";
 import { frontier } from "./frontier";
 import { CreateTorus } from "@babylonjs/core/Meshes/Builders/torusBuilder";
 import { CreateCylinder } from "@babylonjs/core/Meshes/Builders/cylinderBuilder";
@@ -314,13 +315,15 @@ export class View {
     );
     return q;
   }
-  config={lens:46,chase:53,dynamic:1};
-  shoulder=1;
-  sideBlend=1;
+  config = { lens: 46, chase: 53, dynamic: 1 };
+  shoulder = 1;
+  sideBlend = 1;
+  relayRings: Mesh[] = [];
   camera(m: Mech, dt = 0) {
-    this.sideBlend+=(this.shoulder-this.sideBlend)*(1-Math.exp(-dt*21));
-    const zoom=this.zoom*this.zoom*(3-2*this.zoom);
-    const range=6.35+this.config.chase*.042;
+    this.sideBlend +=
+      (this.shoulder - this.sideBlend) * (1 - Math.exp(-dt * 21));
+    const zoom = this.zoom * this.zoom * (3 - 2 * this.zoom);
+    const range = 6.35 + this.config.chase * 0.042;
     const dir = offset(
       p(),
       this.yaw + this.side,
@@ -330,9 +333,15 @@ export class View {
     );
     const eye = offset(m.pos, 0, 0, 3.32, 0);
     const to = along(
-      offset(eye, this.yaw, this.sideBlend*(2.03 - .165*zoom), 0, 0),
+      offset(
+        eye,
+        this.yaw,
+        this.sideBlend * (tuning.shoulder - 0.165 * zoom),
+        0,
+        0,
+      ),
       dir,
-      -range+(range-3.9)*zoom,
+      -range + (range - 3.9) * zoom,
     );
     const d = delta(eye, to),
       t = clamp(wall(eye, d, 0.18) - 0.035, 0.025, 1);
@@ -398,7 +407,7 @@ export class View {
     this.pitch = -0.052;
     this.kick = this.kickV = this.zoom = this.side = this.spread = 0;
     this.boom = 1;
-    for(const mesh of this.rigs[0].parts)mesh.visibility=1;
+    for (const mesh of this.rigs[0].parts) mesh.visibility = 1;
     this.lensKick = this.rollImpulse = this.dashLens = this.cam.rotation.z = 0;
     this.shake = this.footShock = 0;
     for (const m of this.loot.values()) m.dispose();
@@ -491,13 +500,15 @@ export class View {
     } else {
       this.map.rings[1].setEnabled(true);
       this.zoom = clamp(
-        this.zoom + ((m.focused && !m.dead ? 1 : -1) * dt) / 0.16,
+        this.zoom + ((m.focused && !m.dead ? 1 : -1) * dt) / tuning.ads,
         0,
         1,
       );
       const smooth = this.zoom * this.zoom * (3 - 2 * this.zoom);
       const { pos, dir, close } = this.camera(m, dt),
         r = () => this.shake * (Math.random() - 0.5) * shake;
+      if (this.rigs[0].lastVy < -5 && m.vy === 0)
+        this.footShock = Math.min(0.17, -this.rigs[0].lastVy * 0.009);
       cam.position.set(
         pos.x + r(),
         pos.y + r() - this.footShock * shake * (1 - this.zoom),
@@ -515,8 +526,11 @@ export class View {
         shake *
         (this.rollImpulse + gait * 0.0052 - this.rigs[0].yawLag * 0.029);
       cam.fov =
-        (.84+this.config.lens*.005)*(1-.405*smooth)+
-        this.config.dynamic*(this.dashLens*.105+this.lensKick*(1-.72*smooth));
+        (0.84 + this.config.lens * 0.005) * (1 - 0.405 * smooth) +
+        this.config.dynamic *
+          (this.dashLens * 0.105 +
+            this.rigs[0].skid * 0.045 +
+            this.lensKick * (1 - 0.72 * smooth));
       this.shake *= Math.exp(-14 * dt);
       const decay = Math.exp(-this.spring * dt),
         v = this.kickV + this.spring * this.kick;
@@ -525,7 +539,8 @@ export class View {
       this.side *= Math.exp(-14 * dt);
       this.spread *= Math.exp(-8 * dt);
       for (const b of g.bots) {
-        if (!b.id && close && this.boom<.24) this.rigs[0].root.setEnabled(false);
+        if (!b.id && close && this.boom < 0.24)
+          this.rigs[0].root.setEnabled(false);
         else
           this.rigs[b.id].update(
             b,
@@ -538,8 +553,8 @@ export class View {
             dt,
           );
       }
-      const fade=clamp((this.boom-.24)*3.5,0,1);
-      for(const mesh of this.rigs[0].parts)mesh.visibility=fade;
+      const fade = clamp((this.boom - 0.24) * 3.5, 0, 1);
+      for (const mesh of this.rigs[0].parts) mesh.visibility = fade;
       for (const [id, item] of this.loot)
         if (!g.drops.some((d) => d.id === id)) {
           item.dispose();
@@ -601,7 +616,21 @@ export class View {
       0.125,
       g.mode === 2 ? g.zone.z : 0,
     );
-    zone.scaling.setAll(g.mode === 2 ? 1.7667 : 1);
+    zone.scaling.setAll(g.mode === 2 ? 1.7667 : g.priming ? 7 / 3 : 1);
+    if (g.relay && !preview && !this.relayRings.length) {
+      for (let i = 1; i <= 2; i++) {
+        const r = CreateTorus(
+          "relay-" + i,
+          { diameter: 8, thickness: 0.16, tessellation: 48 },
+          this.scene,
+        );
+        r.position.set(sectors[i].x, 0.13, sectors[i].z);
+        r.material = this.glow(0x29edff);
+        this.relayRings.push(r);
+      }
+    }
+    for (const r of this.relayRings)
+      r.setEnabled(!preview && g.needsRelay && !!g.carrier);
     zone.material = this.glow(
       g.mode !== 2 || g.occupation < 0
         ? 0xffc126
