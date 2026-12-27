@@ -3,7 +3,7 @@ import {Match} from "../src/match";
 import {selectField} from "../src/arena";
 await R.init();
 selectField(0);
-const rows=[];
+const rows:Array<{seed:number,hit:number,take:number,score:number,duration:number,drops:number,swaps:number,stolen:number,seat0:number,deaths:number,winner:number,points:number[]}>=[];
 for(let seed=830;seed<830+Number(process.argv[2]||30);seed++){
  const g=new Match(seed,0);
  let hit=0,take=0,score=0,drops=0,swaps=0,stolen=0,seat0=0,deaths=0;

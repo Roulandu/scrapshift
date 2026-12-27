@@ -314,7 +314,13 @@ export class View {
     );
     return q;
   }
+  config={lens:46,chase:53,dynamic:1};
+  shoulder=1;
+  sideBlend=1;
   camera(m: Mech, dt = 0) {
+    this.sideBlend+=(this.shoulder-this.sideBlend)*(1-Math.exp(-dt*21));
+    const zoom=this.zoom*this.zoom*(3-2*this.zoom);
+    const range=6.35+this.config.chase*.042;
     const dir = offset(
       p(),
       this.yaw + this.side,
@@ -324,9 +330,9 @@ export class View {
     );
     const eye = offset(m.pos, 0, 0, 3.32, 0);
     const to = along(
-      offset(eye, this.yaw, 1.99 - 0.125 * this.zoom, 0, 0),
+      offset(eye, this.yaw, this.sideBlend*(2.03 - .165*zoom), 0, 0),
       dir,
-      -7.05 + 3.15 * this.zoom,
+      -range+(range-3.9)*zoom,
     );
     const d = delta(eye, to),
       t = clamp(wall(eye, d, 0.18) - 0.035, 0.025, 1);
@@ -392,6 +398,7 @@ export class View {
     this.pitch = -0.052;
     this.kick = this.kickV = this.zoom = this.side = this.spread = 0;
     this.boom = 1;
+    for(const mesh of this.rigs[0].parts)mesh.visibility=1;
     this.lensKick = this.rollImpulse = this.dashLens = this.cam.rotation.z = 0;
     this.shake = this.footShock = 0;
     for (const m of this.loot.values()) m.dispose();
@@ -508,10 +515,8 @@ export class View {
         shake *
         (this.rollImpulse + gait * 0.0052 - this.rigs[0].yawLag * 0.029);
       cam.fov =
-        1.02 -
-        0.399 * smooth +
-        this.dashLens * 0.12 +
-        this.lensKick * (1 - 0.72 * smooth);
+        (.84+this.config.lens*.005)*(1-.405*smooth)+
+        this.config.dynamic*(this.dashLens*.105+this.lensKick*(1-.72*smooth));
       this.shake *= Math.exp(-14 * dt);
       const decay = Math.exp(-this.spring * dt),
         v = this.kickV + this.spring * this.kick;
@@ -520,7 +525,7 @@ export class View {
       this.side *= Math.exp(-14 * dt);
       this.spread *= Math.exp(-8 * dt);
       for (const b of g.bots) {
-        if (!b.id && close) this.rigs[0].root.setEnabled(false);
+        if (!b.id && close && this.boom<.24) this.rigs[0].root.setEnabled(false);
         else
           this.rigs[b.id].update(
             b,
@@ -533,6 +538,8 @@ export class View {
             dt,
           );
       }
+      const fade=clamp((this.boom-.24)*3.5,0,1);
+      for(const mesh of this.rigs[0].parts)mesh.visibility=fade;
       for (const [id, item] of this.loot)
         if (!g.drops.some((d) => d.id === id)) {
           item.dispose();

@@ -1,3 +1,4 @@
+import { Drive,handling } from "./drive";
 import { rules } from "./operations";
 import { field, pads, sectors } from "./arena";
 import R from "@dimforge/rapier3d-compat";
@@ -114,6 +115,7 @@ export class Mech {
   salvage = 0;
   team: number;
   stride = 0;
+  drive=new Drive();
   speed = 0;
   focused = false;
   pitch = 0;
@@ -818,7 +820,7 @@ export class Match {
         this.emit("swap", m, "推进能源已充满");
       }
     }
-    if (on && i.jump)
+    if (m.drive.jump(i,on,dt))
       m.vy = m.kit.legs === "spring" ? 14.6 : m.kit.legs === "tank" ? 10 : 7;
     m.boost = !!(i.boost && jet && !on && m.energy > 1 && m.pos.y < 10);
     if (m.boost) m.vy = Math.min(10, m.vy + 39 * dt);
@@ -828,10 +830,11 @@ export class Match {
       m.cd.skill = 2;
       this.emit("dash", m);
     }
-    if (i.dash && jet && !m.cd.dash && m.energy >= 15 + m.mass) {
+    const dashCost=(i.classic?15:handling(m).cost)+m.mass;
+    if (i.dash && jet && !m.cd.dash && m.energy >= dashCost) {
       m.dash = 0.21;
       m.cd.dash = 0.82;
-      m.energy -= 15 + m.mass;
+      m.energy -= dashCost;
       const d = unit(p(i.x, 0, i.z));
       m.dx = i.x || i.z ? d.x : Math.sin(i.yaw);
       m.dz = i.x || i.z ? d.z : Math.cos(i.yaw);
@@ -856,9 +859,7 @@ export class Match {
       (m.kit.legs === "empty" ? 0.59 : 1) *
       (this.carrier === m ? 0.62 : 1) *
       (m.shield ? 0.8 : 1);
-    const norm = Math.max(1, Math.hypot(i.x, i.z)),
-      vx = m.dash ? m.dx * 29 : (i.x * v) / norm,
-      vz = m.dash ? m.dz * 29 : (i.z * v) / norm;
+    const {vx,vz}=m.drive.move(m,i,dt,v);
     m.dash = Math.max(0, m.dash - dt);
     const x = clamp(m.pos.x + vx * dt, -31, 31),
       z = clamp(m.pos.z + vz * dt, -43, 43);
@@ -871,7 +872,9 @@ export class Match {
       return floor(u, v, 0.88) <= m.pos.y + 0.01;
     };
     if (canMove(x, oz)) m.pos.x = x;
+    else m.drive.x=0;
     if (canMove(m.pos.x, z)) m.pos.z = z;
+    else m.drive.z=0;
     m.speed = Math.hypot(m.pos.x - ox, m.pos.z - oz) / dt;
     const cycle = m.stride;
     m.stride += m.speed * dt * 1.35;
@@ -1253,6 +1256,7 @@ export class Match {
         for (const mech of this.bots) {
           if (mech.dead) continue;
           const spawn = new Mech(mech.id);
+          mech.drive=new Drive();
           mech.pos = spawn.pos;
           mech.yaw = spawn.yaw;
           mech.vy = mech.dash = mech.nextThink = 0;

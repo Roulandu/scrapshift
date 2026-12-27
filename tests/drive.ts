@@ -23,3 +23,18 @@ for(const loot of [true,false]){
  assert.equal(new Set([31,888,1274,5000,8800].map(s=>contest(s,1,1,loot))).size,2);
 }
 console.log("Core and salvage contests: closest wins, ties replay and both seats can win");
+
+{
+ const g=new Match(9,1),m=g.player;
+ const move={...idle(),z:1};
+ g.updateMech(m,move);assert.ok(m.speed>0&&m.speed<2);
+ for(let n=0;n<5;n++)g.updateMech(m,move);
+ assert.ok(m.speed>7.7);g.updateMech(m,idle());assert.ok(m.speed>0);
+ for(let n=0;n<7;n++)g.updateMech(m,idle());
+ assert.ok(m.speed<.001);g.updateMech(m,{...move,classic:true});assert.ok(m.speed>7.7);
+ m.pos=p(0,.25,-32);m.vy=-7;m.drive.edge=0;
+ g.updateMech(m,{...idle(),jump:true});
+ for(let n=0;n<4;n++)g.updateMech(m,idle());
+ assert.ok(m.vy>10);g.dispose();
+}
+console.log("Drive ramps, braking, classic response and buffered jump passed");

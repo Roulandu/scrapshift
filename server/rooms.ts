@@ -150,6 +150,7 @@ export class Rooms {
           return;
         const next = decodeInput(m.data);
         if (!next) return;
+        next.classic=false; // All network seats share the same movement rules.
         for (const k of once) if (peer.input[k]) next[k] = true;
         if (peer.held.left) next.left = true;
         if (peer.held.right) next.right = true;

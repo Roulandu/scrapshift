@@ -1,3 +1,7 @@
+import {actions,defaults,binding,caption,keys,valid,Pad,type Action} from "./bindings";
+const pad=new Pad();
+let capture:Action|undefined;
+let stick={x:0,z:0};
 import {Recorder} from "./recorder";
 let recorder=new Recorder();
 import { Online } from "./online";
@@ -160,6 +164,7 @@ function modal(
   en: string,
   close = true,
 ) {
+  capture=undefined;
   panel = id;
   overlay.hidden = false;
   overlay.className = id === "garage" ? "garage" : "";
@@ -298,8 +303,10 @@ function operations() {
   overlay.style.setProperty("--skies", "url(" + horizons + ")");
 }
 function guide() {
-  const keys = [
-    ["WASD", "移动"],
+  const guideKeys = [
+    [keys.slice(0,4).map(k=>caption(options.bindings[k])).join(""), "移动"],
+    [caption(options.bindings.KeyX),english?"Swap shoulder":"切换肩侧"],
+    [caption(options.bindings.KeyV),english?"Priority core":"优先夺核"],
     ["鼠标", "转向与瞄准"],
     ["中键 / 左 Ctrl", "按住精瞄"],
     ["左键", "右臂开火"],
@@ -326,16 +333,20 @@ function guide() {
       " " +
       fields[options.field].brief +
       '</p><div class="keys">' +
-      keys
+      guideKeys
         .map(([k, t]) => '<div class="row"><kbd>' + k + "</kbd>" + t + "</div>")
         .join("") +
       "</div><p>瞄准敌方四肢或背部拆下装备。靠近掉落物，按 E 拾取，背包与底盘会自动匹配部位。双臂失效时用左键发射脉冲。</p>",
     "FIELD MANUAL",
   );
 }
+function keyMenu(){
+  capture=undefined;
+  modal("keys",english?"Key bindings":"按键设置",'<div class="keys rebind">'+keys.map(k=>'<div class="row"><button class="secondary" data-do="bind-'+k+'">'+caption(options.bindings[k])+'</button>'+actions[k][+english]+'</div>').join("")+'</div><p>'+(english?"Select a key, then press a new key. Esc cancels. G/T/B are reserved for the range.":"点按键后输入新键，重复绑定会交换。Esc 取消，G、T、B 为靶场保留键。")+'</p>'+btn("defaults",english?"Restore defaults":"恢复默认按键")+btn("settings","完成",true),"PILOT  /  INPUT");
+}
 function settings() {
   const slider = (
-    k: "sensitivity" | "volume" | "shake" | "recoil" | "fine",
+    k: "sensitivity" | "vertical" | "chase" | "lens" | "volume" | "shake" | "recoil" | "fine",
     title: string,
   ) =>
     '<label class="row">' +
@@ -347,7 +358,7 @@ function settings() {
     '" min="0" max="100"><b>' +
     options[k] +
     "</b></label>";
-  const select = (k: "quality" | "gpu", title: string, items: string[]) =>
+  const select = (k: "quality" | "gpu" | "classic" | "dynamic", title: string, items: string[]) =>
     '<label class="row">' +
     title +
     '<select data-key="' +
@@ -369,7 +380,13 @@ function settings() {
   modal(
     "settings",
     "游戏设置",
-    slider("sensitivity", "鼠标灵敏度") +
+    select("classic",english?"Handling (offline)":"驾驶模式（离线）",english?["Inertia","Classic 5.0"]:["惯性驾驶","经典 5.0"])+
+      btn("keys",english?"Key bindings":"按键设置")+
+      slider("sensitivity", english?"Horizontal sensitivity":"水平灵敏度") +
+      slider("vertical", english?"Vertical sensitivity":"垂直灵敏度") +
+      slider("chase", english?"Camera distance":"跟随距离") +
+      slider("lens", english?"Field of view":"视野范围") +
+      select("dynamic",english?"Dynamic FOV":"动态视野",english?["Off","On"]:["关闭","开启"])+
       slider("fine", "精瞄灵敏度") +
       slider("recoil", "镜头后坐") +
       slider("shake", "镜头震动") +
@@ -384,7 +401,7 @@ function settings() {
 overlay.oninput = (e) => {
   const el = e.target as HTMLInputElement,
     k = el.dataset.key as
-      | "sensitivity"
+      | "sensitivity" | "vertical" | "chase" | "lens" | "dynamic" | "classic"
       | "shake"
       | "volume"
       | "quality"
@@ -644,6 +661,7 @@ function pause() {
   if (net.live) ($("#share") as HTMLInputElement).value = net.url;
 }
 function back() {
+  if(panel==="keys"){capture=undefined;settings();return}
   if (state === "online" || state === "warm") {
     net.exit();
     return;
@@ -736,6 +754,7 @@ async function launch(play: boolean, practice = false, online = false) {
       view = await create(canvas, !!options.gpu);
       view.settings(options.quality);
     }
+    view.config=options;view.shoulder=1;view.sideBlend=1;
     view.reset();
     match?.dispose();
     match = practice
@@ -833,6 +852,9 @@ document.addEventListener("click", (e) => {
   }
   if (id === "practice") void launch(true, true);
   if (id === "play" || id === "garage") void launch(id === "play");
+  if(id==="keys")keyMenu();
+  if(id==="defaults"){options.bindings=defaults();save();keyMenu()}
+  if(id.startsWith("bind-")){keyMenu();capture=id.slice(5) as Action;$('[data-do="'+id+'"]').textContent="…"}
   if (id === "settings") settings();
   if (id === "guide") guide();
   if (id === "home") menu();
@@ -857,6 +879,14 @@ document.onpointerlockchange = () => {
   if (!document.pointerLockElement && state === "play") pause();
 };
 window.onkeydown = (e) => {
+  if(capture&&panel==="keys"){
+    e.preventDefault();
+    if(e.code==="Escape"){keyMenu();return}
+    if(!valid(e.code)||e.repeat)return;
+    const other=binding(options.bindings,e.code);
+    if(other)options.bindings[other]=options.bindings[capture];
+    options.bindings[capture]=e.code;save();keyMenu();return;
+  }
   if (e.code === "Escape" && !e.repeat) {
     if (state === "play") pause();
     else back();
@@ -878,11 +908,12 @@ window.onkeydown = (e) => {
       return;
     }
   }
-  if (!e.repeat) {pressed.add(e.code);recorder.press()}
-  held.add(e.code);
+  const key=binding(options.bindings,e.code);if(!key)return;
+  e.preventDefault();if (!e.repeat) {pressed.add(key);recorder.press()}
+  held.add(key);
 };
 window.onkeyup = (e) => {
-  held.delete(e.code);
+  held.delete(binding(options.bindings,e.code)??e.code);
 };
 canvas.oncontextmenu = (e) => e.preventDefault();
 window.addEventListener(
@@ -942,12 +973,12 @@ window.onmousemove = (e) => {
     (0.0006 + options.sensitivity * 0.000039) *
     (1 - view.zoom * (1 - options.fine * 0.009 - 0.1));
   view.yaw += e.movementX * f;
-  view.pitch = clamp(view.pitch - e.movementY * f, -1.15, 0.85);
+  view.pitch = clamp(view.pitch - e.movementY * f*(.0006+options.vertical*.000039)/(.0006+options.sensitivity*.000039), -1.15, 0.85);
 };
 function input(): Input {
-  const check = (k: string) => held.has(k) || pressed.has(k);
-  const a = +check("KeyD") - +check("KeyA"),
-    b = +check("KeyW") - +check("KeyS"),
+  const check = (k: string) => held.has(k) || pad.previous.has(k)||pressed.has(k);
+  const a = clamp(+check("KeyD") - +check("KeyA")+stick.x,-1,1),
+    b = clamp(+check("KeyW") - +check("KeyS")+stick.z,-1,1),
     yaw = view.yaw,
     c = Math.cos(yaw),
     s = Math.sin(yaw);
@@ -956,6 +987,7 @@ function input(): Input {
     z: b * c - a * s,
     yaw,
     aim: view.aim(match).end,
+    classic: !net.live&&!!options.classic,
     focus: check("ControlLeft") || check("M1"),
     right: check("M0"),
     left: check("M2"),
@@ -1033,6 +1065,11 @@ function frame(now: number) {
     view.draw(match, dt, 0);
     return;
   }
+  const next=pad.read(dt,pressed);stick=next;
+  view.yaw+=next.yaw;view.pitch=clamp(view.pitch+next.pitch,-1.15,.85);
+  if(pressed.delete("KeyX"))view.shoulder*=-1;
+  view.config=options;
+  hud.bindings=options.bindings;
   view.recoil = options.recoil / 100;
   if (net.live) net.tick(dt, view.yaw, input, pressed.size > 0);
   else {

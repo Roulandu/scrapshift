@@ -1,3 +1,4 @@
+import { caption, defaults } from "./bindings";
 import { Training } from "./training";
 import { tr, english } from "./language";
 import { field, pads, sectors } from "./arena";
@@ -28,6 +29,7 @@ const blue = "#51ddff",
   gold = "#ffc343",
   dark = "#061726db";
 export class Hud {
+  bindings=defaults();
   numbers = new Map<number, { amount: number; pos: Point; t: number }>();
   c: CanvasRenderingContext2D;
   hit = 0;
@@ -622,28 +624,29 @@ export class Hud {
           heat > 75 ? red : gold,
         );
     });
+    const key=(k:keyof typeof this.bindings)=>caption(this.bindings[k]);
     const d = g.nearby(m,3.2,aim.end);
     let hint = g.canTake(m)&&!d
-      ? "V / E　夺取能源核心"
+      ? key("KeyV")+" / "+key("KeyE")+"　夺取能源核心"
       : d
-        ? "E　" +
+        ? key("KeyE")+"　" +
           names[d.gear] +
           " · " +
           labels[socket(d.gear)] +
-          (socket(d.gear) === "right" ? "　/　C 装到左臂" : "")
+          (socket(d.gear) === "right" ? "　/　"+key("KeyC")+" 装到左臂" : "")
         : g.carrier === m
           ? "携核中 · 推进器离线 · 返回蓝色基地"
           : g.reset
             ? "核心重启　" + Math.ceil(g.reset)
             : "";
-    if(d&&g.canTake(m))hint+="　/　V 夺核";
+    if(d&&g.canTake(m))hint+="　/　"+key("KeyV")+(english?" Core":" 夺核");
     if (hint) {
       rect(x - 185 * z, h * 0.67, 370 * z, 40 * z);
       text(hint, x, h * 0.67 + 27 * z, 16, gold);
     }
-    if (w > 920 && v.zoom < 0.1 && now < 16)
+    if (w > 920 && v.zoom < 0.1 && now < 9)
       text(
-        "中键  精瞄    /    SHIFT  冲刺    /    F  撞击    /    R  散热    /    TAB  战况    /    ESC  暂停",
+        key("ControlLeft")+"  精瞄    /    "+key("ShiftLeft")+"  冲刺    /    "+key("KeyX")+(english?"  Shoulder":"  换肩")+"    /    "+key("KeyR")+"  散热    /    ESC  暂停",
         x,
         h - 35 * z,
         13,

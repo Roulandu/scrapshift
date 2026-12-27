@@ -712,3 +712,5 @@ kbd {
     height: min(6.15vh, 4.25vw);
   }
 }
+
+.rebind button{min-width:76px;padding:8px;color:#ffb669}.rebind button:hover{background:#37566f}
