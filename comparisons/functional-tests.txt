@@ -1,0 +1,220 @@
+===== status5.txt =====
+sim 0
+compare 0
+controls 0
+controls gpu 0
+training 0
+workbench 0
+salvage 0
+range 0
+range gpu 0
+language 0
+delivery 0
+
+===== final5.txt =====
+rooms 0
+online 0
+
+===== evidence5.txt =====
+compare 0
+fields 0
+reel 0
+gallery 0
+performance 0
+performance gpu 0
+restart 0
+
+===== sim5.log =====
+
+> scrapshift@5.0.0 test
+> tsx tests/simulation.ts && tsx tests/operations.ts && tsx tests/geometry.ts && tsx tests/workshop.ts && tsx tests/replica.ts
+
+Salvage, overtime, missiles, cover and independent random streams OK
+idle [ 0, 3 ] 37 [
+  [ 0, 0, 0 ],
+  [ 2, 0, 0 ],
+  [ 1, 0, 1 ],
+  [ 1, 0, 0 ],
+  [ 2, 0, 2 ],
+  [ 4, 3, 2 ]
+]
+auto [ 2, 3 ] 78 [
+  [ 8, 0, 3 ],
+  [ 4, 0, 0 ],
+  [ 6, 2, 0 ],
+  [ 7, 1, 4 ],
+  [ 4, 1, 6 ],
+  [ 10, 1, 2 ]
+]
+idle [ 0, 3 ] 35 [
+  [ 0, 0, 0 ],
+  [ 0, 0, 0 ],
+  [ 3, 0, 0 ],
+  [ 5, 1, 1 ],
+  [ 0, 1, 2 ],
+  [ 2, 1, 1 ]
+]
+auto [ 3, 0 ] 39 [
+  [ 2, 2, 1 ],
+  [ 7, 0, 0 ],
+  [ 3, 1, 0 ],
+  [ 1, 0, 3 ],
+  [ 3, 0, 1 ],
+  [ 2, 0, 1 ]
+]
+idle [ 0, 3 ] 35 [
+  [ 0, 0, 0 ],
+  [ 1, 0, 0 ],
+  [ 2, 0, 1 ],
+  [ 2, 2, 1 ],
+  [ 0, 1, 4 ],
+  [ 5, 0, 1 ]
+]
+auto [ 0, 3 ] 36 [
+  [ 1, 0, 0 ],
+  [ 2, 0, 0 ],
+  [ 3, 0, 4 ],
+  [ 2, 2, 2 ],
+  [ 6, 1, 0 ],
+  [ 2, 0, 0 ]
+]
+0 能源争夺 3/0 36 s 0 boss 220 kills 2,8,0,2,1,1
+0 钢铁歼灭 15/18 66 s 1 boss 201 kills 3,5,7,6,9,3
+0 移动阵线 35/60 153 s 1 boss 180 kills 6,15,13,11,18,9
+0 赏金回收 8/10 46 s 1 boss 220 kills 2,3,7,1,11,2
+0 巨像围猎 1/0 45 s 0 boss 0 kills 1,3,4,5,4,6
+1 能源争夺 3/1 49 s 0 boss 220 kills 5,7,0,3,3,0
+1 钢铁歼灭 15/18 68 s 1 boss 0 kills 4,7,4,6,6,6
+1 移动阵线 60/58 171 s 0 boss 220 kills 12,16,14,3,15,19
+1 赏金回收 10/8 46 s 0 boss 0 kills 3,7,3,3,6,3
+1 巨像围猎 1/0 61 s 0 boss 0 kills 4,4,2,12,6,1
+2 能源争夺 3/0 47 s 0 boss 220 kills 4,7,2,2,0,4
+2 钢铁歼灭 13/18 60 s 1 boss 0 kills 7,2,4,3,7,8
+2 移动阵线 60/27 120 s 0 boss 78 kills 11,9,9,3,7,12
+2 赏金回收 9/10 41 s 1 boss 0 kills 2,3,6,2,7,3
+2 巨像围猎 1/0 65 s 0 boss 0 kills 6,2,3,13,3,6
+3 能源争夺 3/0 36 s 0 boss 220 kills 1,4,4,1,1,0
+3 钢铁歼灭 16/18 70 s 1 boss 123 kills 4,8,4,3,7,8
+3 移动阵线 60/27 124 s 0 boss 220 kills 13,12,9,6,10,7
+3 赏金回收 7/10 42 s 1 boss 53 kills 3,3,2,3,8,3
+3 巨像围猎 1/0 71 s 0 boss 0 kills 3,3,4,13,6,4
+Launch, thermal vent, charge, denial, expiration, contest, rotation and timeout checks passed
+M-07 LOD 0 146324 base triangles excluding decals and particles
+M-07 LOD 1 45126 base triangles excluding decals and particles
+100 compatible loadouts deployed and respawned
+Enemy module capture, player loss, AI salvage, repeat capture without duplicate credit passed
+Shell geometry, paints, serial transfer, validation and legacy migration checks passed
+Network loadout: own recovery earns nothing, enemy capture credited once
+4 maps x 6 seats: perspective, score, sectors, pilot, salvage, input, interpolation and stale frames passed
+
+===== rooms5-final.log =====
+Six human seats, reciprocal damage and synchronized disarm 0.9 136 175.48
+Drop-in, AI takeover, room isolation, co-op capacity and host permissions OK
+
+===== online5-final.log =====
+created 7M6SHT 192.168.1.233:5180
+pointer [ 'world', 'world' ]
+both firing 72.99999999999987 72.99999999999987
+active 2.05 [
+  [ 0, 0, -23.892 ],
+  [ -3.014, 0, -21.099 ],
+  [ 9.36, 0, -15.154 ],
+  [ 0, 0, 23.892 ],
+  [ 0.681, 0, 4.767 ],
+  [ -3.035, 0, 21.729 ]
+] [
+  3, 0, 3, 0, 3, 5, 0, 3,
+  5, 0, 3, 5, 0, 3, 5, 0,
+  3, 2, 0, 3, 2, 0, 3, 0,
+  3
+]
+seat retained after reload
+new host 3 AI reclaimed seat 0 [ -0.051, 0, -4.609 ]
+result, rematch and second deployment passed
+Independent browsers: link, seats, map sync, input, AI, reconnect, succession OK
+
+===== takeover5.log =====
+No input: AI began moving the idle pilot at 0.7
+Resuming control stopped the autopilot 0.9
+Reconnect recovered seat 3, expired token rejected after 18050 ms
+
+===== packed5.log =====
+Standalone server, health, game HTML and JS bundle passed
+Six human seats, reciprocal damage and synchronized disarm 0.95 136 175.48
+Drop-in, AI takeover, room isolation, co-op capacity and host permissions OK
+
+===== 5-controls.log =====
+BJS - [21:17:30]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation low 1103
+quality 1 width 1600
+quality 2 width 1600
+All presets, garage modules, ADS x2, firing, pause/resume, blur, IndexedDB and offline requests checked
+errors []
+
+===== 5-controls gpu.log =====
+BJS - [21:17:40]: Babylon.js v9.40.0 - WebGPU1 engine low 1103
+quality 1 width 1600
+quality 2 width 1600
+All presets, garage modules, ADS x2, firing, pause/resume, blur, IndexedDB and offline requests checked
+errors []
+
+===== 5-training.log =====
+[ '工坊试射　/　固定靶　·　不计战绩与回收', '伤害 38　/　命中 6 / 15　/　拆除 1' ]
+Live test range: target disarm, moving aim, reset, B, Esc and isolation passed
+
+===== 5-workbench.log =====
+BJS - [21:17:58]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation
+BJS - [21:18:06]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation
+Previews, loadouts, paint, dual rail, reset, undo, export, invalid import rejection, restore, persistence, launch and return OK
+
+===== 5-salvage.log =====
+salvage { id: 4, gear: 'rail', source: -1, map: 0, mode: 0, match: 1 }
+3.0 migration, live pickup, reload, left/right transfer, next deployment and stale tab rejection all passed
+
+===== 5-range.log =====
+target [ 3, 'right', 'M07/cowl/3/1/1' ]
+detached [ 'empty', true, true, true, true ]
+airborne [ 2.677800416946411, true ]
+salvaged [ 'rail', 'M07/rail/0/1/0', true, true, true ]
+WebGPU, heat enabled, frames refracted, heat after release [ false, true, 4, false ]
+
+===== 5-range gpu.log =====
+target [ 3, 'right', 'M07/cowl/3/1/1' ]
+detached [ 'empty', true, true, true, true ]
+airborne [ 2.677800416946411, true ]
+salvaged [ 'rail', 'M07/rail/0/1/0', true, true, true ]
+WebGPU, heat enabled, frames refracted, heat after release [ true, true, 4, false ]
+
+===== 5-language.log =====
+Both languages, operation descriptions, settings, control guide, HUD, scoreboard and all workshop tabs passed
+
+===== 5-delivery.log =====
+50 render cycles, 450 persisted edits, JS heap after GC (MiB) [ 96, 96, 97, 97, 97 ]
+Immediate snapshot 33 57
+Committed snapshot 33 57 delay ms 1
+Static build, no external resources, persisted edits, fallback and export without storage passed
+
+===== fields5.log =====
+BJS - [21:21:39]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation
+1 2 deployed 白夜观测站　/　3 V 3 · 移动阵线　›
+2 4 deployed 烬海熔炉　/　3 人围猎 · 巨像围猎　›
+3 3 deployed 霓虹天际线　/　3 V 3 · 赏金回收　›
+0 1 deployed 潮汐拆船厂　/　3 V 3 · 钢铁歼灭　›
+3 0 deployed 霓虹天际线　/　3 V 3 · 能源争夺　›
+all passed
+
+===== reel5.log =====
+recording 0 1
+recording 1 2
+recording 3 3
+recording 2 4
+bytes 23092788
+
+===== gallery5.log =====
+All four baselines and both scenes decoded
+file:///D:/code/3d_game/comparisons/index.html 30 images decoded, slider OK
+All four baselines and both scenes decoded
+http://127.0.0.1:5173/comparisons/index.html 30 images decoded, slider OK
+video length 21.408609
+
+Test-only capture/release installed before page scripts on two pages and reloads. No native pointer lock.
+Offline game: virtual capture, synthetic fire, recoil, pause and release OK

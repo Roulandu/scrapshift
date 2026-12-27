@@ -1,0 +1,43 @@
+{
+  "name": "scrapshift",
+  "version": "5.0.0",
+  "description": "拆机狂潮 | SCRAPSHIFT — 组装机甲、夺取部件，在四座战场挑战五种对战规则",
+  "scripts": {
+    "start": "node server.cjs",
+    "server": "tsx server/main.ts",
+    "build:server": "esbuild server/main.ts --bundle --platform=node --target=node22 --outfile=server.cjs",
+    "release": "npm run build && npm run build:server && npm run offline",
+    "test:online": "node tests/rooms.mjs && node tests/takeover.mjs && node tests/online.mjs full",
+    "test": "tsx tests/simulation.ts && tsx tests/operations.ts && tsx tests/geometry.ts && tsx tests/workshop.ts && tsx tests/replica.ts",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:release": "node scripts/verify.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "format": "prettier --write src tests index.html",
+    "offline": "node scripts/offline.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/noto-sans-sc": "^6.0.0",
+    "lucide": "^1.96.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

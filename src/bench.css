@@ -1,0 +1,450 @@
+#overlay.garage {
+  background:
+    linear-gradient(90deg, rgba(0, 9, 17, 0.7), transparent 54%),
+    linear-gradient(0deg, #020916bb, transparent 15%);
+  font-size: clamp(12px, 0.9vw, 16px);
+  --line: #aacbe62c;
+  --lite: #a9bed1;
+  --hot: #ff852e;
+}
+#overlay.garage .panel {
+  margin-left: 3vw;
+  width: clamp(376px, 29vw, 560px);
+  padding: clamp(15px, 1.5vw, 28px);
+  max-height: 96vh;
+  background: linear-gradient(130deg, #102335fa, #07111df5);
+  border: 1px solid #8ca8c24f;
+  border-top: 3px solid var(--orange);
+  scrollbar-width: thin;
+  scrollbar-color: #53708c #081725;
+}
+.garage .panel > small,
+.garage .panel > h2,
+.garage .panel > .close {
+  display: none;
+}
+.garage h2 {
+  margin: 0.12em 0 0;
+  font-size: clamp(24px, 3.3vh, 40px);
+}
+.bench-head,
+.garage .plans,
+.garage .tabs,
+.garage .station,
+.garage .stock,
+.garage .filters,
+.garage .cargo,
+.garage .pair,
+.garage .pages,
+.garage .changes,
+.garage .readout,
+.garage .dyes,
+.garage .views {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.garage .panel button {
+  letter-spacing: 0.03em;
+  gap: 0.48em;
+  padding: 0.52em 0.3em;
+  border: 1px solid transparent;
+}
+.garage .panel .close {
+  width: 2.6em;
+  border: 1px solid #597285;
+  position: static;
+  margin-left: auto;
+}
+.garage .panel button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.garage .panel button:not(:disabled):hover,
+.garage .panel button[aria-pressed="true"] {
+  color: #ffab6a;
+  background: #fb7d211d;
+  border-color: #d48243;
+}
+.garage .panel .deploy,
+.garage .panel .deploy:hover {
+  margin: 0;
+  color: #fff;
+  background: linear-gradient(90deg, #f68925, #fa5612);
+  font-size: 1.17em;
+  padding: 0.8em;
+}
+.garage em {
+  font:
+    500 0.83em "Noto Sans SC",
+    sans-serif;
+  color: var(--lite);
+  display: block;
+  letter-spacing: 0.04em;
+}
+.garage .plans {
+  margin: 1.35em 0 0.6em;
+}
+.garage .plans button,
+.garage .pair button,
+.garage .filters button,
+.garage .stock button {
+  background: #a3c9ff0d;
+  flex: 1;
+}
+.garage .tabs {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.75em;
+}
+.garage .tabs button {
+  flex: 1;
+  color: #b6cbdb;
+  white-space: nowrap;
+}
+.garage .tabs button[aria-pressed="true"] {
+  border-color: transparent transparent var(--orange);
+  border-bottom-width: 2px;
+  background: none;
+  color: #ff8b43;
+}
+.garage .bench-body {
+  min-height: min(24em, 43vh);
+}
+.garage .glyph {
+  width: 3.1em;
+  height: 2em;
+  flex-shrink: 0;
+  color: #adc3d6;
+}
+.garage [aria-pressed="true"] .glyph,
+.garage .found .glyph {
+  color: #ff954e;
+}
+.garage .station {
+  border-bottom: 1px solid var(--line);
+  gap: 0;
+}
+.garage .station button {
+  min-height: 3.6em;
+  color: #aec4d5;
+}
+.garage .station button:nth-child(2) {
+  flex: 1;
+  text-align: left;
+  gap: 1.25em;
+  justify-content: flex-start;
+  color: white;
+  padding: 0.42em 0.65em;
+}
+.garage .station button:nth-child(2) b {
+  margin-left: auto;
+  font: 700 1.17em var(--mono);
+}
+.garage .station svg:not(.glyph) {
+  width: 1.1em;
+}
+.garage .subhead {
+  margin: 1.2em 0 0.72em;
+  color: #adc5dc;
+  font-size: 0.9em;
+  letter-spacing: 0.08em;
+}
+.garage .stock button,
+.garage .swatches button,
+.garage .codex div {
+  font-size: 0.81em;
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  white-space: nowrap;
+}
+.garage .panel p {
+  font-size: 0.9em;
+  margin: 0.68em 0;
+}
+.garage .readout {
+  margin-top: 1em;
+  padding: 0.78em 0.35em;
+  border-block: 1px solid var(--line);
+  justify-content: space-between;
+  font: 700 1.25em var(--mono);
+}
+.garage .readout em {
+  font-size: 0.64em;
+  margin-bottom: 0.35em;
+}
+.garage .changes {
+  font-size: 0.88em;
+  padding: 0.58em 0;
+}
+.garage .changes span {
+  margin-right: auto;
+  color: #99d5ea;
+}
+.garage .changes button {
+  color: #cfdeea;
+}
+.garage .swatches,
+.garage .codex {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55em;
+}
+.garage .swatches button {
+  background: #ffffff07;
+}
+.garage .swatches i {
+  height: 3.2em;
+  width: 90%;
+  display: block;
+  margin-bottom: 0.24em;
+}
+.garage .dyes {
+  margin: 1.4em 0;
+  justify-content: space-between;
+}
+.garage label {
+  display: flex;
+  align-items: center;
+  gap: 0.46em;
+}
+.garage input[type="color"] {
+  width: 2.65em;
+  height: 2.4em;
+  padding: 0;
+  background: none;
+  border: none;
+  margin: 0;
+}
+.garage .emptybin {
+  display: grid;
+  justify-items: center;
+  padding: 3em 1.8em;
+  text-align: center;
+  gap: 0.6em;
+}
+.garage .emptybin svg {
+  width: 6em;
+  height: 4em;
+}
+.garage .cargo {
+  border-bottom: 1px solid var(--line);
+  padding: 0.86em 0;
+}
+.garage .cargo div {
+  margin-right: auto;
+  font-size: 0.95em;
+}
+.garage .cargo button,
+.garage .pages button {
+  font-size: 0.8em;
+  border: 1px solid #769ab577;
+  white-space: nowrap;
+  padding: 0.56em;
+}
+.garage .pages {
+  justify-content: center;
+  margin-top: 0.44em;
+}
+.garage .pages button {
+  font-size: 1.2em;
+  padding: 0 0.8em;
+}
+.garage .codex {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 1em;
+}
+.garage .codex div {
+  padding: 0.8em 0;
+  background: #9bb8dd12;
+  color: #8c9dab;
+}
+.garage .codex .found {
+  color: white;
+}
+.garage .views {
+  position: absolute;
+  bottom: 3.4%;
+  right: 4%;
+  gap: 0.5em;
+  pointer-events: auto;
+}
+.garage .views button {
+  border: 1px solid #bed2e851;
+  background: #061322d9;
+  padding: 0.66em 1.12em;
+}
+.garage .views button:hover {
+  border-color: var(--orange);
+}
+.garage .views span {
+  color: #d4e4f5;
+  font-size: 0.9em;
+  margin-right: 1.2em;
+  text-shadow: 0 2px 5px #000;
+}
+#storage-warning {
+  position: fixed;
+  top: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  font-size: 13px;
+  background: #6e260a;
+  color: white;
+  pointer-events: none;
+  z-index: 99;
+}
+@media (max-height: 795px) {
+  #overlay.garage {
+    font-size: 12px;
+  }
+  .garage .plans {
+    margin: 0.5em 0;
+  }
+  .garage .readout {
+    margin-top: 0.45em;
+    padding: 0.5em;
+  }
+  .garage .bench-body {
+    min-height: 0;
+  }
+  .garage .panel .deploy {
+    padding: 0.55em;
+  }
+  .garage .panel button {
+    padding: 0.34em 0.22em;
+  }
+  .garage .station button {
+    min-height: 3em;
+  }
+  .garage .subhead {
+    margin: 0.55em 0;
+  }
+}
+@media (max-width: 980px) {
+  #overlay.garage .panel {
+    width: min(39vw, 385px);
+    margin-left: 1vw;
+    padding: 12px;
+  }
+  .garage .views span {
+    display: none;
+  }
+  .garage .glyph {
+    width: 2.6em;
+  }
+  .garage .station button:nth-child(2) {
+    gap: 0.5em;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #overlay.garage {
+    align-items: end;
+    justify-items: center;
+  }
+  #overlay.garage .panel {
+    width: 96vw;
+    max-height: 48vh;
+    margin: 0 0 1vh;
+  }
+  .garage .views {
+    bottom: 51%;
+    right: 2%;
+  }
+  .garage .bench-body {
+    min-height: 0;
+  }
+}
+
+.garage .IDplate strong {
+  font: 900 italic 3em var(--mono);
+  padding: 0 0.68em;
+  border: 1px solid #c36b34;
+  background: #c65a16;
+  color: #ffeedc;
+}
+.garage .tabs button {
+  padding: 0.63em 0.13em;
+  letter-spacing: 0;
+}
+.garage .tabs button:nth-child(3) {
+  flex: 1.45;
+}
+html[lang="en"] .title {
+  font-size: min(7.5vw, 12vh);
+  transform: none;
+}
+html[lang="en"] h1 {
+  font-family: var(--mono);
+  font-style: italic;
+  letter-spacing: -0.028em;
+}
+html[lang="en"] .sub {
+  font-size: 0.242em;
+}
+html[lang="en"] .garage .panel button {
+  letter-spacing: 0;
+}
+html[lang="en"] .keys .row {
+  gap: 7px;
+  font-size: 13px;
+}
+html[lang="en"] .garage .tabs button {
+  font-size: 0.93em;
+}
+html[lang="en"] .garage .stock button {
+  font-size: 0.78em;
+}
+html[lang="en"] .garage .cargo em {
+  font-size: 0.72em;
+}
+html[lang="en"] .garage .pair button {
+  font-size: 0.92em;
+}
+html[lang="en"] .garage .changes {
+  font-size: 0.79em;
+}
+html[lang="en"] .garage .plans button {
+  font: 700 1.21em var(--mono);
+}
+html[lang="en"] .modes button {
+  letter-spacing: 0.01em;
+  gap: 0.3em;
+}
+html[lang="en"] nav button {
+  letter-spacing: 0.025em;
+  font-size: min(2.26vh, 1.32vw);
+}
+html[lang="en"] .terrain em {
+  display: none;
+}
+html[lang="en"] .terrain strong {
+  font: 900 italic clamp(16px, 2.15vw, 32px) var(--mono);
+}
+html[lang="en"] .terrain i {
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+html[lang="en"] .garage .readout {
+  font: 700 1.28em var(--mono);
+}
+
+.garage .sortie {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: 0.7em;
+}
+aside [data-do="language"] {
+  white-space: nowrap;
+  padding: 0 4px;
+  font-size: 13px;
+}
+html[lang="en"] h1 {
+  letter-spacing: -0.01em;
+  -webkit-text-stroke: 0;
+}
+.garage .sortie .deploy {
+  width: 100%;
+}

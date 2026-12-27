@@ -1,0 +1,115 @@
+// A deterministic firing range. Only the test harness replaces bot input with stationary targets.
+import R from "@dimforge/rapier3d-compat";
+import { Match, step, idle, type Input } from "../src/match";
+import { p, delta, unit, length } from "../src/arena";
+import { create } from "../src/render";
+import { Hud } from "../src/hud";
+
+async function run() {
+  await R.init();
+  const game = new Match(837),
+    a = game.player,
+    b = game.bots[3];
+  game.ai = (m) => ({ ...idle(), yaw: m.yaw });
+  a.pos = p(0, 0, -19);
+  b.pos = p(3.005, 0, -9);
+  const view = await create(
+    document.querySelector("#world")!,
+    !!(window as any).gpuTest,
+  );
+  view.settings(2);
+  const hud = new Hud(document.querySelector("#hud")!);
+  const seen: string[] = [];
+  let moving = false,
+    rotating = false;
+  const frame = (input?: Input) => {
+    if (input) game.tick(input);
+    for (const e of game.events) {
+      seen.push(e.type + "/" + e.gear);
+      view.event(e);
+      hud.event(e, game.clock);
+    }
+    game.events.length = 0;
+    const d = game.drops.find((d) => d.owner === 3 && d.gear === "rail");
+    if (d) {
+      moving ||= length(d.body.linvel()) > 2;
+      rotating ||= length(d.body.angvel()) > 1;
+    }
+    view.draw(game, step, 0);
+    hud.draw(game, view, false);
+  };
+  const aim = () => {
+    view.pitch = Math.atan2(2.27 - 3.32, 10) - view.kick;
+    view.yaw = -view.side;
+    return view.aim(game);
+  };
+  const draw = (n: number) => {
+    for (let i = 0; i < n; i++) frame();
+  };
+  for (let i = 0; i < 15; i++) {
+    aim();
+    frame({ ...idle(), focus: true });
+  }
+  return {
+    draw,
+    thrust() {
+      const engine = view.engine;
+      let draws = 0;
+      view.exhaust.pass.onApplyObservable.add(() => draws++);
+      a.dash = 0.25;
+      draw(4);
+      const attached = view.exhaust.attached;
+      a.dash = 0;
+      draw(2);
+      return [engine.isWebGPU, attached, draws, view.exhaust.attached];
+    },
+    acquire() {
+      const hit = aim();
+      frame({ ...idle(), focus: true, aim: hit.end });
+      return [hit.target?.id, hit.part, view.outlined?.name];
+    },
+    fire() {
+      for (let i = 0; i < 95 && b.kit.right !== "empty"; i++) {
+        const hit = aim();
+        frame({ ...idle(), focus: true, right: true, aim: hit.end });
+      }
+      return [
+        b.kit.right,
+        game.drops.some((d) => d.owner === 3 && d.gear === "rail"),
+        moving,
+        rotating,
+        seen.includes("break/rail"),
+      ];
+    },
+    flight() {
+      for (let i = 0; i < 15; i++) frame({ ...idle(), focus: true });
+      const drop = game.drops.find((d) => d.owner === 3 && d.gear === "rail")!;
+      return [drop.pos.y, view.loot.has(drop.id)];
+    },
+    collect() {
+      for (let i = 0; i < 190 && a.kit.right !== "rail"; i++) {
+        const drop = game.drops.find((d) => d.owner === 3 && d.gear === "rail");
+        if (!drop) break;
+        const dir = unit(delta(a.pos, drop.pos));
+        frame({
+          ...idle(),
+          x: dir.x,
+          z: dir.z,
+          use: game.nearby(a)?.id === drop.id,
+        });
+      }
+      const ready = a.cd.right === 0;
+      frame({ ...idle(), right: true, aim: b.eye });
+      const charged = a.charge.right > 0;
+      for (let j = 0; j < 22; j++) frame({ ...idle(), aim: b.eye });
+      return [
+        a.kit.right,
+        view.rigs[0].node("gun1")?.name,
+        ready,
+        charged,
+        seen.includes("fire/rail"),
+      ];
+    },
+  };
+}
+Object.assign(window, { range: run() });

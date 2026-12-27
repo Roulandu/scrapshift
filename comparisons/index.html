@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>拆机狂潮 5.0 · 实机对比</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #08141f;
+        color: #f1f6fc;
+        margin: 0 auto;
+        width: min(94%, 1440px);
+        font:
+          15px system-ui,
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      header,
+      nav,
+      footer {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header {
+        margin: 26px 0 17px;
+      }
+      h1 {
+        font-size: clamp(20px, 3vw, 32px);
+        margin: 4px 0;
+      }
+      b {
+        color: #ff8a40;
+        letter-spacing: 0.18em;
+        font-size: 12px;
+      }
+      small,
+      footer {
+        color: #a6bed0;
+      }
+      select,
+      button,
+      a {
+        font: inherit;
+        font-weight: 700;
+        color: inherit;
+        padding: 11px 22px;
+        border: 1px solid #456077;
+        background: #12283c;
+        border-radius: 5px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        background: #ff7623;
+        color: #0a1520;
+        border-color: #ff7623;
+      }
+      figure {
+        margin: 0;
+        position: relative;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        --x: 39%;
+        border: 1px solid #35536e;
+      }
+      img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      #old {
+        clip-path: inset(0 calc(100% - var(--x)) 0 0);
+      }
+      span {
+        position: absolute;
+        bottom: 4%;
+        background: #041320e8;
+        font-weight: bold;
+        padding: 6px 13px;
+        border-left: 3px solid #ff812d;
+        right: 2%;
+      }
+      span:first-of-type {
+        left: 2%;
+        right: auto;
+        border-color: #abc2d0;
+      }
+      i {
+        position: absolute;
+        background: white;
+        height: 100%;
+        width: 2px;
+        left: var(--x);
+        box-shadow: 0 0 8px #001222;
+      }
+      i:before {
+        content: "◂  ▸";
+        font: 700 20px system-ui;
+        display: grid;
+        place-items: center;
+        width: 47px;
+        height: 47px;
+        border-radius: 50%;
+        background: #f9fbff;
+        color: #182c40;
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 3px 9px #00162a80;
+      }
+      input {
+        cursor: ew-resize;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        opacity: 0;
+        margin: 0;
+      }
+      figure:focus-within {
+        outline: 2px solid #ff7623;
+      }
+      footer {
+        margin: 18px 0 32px;
+      }
+      footer a {
+        background: none;
+        border: none;
+        padding: 7px 0;
+        color: white;
+      }
+      nav {
+        gap: 8px;
+      }
+      section {
+        padding: 18px 0 42px;
+        border-top: 1px solid #31465a;
+      }
+      section h2 {
+        font-size: 20px;
+        margin: 8px 0 18px;
+      }
+      section div {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+        gap: 14px;
+      }
+      section a {
+        padding: 0 0 10px;
+        overflow: hidden;
+        font-size: 14px;
+      }
+      section img {
+        display: block;
+        width: 100%;
+        position: static;
+        height: auto;
+        margin-bottom: 9px;
+      }
+      section a:hover {
+        border-color: #ff7623;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <b>SCRAPSHIFT &nbsp; / &nbsp; 05</b>
+        <h1>重型机甲 · 实机对比</h1>
+        <small>高清档　1600 × 900　拆船厂同一出生位　车库按各版默认视角</small>
+      </div>
+      <nav>
+        <label
+          >左侧版本　<select id="base">
+            <option value="before">初版</option>
+            <option value="v2">2.0</option>
+            <option value="v3">3.0</option>
+            <option value="v4" selected>4.0</option>
+          </select></label
+        >
+        <button aria-pressed="true" data-scene="combat">越肩战斗</button
+        ><button aria-pressed="false" data-scene="garage">机甲车库</button>
+      </nav>
+    </header>
+    <figure>
+      <img id="new" alt="5.0 实机" src="after-combat.jpg" /><img
+        id="old"
+        alt="4.0 实机"
+        src="v4-combat.jpg"
+      /><span id="version">4.0</span><span>5.0</span><i></i
+      ><input
+        aria-label="拖动调整新旧画面分界线"
+        type="range"
+        min="0"
+        max="100"
+        value="39"
+      />
+    </figure>
+    <footer>
+      左侧可切换历史版本，右侧为 5.0。拖动分界线或用方向键对照。
+      <nav>
+        <a href="firing.jpg">开火</a><a href="precision.jpg">精瞄</a
+        ><a href="boost.jpg">冲刺</a><a href="../SCRAPSHIFT.html">启动游戏 ↗</a>
+      </nav>
+    </footer>
+    <section>
+      <b>MULTIPLAYER &nbsp; / &nbsp; 3 V 3</b><h2>好友房间和联机实战</h2>
+      <div><a href="v5-room.jpg"><img src="v5-room.jpg" alt="5.0 online">　房间与换队</a><a href="v5-online.jpg"><img src="v5-online.jpg" alt="5.0 online">　双端交火</a><a href="v5-board.jpg"><img src="v5-board.jpg" alt="5.0 online">　联机战况</a><a href="v5-result.jpg"><img src="v5-result.jpg" alt="5.0 online">　赛后结算</a></div></section>
+    <section>
+      <b>ASSEMBLY &nbsp; / &nbsp; 05</b>
+      <h2>机甲工坊　<small>装配、涂装、试射、回收与出击</small></h2>
+      <div>
+        <a href="workshop.jpg"
+          ><img alt="装配 · 浪涌型" src="workshop.jpg" />　装配 · 浪涌型</a
+        >
+        <a href="armor.jpg"
+          ><img alt="漆面与机械结构" src="armor.jpg" />　漆面与机械结构</a
+        >
+        <a href="ranger.jpg"
+          ><img alt="游骑兵 · 飞翼肩甲" src="ranger.jpg" />　游骑兵 ·
+          飞翼肩甲</a
+        >
+        <a href="cyclops.jpg"
+          ><img alt="独眼 · 堡垒肩甲" src="cyclops.jpg" />　独眼 · 堡垒肩甲</a
+        >
+        <a href="coating.jpg"
+          ><img alt="钛黑金 · 双持电磁炮" src="coating.jpg" />　钛黑金 ·
+          双持电磁炮</a
+        >
+        <a href="pack.jpg"
+          ><img alt="背部导弹舱 · 重装履带" src="pack.jpg" />　背部导弹舱 ·
+          重装履带</a
+        >
+        <a href="test-range.jpg"
+          ><img alt="工坊试射 · 固定靶" src="test-range.jpg" />　工坊试射 ·
+          固定靶</a
+        >
+        <a href="pickup.jpg"
+          ><img alt="实战拾取 · 电磁炮" src="pickup.jpg" />　实战拾取 ·
+          电磁炮</a
+        >
+        <a href="vault.jpg"
+          ><img alt="跨局仓库 · 含旧版迁入" src="vault.jpg" />　跨局仓库 ·
+          含旧版迁入</a
+        >
+        <a href="recovered-fire.jpg"
+          ><img
+            alt="再次出击 · 电磁炮开火"
+            src="recovered-fire.jpg"
+          />　再次出击 · 电磁炮开火</a
+        >
+        <a href="custom-game.jpg"
+          ><img alt="履带构型 · 实机战场" src="custom-game.jpg" />　履带构型 ·
+          实机战场</a
+        >
+        <a href="en-workshop.jpg"
+          ><img alt="英文工坊" src="en-workshop.jpg" />　英文工坊</a
+        >
+      </div>
+    </section>
+    <section>
+      <b>FIELD TEST &nbsp; / &nbsp; 04 × 05</b>
+      <h2>四座战场　<small>点击查看高清实机</small></h2>
+      <div>
+        <a href="map-0-1.jpg"
+          ><img src="map-0-1.jpg" alt="潮汐拆船厂 · 钢铁歼灭" />　潮汐拆船厂 ·
+          钢铁歼灭</a
+        >
+        <a href="map-1-2.jpg"
+          ><img src="map-1-2.jpg" alt="白夜观测站 · 移动阵线" />　白夜观测站 ·
+          移动阵线</a
+        >
+        <a href="map-2-4.jpg"
+          ><img src="map-2-4.jpg" alt="烬海熔炉 · 巨像围猎" />　烬海熔炉 ·
+          巨像围猎</a
+        >
+        <a href="map-3-3.jpg"
+          ><img src="map-3-3.jpg" alt="霓虹天际线 · 赏金回收" />　霓虹天际线 ·
+          赏金回收</a
+        >
+        <a href="closeup.jpg"
+          ><img src="closeup.jpg" alt="M-07 · 装甲近景" />　M-07 · 装甲近景</a
+        >
+        <a href="deploy.jpg"
+          ><img src="deploy.jpg" alt="地图与玩法 · 战术部署" />　地图与玩法 ·
+          战术部署</a
+        >
+        <a href="map-3-0.jpg"
+          ><img src="map-3-0.jpg" alt="霓虹天际线 · 能源争夺" />　霓虹天际线 ·
+          能源争夺</a
+        >
+        <a href="forge.jpg"
+          ><img src="forge.jpg" alt="M-07 · 机甲车库" />　M-07 · 机甲车库</a
+        >
+      </div>
+    </section>
+    <section>
+      <b>IN MOTION &nbsp; / &nbsp; SCRAPSHIFT</b>
+      <h2>实机动作与战斗　<small>游戏原声</small></h2>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="forge.jpg"
+        src="action.webm"
+        style="
+          width: 100%;
+          display: block;
+          aspect-ratio: 16/9;
+          background: #000;
+        "
+      ></video>
+    </section>
+    <section>
+      <b>WEAPON TEST &nbsp; / &nbsp; M-07</b>
+      <h2>从瞄准到换装　<small>固定靶机实测</small></h2>
+      <div>
+        <a href="range-aim.jpg"
+          ><img src="range-aim.jpg" alt="精瞄肩部" />　01　锁定右臂电磁炮</a
+        >
+        <a href="range-break.jpg"
+          ><img src="range-break.jpg" alt="肩甲断裂" />　02　击碎右臂装甲</a
+        >
+        <a href="range-flight.jpg"
+          ><img src="range-flight.jpg" alt="模块掉落" />　03　观察模块抛离</a
+        >
+        <a href="range-rail.jpg"
+          ><img
+            src="range-rail.jpg"
+            alt="装上电磁炮"
+          />　04　换装电磁炮并开火</a
+        >
+      </div>
+    </section>
+    <script>
+      const get = (s) => document.querySelector(s);
+      get("input").oninput = (e) =>
+        get("figure").style.setProperty("--x", e.target.value + "%");
+      const query = new URLSearchParams(location.search);
+      const base = get("#base");
+      if (
+        Array.from(base.options).some((opt) => opt.value === query.get("from"))
+      )
+        base.value = query.get("from");
+      const scenes = document.querySelectorAll("button[data-scene]");
+      const show = (scene) => {
+        const label = base.selectedOptions[0].textContent;
+        get("#version").textContent = label;
+        get("#old").alt = label + " 实机";
+        get("#old").src = base.value + "-" + scene + ".jpg";
+        get("#new").src = "after-" + scene + ".jpg";
+        for (const other of scenes)
+          other.setAttribute(
+            "aria-pressed",
+            String(other.dataset.scene === scene),
+          );
+      };
+      for (const b of scenes) b.onclick = () => show(b.dataset.scene);
+      base.onchange = () =>
+        show(get("button[aria-pressed=true]").dataset.scene);
+      show(query.get("scene") === "garage" ? "garage" : "combat");
+    </script>
+  </body>
+</html>

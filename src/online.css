@@ -1,0 +1,223 @@
+nav button[data-do="online"]:before {
+  background: linear-gradient(100deg, #083f5afd, #0e344cea);
+  border-left: 3px solid #54defb;
+}
+.online .panel {
+  width: min(94vw, 730px);
+  background: linear-gradient(135deg, #102d42f7, #071522fc);
+  padding: clamp(22px, 4vh, 40px);
+}
+.online .panel h2 {
+  margin: 8px 0 22px;
+}
+.online .panel:has(#netName) {
+  width: min(92vw, 510px);
+}
+.online label {
+  color: #b3ccda;
+  font-size: 14px;
+}
+.online input,
+.online select {
+  box-sizing: border-box;
+  display: block;
+  border: 1px solid #416077;
+  background: #051521;
+  padding: 12px 14px;
+  color: #edf9ff;
+  border-radius: 3px;
+  min-width: 0;
+  width: 100%;
+}
+.online input {
+  cursor: text;
+  font: 600 16px var(--mono);
+  letter-spacing: 0.055em;
+}
+.online input:focus,
+.online select:focus {
+  outline: 2px solid #5ed5ff;
+}
+#netName {
+  margin: 7px 0 16px;
+}
+#netCode {
+  text-transform: uppercase;
+}
+#share {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+#roomId {
+  margin-left: 1em;
+  color: #ff913a;
+  letter-spacing: 0.12em;
+  font: 700 1.03em var(--mono);
+  user-select: text;
+}
+.online .netjoin,
+.online .netselect,
+.online .teams {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 16px;
+}
+.online .netjoin {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.online .netjoin button {
+  min-width: 108px;
+  padding: 9px 18px;
+}
+.teams section {
+  min-width: 0;
+  color: #60ddfc;
+}
+.teams section + section {
+  color: #ff806c;
+}
+.teams b {
+  display: block;
+  margin: 4px 0 10px;
+  font: 700 17px var(--mono);
+  letter-spacing: 0.13em;
+}
+.online .pilot {
+  width: 100%;
+  background: #132d40;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 10px;
+  margin-bottom: 5px;
+  text-align: left;
+  color: #d3e5f3;
+  position: relative;
+  border: 1px solid #729fbb40;
+}
+.online .pilot.mine {
+  border-color: #fca259;
+  background: #44322c;
+}
+.online .pilot i {
+  color: #60ddfc;
+  font: 600 17px var(--mono);
+}
+.teams section + section .pilot i {
+  color: #ff806c;
+}
+.online .pilot:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.online .pilot strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.online .pilot em {
+  margin-left: auto;
+  font: 600 14px var(--mono);
+  white-space: nowrap;
+  color: #a7c4d9;
+}
+.pilot span {
+  position: absolute;
+  right: 8px;
+  color: white;
+  display: none;
+  font-weight: bold;
+  font-size: 13px;
+}
+.pilot:hover:not(:disabled) {
+  background: #285371;
+}
+.pilot:hover span {
+  display: block;
+}
+.pilot:hover:has(span) em {
+  visibility: hidden;
+}
+.online .close {
+  font: 400 32px/1 sans-serif;
+}
+.online .waiting {
+  padding: 12px;
+  background: #12364c;
+  text-align: center;
+}
+#netError {
+  color: #ffae64;
+  margin-top: 10px;
+  font-size: 14px;
+}
+#netError:empty {
+  display: none;
+}
+#network {
+  position: fixed;
+  top: 2.6vh;
+  right: 2.1vw;
+  font: 600 clamp(12px, 1vw, 17px) var(--mono);
+  background: #051c2cde;
+  padding: 7px 12px;
+  color: #d8efff;
+  border-left: 2px solid #52d7ec;
+  pointer-events: none;
+}
+.online a.send {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  text-decoration: none;
+}
+@media (max-height: 760px) {
+  .online .pilot {
+    padding: 7px;
+  }
+  .online .panel h2 {
+    margin-bottom: 14px;
+  }
+  .online .teams {
+    margin-bottom: 5px;
+  }
+}
+@media (max-width: 570px) {
+  .teams .pilot {
+    gap: 4px;
+    padding: 10px 4px;
+  }
+  .online .pilot i {
+    display: none;
+  }
+  .online .netjoin button {
+    min-width: 80px;
+    padding: 8px;
+  }
+  .online .netselect select {
+    padding: 8px;
+  }
+  .online .panel {
+    padding: 18px;
+  }
+}
+
+.panel:not(.online .panel) .netjoin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+#share {
+  border: 1px solid #466883;
+  color: #cee9fa;
+  min-width: 0;
+  background: #061c2c;
+  padding: 10px;
+  cursor: text;
+  user-select: text;
+}
+.panel .netjoin button {
+  padding: 10px;
+}

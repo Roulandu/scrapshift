@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#071b2d" />
+    <title>拆机狂潮 · SCRAPSHIFT</title>
+    <link rel="icon" href="/badge.svg" />
+    <link rel="preload" href="/dock.webp" as="image" />
+  </head>
+  <body>
+    <canvas id="world" tabindex="-1"></canvas>
+    <div id="home">
+      <div class="art"></div>
+      <div id="dust"></div>
+      <header>
+        <div class="profile">
+          <img src="/badge.svg" alt="" />
+          <div>
+            <strong>驾驶员 07</strong><span id="level">LV. 01</span>
+            <div class="xp"><div></div></div>
+          </div>
+        </div>
+        <aside>
+          <button data-do="language" aria-label="English / 中文">EN</button>
+          <button data-do="audio" title="切换音效" aria-label="切换音效">
+            <i data-icon="Volume2"></i></button
+          ><button data-do="full" title="全屏" aria-label="全屏">
+            <i data-icon="Maximize"></i>
+          </button>
+        </aside>
+      </header>
+      <main>
+        <div class="title">
+          <h1>拆机狂潮</h1>
+          <div class="sub"><span></span>SCRAPSHIFT<span></span></div>
+        </div>
+        <nav>
+          <button class="go" data-do="play">
+            <i data-icon="Swords"></i>开始战斗<i data-icon="ChevronsRight"></i>
+          </button>
+          <button data-do="online">
+            <i data-icon="Users"></i>多人联机<i data-icon="ChevronRight"></i>
+          </button>
+          <button data-do="operations">
+            <i data-icon="MapPin"></i>地图与玩法<i data-icon="ChevronRight"></i>
+          </button>
+          <button data-do="garage">
+            <i data-icon="Bot"></i>机甲工坊<i data-icon="ChevronRight"></i>
+          </button>
+          <button data-do="guide">
+            <i data-icon="Gamepad2"></i>操作指南<i data-icon="ChevronRight"></i>
+          </button>
+          <button data-do="settings">
+            <i data-icon="Settings"></i>游戏设置<i data-icon="ChevronRight"></i>
+          </button>
+        </nav>
+      </main>
+      <footer>
+        <div>
+          <i data-icon="MapPin"></i
+          ><button data-do="operations" id="location">
+            潮汐拆船厂　/　能源争夺
+          </button>
+        </div>
+        <div class="ver">V 5.0.0</div>
+      </footer>
+    </div>
+    <canvas id="hud"></canvas>
+    <div id="network" hidden></div>
+    <div id="storage-warning" role="alert" hidden></div>
+    <div id="overlay" hidden></div>
+    <div id="load" hidden>
+      <div class="loader"></div>
+      <b>正在部署机甲</b><small>潮汐拆船厂　/　3 V 3</small>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

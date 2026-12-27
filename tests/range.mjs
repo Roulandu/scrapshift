@@ -1,0 +1,81 @@
+import { build } from "vite";
+import { chromium } from "./headless.mjs";
+import assert from "node:assert/strict";
+import { mkdirSync } from "node:fs";
+mkdirSync("comparisons", { recursive: true });
+const out = await build({
+  logLevel: "error",
+  build: {
+    write: false,
+    assetsInlineLimit: 5000000,
+    modulePreload: false,
+    rolldownOptions: {
+      input: "tests/range.ts",
+      output: { codeSplitting: false },
+    },
+  },
+});
+const js = out.output.find((x) => x.type === "chunk").code;
+const gpu = process.argv.includes("gpu");
+const b = await chromium.launch({
+  executablePath: process.env.CHROME_PATH,
+  args: ["--enable-unsafe-webgpu"],
+});
+try {
+  const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text().slice(0, 240));
+  });
+  if (gpu) {
+    await p.route("https://localhost/**", (r) =>
+      r.fulfill({ body: "<!DOCTYPE html>", contentType: "text/html" }),
+    );
+    await p.goto("https://localhost/");
+    await p.evaluate(() => (window.gpuTest = true));
+  }
+  await p.setContent(
+    "<style>canvas{position:fixed;inset:0;width:100%;height:100%}</style><canvas id=world></canvas><canvas id=hud></canvas>",
+  );
+  await p.addScriptTag({ type: "module", content: js });
+  await p.waitForFunction(() => window.range !== undefined);
+  const action = (key) =>
+    p.evaluate(async (key) => (await window.range)[key](), key);
+  for (let j = 0; j < 6; j++) {
+    await p.evaluate(async () => (await window.range).draw(4));
+    await p.waitForTimeout(180);
+  }
+  const target = await action("acquire");
+  console.log("target", target);
+  assert.deepEqual(target.slice(0, 2), [3, "right"]);
+  assert.ok(target[2]);
+  if (!gpu)
+    await p.screenshot({ path: "comparisons/range-aim.jpg", quality: 95 });
+  const broken = await action("fire");
+  console.log("detached", broken);
+  assert.deepEqual(broken, ["empty", true, true, true, true]);
+  if (!gpu)
+    await p.screenshot({ path: "comparisons/range-break.jpg", quality: 95 });
+  const flight = await action("flight");
+  console.log("airborne", flight);
+  assert.ok(flight[0] > 2.25 && flight[1]);
+  if (!gpu)
+    await p.screenshot({ path: "comparisons/range-flight.jpg", quality: 95 });
+  const swapped = await action("collect");
+  console.log("salvaged", swapped);
+  assert.equal(swapped[0], "rail");
+  assert.match(swapped[1], /rail/);
+  assert.ok(swapped.slice(2).every(Boolean));
+  if (!gpu)
+    await p.screenshot({ path: "comparisons/range-rail.jpg", quality: 95 });
+  const thrust = await action("thrust");
+  console.log(
+    "WebGPU, heat enabled, frames refracted, heat after release",
+    thrust,
+  );
+  assert.deepEqual(thrust, [gpu, true, 4, false]);
+  assert.deepEqual(errors, []);
+} finally {
+  await b.close();
+}
