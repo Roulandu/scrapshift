@@ -3851,6 +3851,371 @@ var require_websocket_server = __commonJS({
   }
 });
 
+// src/arena.ts
+var p = (x2 = 0, y2 = 0, z2 = 0) => ({ x: x2, y: y2, z: z2 });
+var clamp = (x2, min, max) => Math.max(min, Math.min(max, x2));
+var delta = (a2, b2) => p(b2.x - a2.x, b2.y - a2.y, b2.z - a2.z);
+var length = (a2) => Math.hypot(a2.x, a2.y, a2.z);
+var distance = (a2, b2) => Math.hypot(b2.x - a2.x, b2.z - a2.z);
+function unit(a2) {
+  const n2 = length(a2) || 1;
+  return p(a2.x / n2, a2.y / n2, a2.z / n2);
+}
+function along(a2, d2, t2) {
+  return p(a2.x + d2.x * t2, a2.y + d2.y * t2, a2.z + d2.z * t2);
+}
+function offset(a2, yaw, x2, y2, z2) {
+  const c2 = Math.cos(yaw), s2 = Math.sin(yaw);
+  return p(a2.x + c2 * x2 + s2 * z2, a2.y + y2, a2.z + c2 * z2 - s2 * x2);
+}
+var base = (t2) => p(0, 0, t2 ? 35 : -35);
+var arena = [];
+var blocks = [
+  [
+    [0, 15.8, 9.6, 4.7, 3.2, "blast"],
+    [10, 25, 10, 3.6, 4, "rust"],
+    [-12, 27, 5, 5.5, 9, "hangar"],
+    [-8.7, 16, 3.8, 3.6, 6, "blue"],
+    [12, 10, 9, 3.6, 4, "blue"],
+    [22, 20, 5, 3.6, 10, "white"],
+    [-21, 12, 11, 4.6, 7, "deck"],
+    [8, -2, 4, 2.3, 6, "case"],
+    [25, 0, 5, 3.6, 9, "rust"],
+    [-19, 34, 7, 2.3, 4, "case"],
+    [19, 35, 8, 3.6, 4, "blue"]
+  ],
+  [
+    [10, 29, 5, 3.1, 6, "lab"],
+    [-14, 31, 8, 4, 4, "ice"],
+    [-6, 19, 9, 3.3, 6, "ice"],
+    [17, 16, 6, 5.1, 15, "lab"],
+    [25, 29, 5, 3, 6, "ice"],
+    [7, 8, 6, 4.2, 6, "relay"],
+    [-25, 10, 8, 2.4, 6, "ice"],
+    [-12, 1, 4, 3.8, 8, "lab"],
+    [25, 0, 6, 4, 5, "relay"]
+  ],
+  [
+    [-9, 31, 4, 3.4, 8, "kiln"],
+    [13, 26, 11, 4.6, 6, "mill"],
+    [24, 34, 5, 3.2, 6, "kiln"],
+    [-21, 23, 8, 3.8, 6, "mill"],
+    [-6, 15, 5, 4.1, 12, "mill"],
+    [5, 21, 5, 2.3, 4, "kiln"],
+    [10, 10, 11, 2.6, 4, "mill"],
+    [-21, 8, 6, 4.3, 10, "kiln"],
+    [10, 0, 5, 4.2, 6, "kiln"],
+    [27, 15, 4, 3.2, 5, "mill"]
+  ],
+  [
+    [-14, 34, 9, 4.7, 6, "tower"],
+    [11, 31, 6, 2.6, 5, "bunker"],
+    [-3, 23, 12, 4.3, 4, "tower"],
+    [21, 22, 6, 5.3, 16, "tower"],
+    [-15, 14, 5, 3.1, 11, "bunker"],
+    [-26, 19, 5, 3.1, 8, "bunker"],
+    [9, 12, 4, 3.3, 12, "bunker"],
+    [-4, 8, 5, 2.3, 4, "tower"],
+    [24, 4, 7, 4.4, 6, "tower"]
+  ]
+];
+var field = 0;
+var bridges = [];
+var pads = [];
+var sectors = [];
+var maps = /* @__PURE__ */ new Map();
+function selectField(index) {
+  const restore = maps.get(index);
+  if (restore) {
+    field = index;
+    restore();
+    return;
+  }
+  field = index;
+  arena.length = bridges.length = verts.length = edges.length = pads.length = sectors.length = 0;
+  sectors.push(p());
+  for (const s2 of [1, -1]) {
+    for (const [x3, z3, w3, h2, d3, kind] of blocks[index])
+      arena.push({ x: s2 * x3, z: s2 * z3, w: w3, h: h2, d: d3, kind });
+    const [x2, z2, w2, d2, y2] = [
+      [19, -1.5, 4, 10, 5.6],
+      [1, 16, 14, 5, 6.1],
+      [18, 15, 5, 13, 5.9],
+      [14, 7, 6, 19, 6.2]
+    ][index];
+    bridges.push({ x: s2 * x2, z: s2 * z2, w: w2, h: 0.45, d: d2, y: y2 });
+    const [sx, sz] = [
+      [15, 1],
+      [19, 0],
+      [16, -3],
+      [14, 0]
+    ][index];
+    sectors.push(p(s2 * sx, 0, s2 * sz));
+    if (index)
+      for (const [x3, z3] of [
+        [],
+        [
+          [0, 24],
+          [20, 5]
+        ],
+        [
+          [0, 14],
+          [16, 2]
+        ],
+        [
+          [14, 21],
+          [4, 6]
+        ]
+      ][index])
+        pads.push(p(s2 * x3, 0, s2 * z3));
+  }
+  rebuild();
+  function remember(a2) {
+    const copy = [...a2];
+    return () => {
+      a2.length = 0;
+      a2.push(...copy);
+    };
+  }
+  const jobs = [
+    remember(arena),
+    remember(bridges),
+    remember(pads),
+    remember(sectors),
+    remember(verts),
+    remember(edges)
+  ];
+  maps.set(index, () => {
+    for (const job of jobs) job();
+  });
+}
+function platform(x2, z2, r2 = 0) {
+  return bridges.find(
+    (b2) => Math.abs(x2 - b2.x) < b2.w / 2 + r2 && Math.abs(z2 - b2.z) < b2.d / 2 + r2
+  );
+}
+function floor(x2, z2, r2 = 0, y2 = 0) {
+  let h2 = 0;
+  for (const b2 of arena)
+    if (Math.abs(x2 - b2.x) < b2.w / 2 + r2 && Math.abs(z2 - b2.z) < b2.d / 2 + r2)
+      h2 = Math.max(h2, b2.h);
+  const bridge = platform(x2, z2, r2);
+  return bridge && y2 >= bridge.y - 0.01 ? bridge.y : h2;
+}
+function boxRay(o2, v2, x2, y2, z2, w2, h2, d2) {
+  let lo = 0, hi = Infinity;
+  for (const i2 of [0, 1, 2]) {
+    const t2 = i2 === 0 ? o2.x - x2 : i2 === 1 ? o2.y - y2 : o2.z - z2;
+    const a2 = i2 === 0 ? v2.x : i2 === 1 ? v2.y : v2.z;
+    const r2 = (i2 === 0 ? w2 : i2 === 1 ? h2 : d2) / 2;
+    if (Math.abs(a2) < 1e-8) {
+      if (Math.abs(t2) > r2) return Infinity;
+      continue;
+    }
+    const u2 = (-r2 - t2) / a2, b2 = (r2 - t2) / a2;
+    lo = Math.max(lo, Math.min(u2, b2));
+    hi = Math.min(hi, Math.max(u2, b2));
+    if (lo > hi) return Infinity;
+  }
+  return lo;
+}
+function wall(o2, v2, pad = 0) {
+  let n2 = v2.y < 0 ? -o2.y / v2.y : Infinity;
+  for (const b2 of bridges)
+    n2 = Math.min(
+      n2,
+      boxRay(
+        o2,
+        v2,
+        b2.x,
+        b2.y - b2.h / 2,
+        b2.z,
+        b2.w + 2 * pad,
+        b2.h + 2 * pad,
+        b2.d + 2 * pad
+      )
+    );
+  for (const b2 of arena)
+    n2 = Math.min(
+      n2,
+      boxRay(
+        o2,
+        v2,
+        b2.x,
+        b2.h / 2,
+        b2.z,
+        b2.w + 2 * pad,
+        b2.h + 2 * pad,
+        b2.d + 2 * pad
+      )
+    );
+  return n2;
+}
+function clear(a2, b2) {
+  return wall(a2, delta(a2, b2)) >= 1;
+}
+var verts = [];
+var edges = [];
+function pass(a2, b2) {
+  return wall(a2, delta(a2, b2), 0.96) >= 1;
+}
+function rebuild() {
+  for (const b2 of arena)
+    for (const i2 of [-1, 1])
+      for (const j2 of [-1, 1]) {
+        const x2 = b2.x + i2 * (b2.w / 2 + 1.32), z2 = b2.z + j2 * (b2.d / 2 + 1.32);
+        if (!floor(x2, z2, 1.1) && Math.abs(x2) < 31 && Math.abs(z2) < 43)
+          verts.push(p(x2, 0.1, z2));
+      }
+  edges.push(
+    ...verts.map(
+      (a2) => verts.map((b2) => pass(a2, b2) ? distance(a2, b2) : Infinity)
+    )
+  );
+}
+selectField(0);
+function navigate(start, end) {
+  const a2 = p(start.x, 0.1, start.z), b2 = p(end.x, 0.1, end.z);
+  if (pass(a2, b2) || floor(a2.x, a2.z, 0.96)) return end;
+  const costs = verts.map((v2) => pass(a2, v2) ? distance(a2, v2) : Infinity);
+  const first = verts.map((_2, i2) => i2), done = /* @__PURE__ */ new Set();
+  let best = Infinity, index = -1;
+  for (; ; ) {
+    let u2 = -1, min = best;
+    for (let i2 = 0; i2 < costs.length; i2++)
+      if (!done.has(i2) && costs[i2] < min) {
+        min = costs[i2];
+        u2 = i2;
+      }
+    if (u2 < 0) break;
+    done.add(u2);
+    const v2 = verts[u2], total = min + distance(v2, b2);
+    if (total < best && pass(v2, b2)) {
+      best = total;
+      index = first[u2];
+    }
+    for (let i2 = 0; i2 < costs.length; i2++) {
+      const next = min + edges[u2][i2];
+      if (next < costs[i2]) {
+        costs[i2] = next;
+        first[i2] = first[u2];
+      }
+    }
+  }
+  return index < 0 ? end : verts[index];
+}
+
+// src/protocol.ts
+var keys = [
+  "left",
+  "right",
+  "boost",
+  "jump",
+  "dash",
+  "skill",
+  "ram",
+  "use",
+  "alt",
+  "vent",
+  "focus",
+  "coreOnly",
+  "classic"
+];
+var once = [
+  "jump",
+  "dash",
+  "skill",
+  "ram",
+  "use",
+  "alt",
+  "vent",
+  "coreOnly"
+];
+function decodeInput(data) {
+  if (!Array.isArray(data) || data.length !== 7 || !data.every(Number.isFinite))
+    return;
+  const [x2, z2, yaw, ax, ay, az, mask] = data;
+  if (Math.abs(yaw) > 1e6 || Math.max(Math.abs(ax), Math.abs(ay), Math.abs(az)) > 280)
+    return;
+  const i2 = {
+    x: clamp(x2, -1, 1),
+    z: clamp(z2, -1, 1),
+    yaw,
+    aim: { x: ax, y: ay, z: az }
+  };
+  keys.forEach((k2, j2) => i2[k2] = !!(mask & 1 << j2));
+  return i2;
+}
+var num = (n2) => Math.round(n2 * 1e3) / 1e3;
+var pos = (p3) => [num(p3.x), num(p3.y), num(p3.z)];
+function snapshot(g2, round) {
+  return {
+    type: "frame",
+    round,
+    clock: num(g2.clock),
+    time: num(g2.time),
+    ot: g2.ot,
+    winner: g2.winner,
+    score: g2.score,
+    usedIntercept: [...g2.usedIntercept],
+    core: pos(g2.core),
+    carrier: g2.carrier?.id ?? -1,
+    reset: num(g2.reset),
+    unlock: g2.unlock,
+    attune: g2.attune,
+    loose: num(g2.loose),
+    sector: g2.sector,
+    occupation: g2.occupation,
+    progress: g2.progress,
+    tags: g2.tags,
+    bombs: g2.bombs,
+    nextBomb: g2.nextBomb,
+    bots: g2.bots.map((b2) => ({
+      p: pos(b2.pos),
+      yaw: num(b2.yaw),
+      pitch: num(b2.pitch),
+      vy: num(b2.vy),
+      speed: num(b2.speed),
+      stride: num(b2.stride),
+      hp: num(b2.hp),
+      maxHp: b2.maxHp,
+      size: b2.size,
+      energy: num(b2.energy),
+      dead: num(b2.dead),
+      dash: num(b2.dash),
+      guardLock: num(b2.guardLock),
+      ramWindup: num(b2.ramWindup),
+      spool: b2.spool,
+      immune: num(b2.immune),
+      lastHit: num(b2.lastHit),
+      f: +b2.boost + 2 * +b2.focused + 4 * +b2.shield,
+      kit: b2.kit,
+      armor: b2.armor,
+      cd: b2.cd,
+      charge: b2.charge,
+      heat: b2.heat,
+      kills: b2.kills,
+      captures: b2.captures,
+      deaths: b2.deaths,
+      salvage: b2.salvage
+    })),
+    drops: g2.drops.map((d2) => {
+      const q2 = d2.body.rotation();
+      return {
+        id: d2.id,
+        gear: d2.gear,
+        owner: d2.owner,
+        p: pos(d2.pos),
+        r: [num(q2.x), num(q2.y), num(q2.z), num(q2.w)],
+        ready: num(d2.ready)
+      };
+    }),
+    events: g2.events
+  };
+}
+var cpu = ["\u5148\u950B", "\u78D0\u77F3", "\u75BE\u98CE", "\u730E\u96BC", "\u62FE\u8352\u8005", "\u94C1\u536B"];
+var protocolVersion = 7;
+
 // node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs
 var A = class _A2 {
   static __wrap(I2) {
@@ -3885,7 +4250,7 @@ var A = class _A2 {
   }
   castShape(A2, I2, g2, B2, E2, i2, D2, o2, S2, w2, K2, y2, U2, k2, M2) {
     try {
-      HA(A2, N), HA(I2, l), HA(g2, C), HA(B2, Z), HA(E2, H), HA(i2, Z), HA(D2, p);
+      HA(A2, N), HA(I2, l), HA(g2, C), HA(B2, Z), HA(E2, H), HA(i2, Z), HA(D2, p2);
       const h2 = QI.rawbroadphase_castShape(this.__wbg_ptr, A2.__wbg_ptr, I2.__wbg_ptr, g2.__wbg_ptr, B2.__wbg_ptr, E2.__wbg_ptr, i2.__wbg_ptr, D2.__wbg_ptr, o2, S2, w2, K2, vA(y2) ? Number.MAX_SAFE_INTEGER : y2 >>> 0, !vA(U2), vA(U2) ? 0 : U2, !vA(k2), vA(k2) ? 0 : k2, tA(M2));
       return 0 === h2 ? void 0 : Q.__wrap(h2);
     } finally {
@@ -3902,7 +4267,7 @@ var A = class _A2 {
   intersectionWithShape(A2, I2, g2, Q2, B2, E2, i2, D2, o2, S2, w2) {
     try {
       const U2 = QI.__wbindgen_add_to_stack_pointer(-16);
-      HA(A2, N), HA(I2, l), HA(g2, C), HA(Q2, Z), HA(B2, H), HA(E2, p), QI.rawbroadphase_intersectionWithShape(U2, this.__wbg_ptr, A2.__wbg_ptr, I2.__wbg_ptr, g2.__wbg_ptr, Q2.__wbg_ptr, B2.__wbg_ptr, E2.__wbg_ptr, i2, vA(D2) ? Number.MAX_SAFE_INTEGER : D2 >>> 0, !vA(o2), vA(o2) ? 0 : o2, !vA(S2), vA(S2) ? 0 : S2, tA(w2));
+      HA(A2, N), HA(I2, l), HA(g2, C), HA(Q2, Z), HA(B2, H), HA(E2, p2), QI.rawbroadphase_intersectionWithShape(U2, this.__wbg_ptr, A2.__wbg_ptr, I2.__wbg_ptr, g2.__wbg_ptr, Q2.__wbg_ptr, B2.__wbg_ptr, E2.__wbg_ptr, i2, vA(D2) ? Number.MAX_SAFE_INTEGER : D2 >>> 0, !vA(o2), vA(o2) ? 0 : o2, !vA(S2), vA(S2) ? 0 : S2, tA(w2));
       var K2 = dA().getInt32(U2 + 0, true), y2 = dA().getFloat64(U2 + 8, true);
       return 0 === K2 ? void 0 : y2;
     } finally {
@@ -3925,7 +4290,7 @@ var A = class _A2 {
   }
   intersectionsWithShape(A2, I2, g2, Q2, B2, E2, i2, D2, o2, S2, w2, K2) {
     try {
-      HA(A2, N), HA(I2, l), HA(g2, C), HA(Q2, Z), HA(B2, H), HA(E2, p), QI.rawbroadphase_intersectionsWithShape(this.__wbg_ptr, A2.__wbg_ptr, I2.__wbg_ptr, g2.__wbg_ptr, Q2.__wbg_ptr, B2.__wbg_ptr, E2.__wbg_ptr, tA(i2), D2, vA(o2) ? Number.MAX_SAFE_INTEGER : o2 >>> 0, !vA(S2), vA(S2) ? 0 : S2, !vA(w2), vA(w2) ? 0 : w2, tA(K2));
+      HA(A2, N), HA(I2, l), HA(g2, C), HA(Q2, Z), HA(B2, H), HA(E2, p2), QI.rawbroadphase_intersectionsWithShape(this.__wbg_ptr, A2.__wbg_ptr, I2.__wbg_ptr, g2.__wbg_ptr, Q2.__wbg_ptr, B2.__wbg_ptr, E2.__wbg_ptr, tA(i2), D2, vA(o2) ? Number.MAX_SAFE_INTEGER : o2 >>> 0, !vA(S2), vA(S2) ? 0 : S2, !vA(w2), vA(w2) ? 0 : w2, tA(K2));
     } finally {
       uA[AI++] = void 0, uA[AI++] = void 0;
     }
@@ -4069,7 +4434,7 @@ var C = class _C {
     return QI.rawcolliderset_coCastRay(this.__wbg_ptr, A2, I2.__wbg_ptr, g2.__wbg_ptr, C2, Q2);
   }
   coCastShape(A2, I2, g2, C2, Q2, B2, E2, i2, D2) {
-    HA(I2, Z), HA(g2, p), HA(C2, Z), HA(Q2, H), HA(B2, Z);
+    HA(I2, Z), HA(g2, p2), HA(C2, Z), HA(Q2, H), HA(B2, Z);
     const o2 = QI.rawcolliderset_coCastShape(this.__wbg_ptr, A2, I2.__wbg_ptr, g2.__wbg_ptr, C2.__wbg_ptr, Q2.__wbg_ptr, B2.__wbg_ptr, E2, i2, D2);
     return 0 === o2 ? void 0 : r.__wrap(o2);
   }
@@ -4091,7 +4456,7 @@ var C = class _C {
     return QI.rawcolliderset_coContactForceEventThreshold(this.__wbg_ptr, A2);
   }
   coContactShape(A2, I2, g2, C2, Q2) {
-    HA(I2, p), HA(g2, Z), HA(C2, H);
+    HA(I2, p2), HA(g2, Z), HA(C2, H);
     const B2 = QI.rawcolliderset_coContactShape(this.__wbg_ptr, A2, I2.__wbg_ptr, g2.__wbg_ptr, C2.__wbg_ptr, Q2);
     return 0 === B2 ? void 0 : e.__wrap(B2);
   }
@@ -4175,7 +4540,7 @@ var C = class _C {
     return 0 !== QI.rawcolliderset_coIntersectsRay(this.__wbg_ptr, A2, I2.__wbg_ptr, g2.__wbg_ptr, C2);
   }
   coIntersectsShape(A2, I2, g2, C2) {
-    HA(I2, p), HA(g2, Z), HA(C2, H);
+    HA(I2, p2), HA(g2, Z), HA(C2, H);
     return 0 !== QI.rawcolliderset_coIntersectsShape(this.__wbg_ptr, A2, I2.__wbg_ptr, g2.__wbg_ptr, C2.__wbg_ptr);
   }
   coIsDeformable(A2) {
@@ -4304,7 +4669,7 @@ var C = class _C {
     QI.rawcolliderset_coSetSensor(this.__wbg_ptr, A2, I2);
   }
   coSetShape(A2, I2) {
-    HA(I2, p), QI.rawcolliderset_coSetShape(this.__wbg_ptr, A2, I2.__wbg_ptr);
+    HA(I2, p2), QI.rawcolliderset_coSetShape(this.__wbg_ptr, A2, I2.__wbg_ptr);
   }
   coSetSolverGroups(A2, I2) {
     QI.rawcolliderset_coSetSolverGroups(this.__wbg_ptr, A2, I2);
@@ -4323,7 +4688,7 @@ var C = class _C {
   }
   coShape(A2) {
     const I2 = QI.rawcolliderset_coShape(this.__wbg_ptr, A2);
-    return p.__wrap(I2);
+    return p2.__wrap(I2);
   }
   coSoftBody(A2) {
     try {
@@ -4391,7 +4756,7 @@ var C = class _C {
   createCollider(A2, I2, g2, C2, Q2, B2, E2, i2, D2, o2, S2, w2, K2, y2, U2, k2, M2, h2, F2, G2, J2, N2, s2, R2, Y2) {
     try {
       const L2 = QI.__wbindgen_add_to_stack_pointer(-16);
-      HA(I2, p), HA(g2, Z), HA(C2, H), HA(E2, Z), HA(i2, Z), HA(D2, H), HA(Y2, l), QI.rawcolliderset_createCollider(L2, this.__wbg_ptr, A2, I2.__wbg_ptr, g2.__wbg_ptr, C2.__wbg_ptr, Q2, B2, E2.__wbg_ptr, i2.__wbg_ptr, D2.__wbg_ptr, o2, S2, w2, K2, y2, U2, k2, M2, h2, F2, G2, J2, N2, s2, R2, Y2.__wbg_ptr);
+      HA(I2, p2), HA(g2, Z), HA(C2, H), HA(E2, Z), HA(i2, Z), HA(D2, H), HA(Y2, l), QI.rawcolliderset_createCollider(L2, this.__wbg_ptr, A2, I2.__wbg_ptr, g2.__wbg_ptr, C2.__wbg_ptr, Q2, B2, E2.__wbg_ptr, i2.__wbg_ptr, D2.__wbg_ptr, o2, S2, w2, K2, y2, U2, k2, M2, h2, F2, G2, J2, N2, s2, R2, Y2.__wbg_ptr);
       var a2 = dA().getInt32(L2 + 0, true), c2 = dA().getFloat64(L2 + 8, true);
       return 0 === a2 ? void 0 : c2;
     } finally {
@@ -4401,7 +4766,7 @@ var C = class _C {
   createDeformableCollider(A2, I2, g2, C2, Q2, B2, E2, i2, D2, o2, S2, w2, K2, y2, U2, k2, M2, h2, F2, G2, J2, N2, s2, R2, Y2, a2, c2, L2, q2) {
     try {
       const e2 = QI.__wbindgen_add_to_stack_pointer(-16);
-      HA(I2, p), HA(g2, Z), HA(C2, H), HA(E2, Z), HA(i2, Z), HA(D2, H);
+      HA(I2, p2), HA(g2, Z), HA(C2, H), HA(E2, Z), HA(i2, Z), HA(D2, H);
       const T2 = _A(R2, QI.__wbindgen_export3), O2 = BI;
       HA(L2, l), HA(q2, x), QI.rawcolliderset_createDeformableCollider(e2, this.__wbg_ptr, A2, I2.__wbg_ptr, g2.__wbg_ptr, C2.__wbg_ptr, Q2, B2, E2.__wbg_ptr, i2.__wbg_ptr, D2.__wbg_ptr, o2, S2, w2, K2, y2, U2, k2, M2, h2, F2, G2, J2, N2, s2, T2, O2, Y2, a2, c2, L2.__wbg_ptr, q2.__wbg_ptr);
       var t2 = dA().getInt32(e2 + 0, true), r2 = dA().getFloat64(e2 + 8, true);
@@ -6226,7 +6591,7 @@ var t = class {
   }
 };
 Symbol.dispose && (t.prototype[Symbol.dispose] = t.prototype.free);
-var p = class _p {
+var p2 = class _p {
   static __wrap(A2) {
     const I2 = Object.create(_p.prototype);
     return I2.__wbg_ptr = A2, GA.register(I2, I2.__wbg_ptr, I2), I2;
@@ -6508,7 +6873,7 @@ var p = class _p {
     return _p.__wrap(Q2);
   }
 };
-Symbol.dispose && (p.prototype[Symbol.dispose] = p.prototype.free);
+Symbol.dispose && (p2.prototype[Symbol.dispose] = p2.prototype.free);
 var r = class _r {
   static __wrap(A2) {
     const I2 = Object.create(_r.prototype);
@@ -8139,7 +8504,7 @@ async function EI(A2) {
     }, __wbg_rawraycolliderintersection_new: function(A4) {
       return lA(L.__wrap(A4));
     }, __wbg_rawshape_unwrap: function(A4) {
-      return p.__unwrap(VA(A4));
+      return p2.__unwrap(VA(A4));
     }, __wbg_rawsoftbodytearevent_new: function(A4) {
       return lA(n.__wrap(A4));
     }, __wbg_set_070bd465f1c195a4: function(A4, I3, g3) {
@@ -9138,7 +9503,7 @@ var Ig = class extends Ag {
     super(), this.type = MI.Ball, this.radius = A2;
   }
   intoRaw() {
-    return p.ball(this.radius);
+    return p2.ball(this.radius);
   }
 };
 var gg = class extends Ag {
@@ -9146,7 +9511,7 @@ var gg = class extends Ag {
     super(), this.type = MI.HalfSpace, this.normal = A2;
   }
   intoRaw() {
-    let A2 = oI.intoRaw(this.normal), I2 = p.halfspace(A2);
+    let A2 = oI.intoRaw(this.normal), I2 = p2.halfspace(A2);
     return A2.free(), I2;
   }
 };
@@ -9155,7 +9520,7 @@ var Cg = class extends Ag {
     super(), this.type = MI.Cuboid, this.halfExtents = oI.new(A2, I2, g2);
   }
   intoRaw() {
-    return p.cuboid(this.halfExtents.x, this.halfExtents.y, this.halfExtents.z);
+    return p2.cuboid(this.halfExtents.x, this.halfExtents.y, this.halfExtents.z);
   }
 };
 var Qg = class extends Ag {
@@ -9163,7 +9528,7 @@ var Qg = class extends Ag {
     super(), this.type = MI.RoundCuboid, this.halfExtents = oI.new(A2, I2, g2), this.borderRadius = C2;
   }
   intoRaw() {
-    return p.roundCuboid(this.halfExtents.x, this.halfExtents.y, this.halfExtents.z, this.borderRadius);
+    return p2.roundCuboid(this.halfExtents.x, this.halfExtents.y, this.halfExtents.z, this.borderRadius);
   }
 };
 var Bg = class extends Ag {
@@ -9171,7 +9536,7 @@ var Bg = class extends Ag {
     super(), this.type = MI.Capsule, this.halfHeight = A2, this.radius = I2;
   }
   intoRaw() {
-    return p.capsule(this.halfHeight, this.radius);
+    return p2.capsule(this.halfHeight, this.radius);
   }
 };
 var Eg = class extends Ag {
@@ -9179,7 +9544,7 @@ var Eg = class extends Ag {
     super(), this.type = MI.Segment, this.a = A2, this.b = I2;
   }
   intoRaw() {
-    let A2 = oI.intoRaw(this.a), I2 = oI.intoRaw(this.b), g2 = p.segment(A2, I2);
+    let A2 = oI.intoRaw(this.a), I2 = oI.intoRaw(this.b), g2 = p2.segment(A2, I2);
     return A2.free(), I2.free(), g2;
   }
 };
@@ -9188,7 +9553,7 @@ var ig = class extends Ag {
     super(), this.type = MI.Triangle, this.a = A2, this.b = I2, this.c = g2;
   }
   intoRaw() {
-    let A2 = oI.intoRaw(this.a), I2 = oI.intoRaw(this.b), g2 = oI.intoRaw(this.c), C2 = p.triangle(A2, I2, g2);
+    let A2 = oI.intoRaw(this.a), I2 = oI.intoRaw(this.b), g2 = oI.intoRaw(this.c), C2 = p2.triangle(A2, I2, g2);
     return A2.free(), I2.free(), g2.free(), C2;
   }
 };
@@ -9197,7 +9562,7 @@ var Dg = class extends Ag {
     super(), this.type = MI.RoundTriangle, this.a = A2, this.b = I2, this.c = g2, this.borderRadius = C2;
   }
   intoRaw() {
-    let A2 = oI.intoRaw(this.a), I2 = oI.intoRaw(this.b), g2 = oI.intoRaw(this.c), C2 = p.roundTriangle(A2, I2, g2, this.borderRadius);
+    let A2 = oI.intoRaw(this.a), I2 = oI.intoRaw(this.b), g2 = oI.intoRaw(this.c), C2 = p2.roundTriangle(A2, I2, g2, this.borderRadius);
     return A2.free(), I2.free(), g2.free(), C2;
   }
 };
@@ -9206,7 +9571,7 @@ var og = class extends Ag {
     super(), this.type = MI.Polyline, this.vertices = A2, this.indices = null != I2 ? I2 : new Uint32Array(0), this.flags = null != g2 ? g2 : 0;
   }
   intoRaw() {
-    return p.polyline(this.vertices, this.indices, this.flags);
+    return p2.polyline(this.vertices, this.indices, this.flags);
   }
 };
 var Sg = class extends Ag {
@@ -9215,7 +9580,7 @@ var Sg = class extends Ag {
   }
   intoRaw() {
     let A2, I2 = oI.intoRaw(this.voxelSize);
-    return A2 = this.data instanceof Int32Array ? p.voxels(I2, this.data) : p.voxelsFromPoints(I2, this.data), I2.free(), A2;
+    return A2 = this.data instanceof Int32Array ? p2.voxels(I2, this.data) : p2.voxelsFromPoints(I2, this.data), I2.free(), A2;
   }
 };
 var wg = class _wg extends Ag {
@@ -9244,7 +9609,7 @@ var wg = class _wg extends Ag {
     const g2 = new Float32Array(4 * this.rotations.length);
     return this.rotations.forEach(((A3, I3) => {
       g2[4 * I3] = A3.x, g2[4 * I3 + 1] = A3.y, g2[4 * I3 + 2] = A3.z, g2[4 * I3 + 3] = A3.w;
-    })), p.compound(A2, I2, g2, this.flags);
+    })), p2.compound(A2, I2, g2, this.flags);
   }
 };
 var Kg = class extends Ag {
@@ -9252,7 +9617,7 @@ var Kg = class extends Ag {
     super(), this.type = MI.TriMesh, this.vertices = A2, this.indices = I2, this.flags = g2;
   }
   intoRaw() {
-    return p.trimesh(this.vertices, this.indices, this.flags);
+    return p2.trimesh(this.vertices, this.indices, this.flags);
   }
 };
 var yg = class extends Ag {
@@ -9260,7 +9625,7 @@ var yg = class extends Ag {
     super(), this.type = MI.ConvexPolyhedron, this.vertices = A2, this.indices = I2;
   }
   intoRaw() {
-    return this.indices ? p.convexMesh(this.vertices, this.indices) : p.convexHull(this.vertices);
+    return this.indices ? p2.convexMesh(this.vertices, this.indices) : p2.convexHull(this.vertices);
   }
 };
 var Ug = class extends Ag {
@@ -9268,7 +9633,7 @@ var Ug = class extends Ag {
     super(), this.type = MI.RoundConvexPolyhedron, this.vertices = A2, this.indices = I2, this.borderRadius = g2;
   }
   intoRaw() {
-    return this.indices ? p.roundConvexMesh(this.vertices, this.indices, this.borderRadius) : p.roundConvexHull(this.vertices, this.borderRadius);
+    return this.indices ? p2.roundConvexMesh(this.vertices, this.indices, this.borderRadius) : p2.roundConvexHull(this.vertices, this.borderRadius);
   }
 };
 var kg = class extends Ag {
@@ -9276,7 +9641,7 @@ var kg = class extends Ag {
     super(), this.type = MI.HeightField, this.nrows = A2, this.ncols = I2, this.heights = g2, this.scale = C2, this.flags = Q2;
   }
   intoRaw() {
-    let A2 = oI.intoRaw(this.scale), I2 = p.heightfield(this.nrows, this.ncols, this.heights, A2, this.flags);
+    let A2 = oI.intoRaw(this.scale), I2 = p2.heightfield(this.nrows, this.ncols, this.heights, A2, this.flags);
     return A2.free(), I2;
   }
 };
@@ -9285,7 +9650,7 @@ var Mg = class extends Ag {
     super(), this.type = MI.Cylinder, this.halfHeight = A2, this.radius = I2;
   }
   intoRaw() {
-    return p.cylinder(this.halfHeight, this.radius);
+    return p2.cylinder(this.halfHeight, this.radius);
   }
 };
 var hg = class extends Ag {
@@ -9293,7 +9658,7 @@ var hg = class extends Ag {
     super(), this.type = MI.RoundCylinder, this.borderRadius = g2, this.halfHeight = A2, this.radius = I2;
   }
   intoRaw() {
-    return p.roundCylinder(this.halfHeight, this.radius, this.borderRadius);
+    return p2.roundCylinder(this.halfHeight, this.radius, this.borderRadius);
   }
 };
 var Fg = class extends Ag {
@@ -9301,7 +9666,7 @@ var Fg = class extends Ag {
     super(), this.type = MI.Cone, this.halfHeight = A2, this.radius = I2;
   }
   intoRaw() {
-    return p.cone(this.halfHeight, this.radius);
+    return p2.cone(this.halfHeight, this.radius);
   }
 };
 var Gg = class extends Ag {
@@ -9309,7 +9674,7 @@ var Gg = class extends Ag {
     super(), this.type = MI.RoundCone, this.halfHeight = A2, this.radius = I2, this.borderRadius = g2;
   }
   intoRaw() {
-    return p.roundCone(this.halfHeight, this.radius, this.borderRadius);
+    return p2.roundCone(this.halfHeight, this.radius, this.borderRadius);
   }
 };
 var Jg = class {
@@ -10329,8 +10694,8 @@ var pg = class _pg {
     const B2 = null != C2 ? C2 : 0;
     if (g2) {
       const C3 = new W();
-      void 0 !== g2.alpha && (C3.alpha = g2.alpha), void 0 !== g2.beta && (C3.beta = g2.beta), void 0 !== g2.concavity && (C3.concavity = g2.concavity), void 0 !== g2.planeDownsampling && (C3.plane_downsampling = g2.planeDownsampling), void 0 !== g2.convexHullDownsampling && (C3.convex_hull_downsampling = g2.convexHullDownsampling), void 0 !== g2.maxConvexHulls && (C3.max_convex_hulls = g2.maxConvexHulls), void 0 !== g2.resolution && (C3.resolution = g2.resolution), void 0 !== g2.convexHullApproximation && (C3.convex_hull_approximation = g2.convexHullApproximation), Q2 = p.convexDecompositionWithParams(A2, I2, C3, B2), C3.free();
-    } else Q2 = p.convexDecomposition(A2, I2, B2);
+      void 0 !== g2.alpha && (C3.alpha = g2.alpha), void 0 !== g2.beta && (C3.beta = g2.beta), void 0 !== g2.concavity && (C3.concavity = g2.concavity), void 0 !== g2.planeDownsampling && (C3.plane_downsampling = g2.planeDownsampling), void 0 !== g2.convexHullDownsampling && (C3.convex_hull_downsampling = g2.convexHullDownsampling), void 0 !== g2.maxConvexHulls && (C3.max_convex_hulls = g2.maxConvexHulls), void 0 !== g2.resolution && (C3.resolution = g2.resolution), void 0 !== g2.convexHullApproximation && (C3.convex_hull_approximation = g2.convexHullApproximation), Q2 = p2.convexDecompositionWithParams(A2, I2, C3, B2), C3.free();
+    } else Q2 = p2.convexDecomposition(A2, I2, B2);
     if (!Q2) return null;
     const E2 = Ag.fromRawShape(Q2);
     return new _pg(E2);
@@ -11808,6 +12173,8 @@ var tuning = {
   light: { start: 0.075, stop: 0.09, turn: 0.095, dash: 32, cost: 13 },
   medium: { start: 0.1, stop: 0.12, turn: 0.135, dash: 29, cost: 15 },
   heavy: { start: 0.155, stop: 0.175, turn: 0.195, dash: 25, cost: 17 },
+  actionWindow: 0.1,
+  pickupWindow: 0.125,
   jumpBuffer: 0.14,
   edge: 0.095,
   ads: 0.16,
@@ -11904,260 +12271,6 @@ var rules = [
   }
 ];
 
-// src/arena.ts
-var p2 = (x2 = 0, y2 = 0, z2 = 0) => ({ x: x2, y: y2, z: z2 });
-var clamp = (x2, min, max) => Math.max(min, Math.min(max, x2));
-var delta = (a2, b2) => p2(b2.x - a2.x, b2.y - a2.y, b2.z - a2.z);
-var length = (a2) => Math.hypot(a2.x, a2.y, a2.z);
-var distance = (a2, b2) => Math.hypot(b2.x - a2.x, b2.z - a2.z);
-function unit(a2) {
-  const n2 = length(a2) || 1;
-  return p2(a2.x / n2, a2.y / n2, a2.z / n2);
-}
-function along(a2, d2, t2) {
-  return p2(a2.x + d2.x * t2, a2.y + d2.y * t2, a2.z + d2.z * t2);
-}
-function offset(a2, yaw, x2, y2, z2) {
-  const c2 = Math.cos(yaw), s2 = Math.sin(yaw);
-  return p2(a2.x + c2 * x2 + s2 * z2, a2.y + y2, a2.z + c2 * z2 - s2 * x2);
-}
-var base = (t2) => p2(0, 0, t2 ? 35 : -35);
-var arena = [];
-var blocks = [
-  [
-    [0, 15.8, 9.6, 4.7, 3.2, "blast"],
-    [10, 25, 10, 3.6, 4, "rust"],
-    [-12, 27, 5, 5.5, 9, "hangar"],
-    [-8.7, 16, 3.8, 3.6, 6, "blue"],
-    [12, 10, 9, 3.6, 4, "blue"],
-    [22, 20, 5, 3.6, 10, "white"],
-    [-21, 12, 11, 4.6, 7, "deck"],
-    [8, -2, 4, 2.3, 6, "case"],
-    [25, 0, 5, 3.6, 9, "rust"],
-    [-19, 34, 7, 2.3, 4, "case"],
-    [19, 35, 8, 3.6, 4, "blue"]
-  ],
-  [
-    [10, 29, 5, 3.1, 6, "lab"],
-    [-14, 31, 8, 4, 4, "ice"],
-    [-6, 19, 9, 3.3, 6, "ice"],
-    [17, 16, 6, 5.1, 15, "lab"],
-    [25, 29, 5, 3, 6, "ice"],
-    [7, 8, 6, 4.2, 6, "relay"],
-    [-25, 10, 8, 2.4, 6, "ice"],
-    [-12, 1, 4, 3.8, 8, "lab"],
-    [25, 0, 6, 4, 5, "relay"]
-  ],
-  [
-    [-9, 31, 4, 3.4, 8, "kiln"],
-    [13, 26, 11, 4.6, 6, "mill"],
-    [24, 34, 5, 3.2, 6, "kiln"],
-    [-21, 23, 8, 3.8, 6, "mill"],
-    [-6, 15, 5, 4.1, 12, "mill"],
-    [5, 21, 5, 2.3, 4, "kiln"],
-    [10, 10, 11, 2.6, 4, "mill"],
-    [-21, 8, 6, 4.3, 10, "kiln"],
-    [10, 0, 5, 4.2, 6, "kiln"],
-    [27, 15, 4, 3.2, 5, "mill"]
-  ],
-  [
-    [-14, 34, 9, 4.7, 6, "tower"],
-    [11, 31, 6, 2.6, 5, "bunker"],
-    [-3, 23, 12, 4.3, 4, "tower"],
-    [21, 22, 6, 5.3, 16, "tower"],
-    [-15, 14, 5, 3.1, 11, "bunker"],
-    [-26, 19, 5, 3.1, 8, "bunker"],
-    [9, 12, 4, 3.3, 12, "bunker"],
-    [-4, 8, 5, 2.3, 4, "tower"],
-    [24, 4, 7, 4.4, 6, "tower"]
-  ]
-];
-var field = 0;
-var bridges = [];
-var pads = [];
-var sectors = [];
-var maps = /* @__PURE__ */ new Map();
-function selectField(index) {
-  const restore = maps.get(index);
-  if (restore) {
-    field = index;
-    restore();
-    return;
-  }
-  field = index;
-  arena.length = bridges.length = verts.length = edges.length = pads.length = sectors.length = 0;
-  sectors.push(p2());
-  for (const s2 of [1, -1]) {
-    for (const [x3, z3, w3, h2, d3, kind] of blocks[index])
-      arena.push({ x: s2 * x3, z: s2 * z3, w: w3, h: h2, d: d3, kind });
-    const [x2, z2, w2, d2, y2] = [
-      [19, -1.5, 4, 10, 5.6],
-      [1, 16, 14, 5, 6.1],
-      [18, 15, 5, 13, 5.9],
-      [14, 7, 6, 19, 6.2]
-    ][index];
-    bridges.push({ x: s2 * x2, z: s2 * z2, w: w2, h: 0.45, d: d2, y: y2 });
-    const [sx, sz] = [
-      [15, 1],
-      [19, 0],
-      [16, -3],
-      [14, 0]
-    ][index];
-    sectors.push(p2(s2 * sx, 0, s2 * sz));
-    if (index)
-      for (const [x3, z3] of [
-        [],
-        [
-          [0, 24],
-          [20, 5]
-        ],
-        [
-          [0, 14],
-          [16, 2]
-        ],
-        [
-          [14, 21],
-          [4, 6]
-        ]
-      ][index])
-        pads.push(p2(s2 * x3, 0, s2 * z3));
-  }
-  rebuild();
-  function remember(a2) {
-    const copy = [...a2];
-    return () => {
-      a2.length = 0;
-      a2.push(...copy);
-    };
-  }
-  const jobs = [
-    remember(arena),
-    remember(bridges),
-    remember(pads),
-    remember(sectors),
-    remember(verts),
-    remember(edges)
-  ];
-  maps.set(index, () => {
-    for (const job of jobs) job();
-  });
-}
-function platform(x2, z2, r2 = 0) {
-  return bridges.find(
-    (b2) => Math.abs(x2 - b2.x) < b2.w / 2 + r2 && Math.abs(z2 - b2.z) < b2.d / 2 + r2
-  );
-}
-function floor(x2, z2, r2 = 0, y2 = 0) {
-  let h2 = 0;
-  for (const b2 of arena)
-    if (Math.abs(x2 - b2.x) < b2.w / 2 + r2 && Math.abs(z2 - b2.z) < b2.d / 2 + r2)
-      h2 = Math.max(h2, b2.h);
-  const bridge = platform(x2, z2, r2);
-  return bridge && y2 >= bridge.y - 0.01 ? bridge.y : h2;
-}
-function boxRay(o2, v2, x2, y2, z2, w2, h2, d2) {
-  let lo = 0, hi = Infinity;
-  for (const i2 of [0, 1, 2]) {
-    const t2 = i2 === 0 ? o2.x - x2 : i2 === 1 ? o2.y - y2 : o2.z - z2;
-    const a2 = i2 === 0 ? v2.x : i2 === 1 ? v2.y : v2.z;
-    const r2 = (i2 === 0 ? w2 : i2 === 1 ? h2 : d2) / 2;
-    if (Math.abs(a2) < 1e-8) {
-      if (Math.abs(t2) > r2) return Infinity;
-      continue;
-    }
-    const u2 = (-r2 - t2) / a2, b2 = (r2 - t2) / a2;
-    lo = Math.max(lo, Math.min(u2, b2));
-    hi = Math.min(hi, Math.max(u2, b2));
-    if (lo > hi) return Infinity;
-  }
-  return lo;
-}
-function wall(o2, v2, pad = 0) {
-  let n2 = v2.y < 0 ? -o2.y / v2.y : Infinity;
-  for (const b2 of bridges)
-    n2 = Math.min(
-      n2,
-      boxRay(
-        o2,
-        v2,
-        b2.x,
-        b2.y - b2.h / 2,
-        b2.z,
-        b2.w + 2 * pad,
-        b2.h + 2 * pad,
-        b2.d + 2 * pad
-      )
-    );
-  for (const b2 of arena)
-    n2 = Math.min(
-      n2,
-      boxRay(
-        o2,
-        v2,
-        b2.x,
-        b2.h / 2,
-        b2.z,
-        b2.w + 2 * pad,
-        b2.h + 2 * pad,
-        b2.d + 2 * pad
-      )
-    );
-  return n2;
-}
-function clear(a2, b2) {
-  return wall(a2, delta(a2, b2)) >= 1;
-}
-var verts = [];
-var edges = [];
-function pass(a2, b2) {
-  return wall(a2, delta(a2, b2), 0.96) >= 1;
-}
-function rebuild() {
-  for (const b2 of arena)
-    for (const i2 of [-1, 1])
-      for (const j2 of [-1, 1]) {
-        const x2 = b2.x + i2 * (b2.w / 2 + 1.32), z2 = b2.z + j2 * (b2.d / 2 + 1.32);
-        if (!floor(x2, z2, 1.1) && Math.abs(x2) < 31 && Math.abs(z2) < 43)
-          verts.push(p2(x2, 0.1, z2));
-      }
-  edges.push(
-    ...verts.map(
-      (a2) => verts.map((b2) => pass(a2, b2) ? distance(a2, b2) : Infinity)
-    )
-  );
-}
-selectField(0);
-function navigate(start, end) {
-  const a2 = p2(start.x, 0.1, start.z), b2 = p2(end.x, 0.1, end.z);
-  if (pass(a2, b2) || floor(a2.x, a2.z, 0.96)) return end;
-  const costs = verts.map((v2) => pass(a2, v2) ? distance(a2, v2) : Infinity);
-  const first = verts.map((_2, i2) => i2), done = /* @__PURE__ */ new Set();
-  let best = Infinity, index = -1;
-  for (; ; ) {
-    let u2 = -1, min = best;
-    for (let i2 = 0; i2 < costs.length; i2++)
-      if (!done.has(i2) && costs[i2] < min) {
-        min = costs[i2];
-        u2 = i2;
-      }
-    if (u2 < 0) break;
-    done.add(u2);
-    const v2 = verts[u2], total = min + distance(v2, b2);
-    if (total < best && pass(v2, b2)) {
-      best = total;
-      index = first[u2];
-    }
-    for (let i2 = 0; i2 < costs.length; i2++) {
-      const next = min + edges[u2][i2];
-      if (next < costs[i2]) {
-        costs[i2] = next;
-        first[i2] = first[u2];
-      }
-    }
-  }
-  return index < 0 ? end : verts[index];
-}
-
 // src/match.ts
 var step = 1 / 60;
 var names = {
@@ -12201,7 +12314,7 @@ var Mech = class {
   constructor(id) {
     this.id = id;
     this.team = +(id > 2);
-    this.pos = p2([0, -5, 5, 0, 5, -5][id], 0, this.team ? 35 : -35);
+    this.pos = p([0, -5, 5, 0, 5, -5][id], 0, this.team ? 35 : -35);
     this.yaw = this.team ? Math.PI : 0;
     this.kit = {
       right: ["gat", "shot", "gat", "rail", "shot", "gat"][id],
@@ -12211,7 +12324,7 @@ var Mech = class {
     };
   }
   id;
-  pos = p2();
+  pos = p();
   yaw = 0;
   vy = 0;
   hp = 220;
@@ -12252,11 +12365,11 @@ var Mech = class {
   pitch = 0;
   nextThink = 0;
   target = -1;
-  lastSeen = p2();
+  lastSeen = p();
   memory = 0;
   react = 0;
-  waypoint = p2();
-  goal = p2();
+  waypoint = p();
+  goal = p();
   lastHit = -10;
   get mass() {
     return slots.reduce((a2, s2) => a2 + weights[this.kit[s2]], 0);
@@ -12309,7 +12422,7 @@ var Match = class {
     this.time = this.rule.duration;
     if (mode === 4) {
       const b2 = this.boss;
-      b2.pos = p2(0, 0, 2);
+      b2.pos = p(0, 0, 2);
       b2.maxHp = b2.hp = 2800;
       b2.size = 1.94;
       b2.kit = { left: "gat", right: "rail", back: "pod", legs: "tank" };
@@ -12349,17 +12462,17 @@ var Match = class {
           for (let i2 = 0; i2 < 48; i2++) {
             const u2 = x2 + Math.sin(i2 * 2.4) * i2 * 0.2, v2 = z2 + Math.cos(i2 * 2.4) * i2 * 0.2;
             if (floor(u2, v2, 1.15) === 0 && Math.abs(u2) < 30 && Math.abs(v2) < 41) {
-              this.drop(gear, p2(u2, 0.6, v2));
+              this.drop(gear, p(u2, 0.6, v2));
               break;
             }
           }
         }
         continue;
       }
-      this.drop("rail", p2(5 * s2, 0.5, -28 * s2));
-      this.drop("shot", p2(-4 * s2, 0.5, -23 * s2));
-      this.drop("pod", p2(16 * s2, 1, -6 * s2));
-      this.drop("blade", p2(-12 * s2, 1, -7 * s2));
+      this.drop("rail", p(5 * s2, 0.5, -28 * s2));
+      this.drop("shot", p(-4 * s2, 0.5, -23 * s2));
+      this.drop("pod", p(16 * s2, 1, -6 * s2));
+      this.drop("blade", p(-12 * s2, 1, -7 * s2));
     }
   }
   seed;
@@ -12372,7 +12485,7 @@ var Match = class {
   winner = -1;
   score = [0, 0];
   carrier = null;
-  core = p2();
+  core = p();
   reset = 0;
   loose = 0;
   // Dock relay. Either team can finish priming. A change of team halves the stored charge.
@@ -12381,6 +12494,14 @@ var Match = class {
   unlock = 0;
   attune = 0;
   linkedTeam = -1;
+  // A team has one intercept plus two extra lane deployments for each point behind.
+  usedIntercept = [0, 0];
+  interceptsLeft(team) {
+    return Math.max(
+      0,
+      1 + 2 * Math.max(0, this.score[1 - team] - this.score[team]) - this.usedIntercept[team]
+    );
+  }
   get priming() {
     return this.relay && this.unlock < 1 && !this.ot;
   }
@@ -12393,7 +12514,7 @@ var Match = class {
   nextId = 0;
   drops = [];
   events = [];
-  world = new NC.World(p2(0, -23, 0));
+  world = new NC.World(p(0, -23, 0));
   missiles = [];
   random() {
     this.seed = Math.imul(1664525, this.seed) + 1013904223 >>> 0;
@@ -12453,10 +12574,10 @@ var Match = class {
     );
     if (owner !== -1) {
       body.setLinvel(
-        p2(this.random() * 9 - 4.5, 4, this.random() * 9 - 4.5),
+        p(this.random() * 9 - 4.5, 4, this.random() * 9 - 4.5),
         true
       );
-      body.setAngvel(p2(5, 3, 2), true);
+      body.setAngvel(p(5, 3, 2), true);
     }
     this.world.createCollider(
       NC.ColliderDesc.cuboid(0.38, 0.24, 0.52).setRestitution(0.32),
@@ -12498,7 +12619,7 @@ var Match = class {
     return found;
   }
   canTake(m2) {
-    return this.mode === 0 && !this.carrier && !this.priming && !this.reset && distance(m2.pos, this.core) < 3.2 && Math.abs(this.core.y - m2.pos.y) < 3;
+    return this.mode === 0 && !m2.dead && m2.cd.use <= 0 && !this.carrier && !this.priming && !this.reset && distance(m2.pos, this.core) < 3.2 && Math.abs(this.core.y - m2.pos.y) < 3;
   }
   // Resolve the complete set before movement, damage or newly dropped items can change eligibility.
   resolveUse(inputs) {
@@ -12577,12 +12698,12 @@ var Match = class {
     for (const b2 of this.bots) {
       if (b2.dead || b2.team === team) continue;
       const a2 = offset(
-        p2(),
+        p(),
         -b2.yaw,
         o2.x - b2.pos.x,
         o2.y - b2.pos.y,
         o2.z - b2.pos.z
-      ), dir = offset(p2(), -b2.yaw, v2.x, v2.y, v2.z);
+      ), dir = offset(p(), -b2.yaw, v2.x, v2.y, v2.z);
       for (const [key, x2, y2, z2, w2, h2, d2] of hitboxes) {
         if (key !== "body" && key !== "legs" && b2.kit[key] === "empty")
           continue;
@@ -12600,7 +12721,7 @@ var Match = class {
       end = along(o2, v2, t2);
     }
     let surface = target ? "armor" : t2 >= max ? "air" : end.y < -0.5 ? "sea" : end.y < 0.015 ? "ground" : "metal";
-    let normal = p2(0, 1, 0);
+    let normal = p(0, 1, 0);
     if (target) {
       if (target.shield && -Math.sin(target.yaw) * v2.x - Math.cos(target.yaw) * v2.z > 0.12)
         surface = "shield";
@@ -12610,18 +12731,29 @@ var Match = class {
         if (Math.abs(end.x - b2.x) > b2.w / 2 + 2e-3 || Math.abs(end.z - b2.z) > b2.d / 2 + 2e-3)
           continue;
         if (Math.abs(Math.abs(end.x - b2.x) - b2.w / 2) < 3e-3)
-          normal = p2(Math.sign(end.x - b2.x), 0, 0);
+          normal = p(Math.sign(end.x - b2.x), 0, 0);
         else if (Math.abs(Math.abs(end.z - b2.z) - b2.d / 2) < 3e-3)
-          normal = p2(0, 0, Math.sign(end.z - b2.z));
-        else if (v2.y > 0) normal = p2(0, -1, 0);
+          normal = p(0, 0, Math.sign(end.z - b2.z));
+        else if (v2.y > 0) normal = p(0, -1, 0);
       }
     }
     return { end, target, part, surface, normal, t: t2 };
   }
-  hurt(b2, a2, key, damage) {
+  releaseCore(m2, attacker) {
+    this.carrier = null;
+    this.core = p(m2.pos.x, floor(m2.pos.x, m2.pos.z, 0, m2.pos.y), m2.pos.z);
+    this.loose = 14;
+    if (attacker) m2.cd.use = Math.max(m2.cd.use, 1.25);
+    this.emit("take", m2, attacker ? "\u80CC\u6302\u65AD\u88C2 \xB7 \u6838\u5FC3\u8131\u843D" : "\u80FD\u6E90\u6838\u5FC3\u5DF2\u6389\u843D", {
+      source: attacker?.id,
+      part: attacker ? "back" : void 0
+    });
+  }
+  hurt(b2, a2, key, damage, stolen = false) {
     if (b2.dead || b2.immune > 0) return;
     if (a2 !== b2) b2.assists.set(a2.id, this.clock);
-    if (b2.shield && Math.cos(Math.atan2(a2.pos.x - b2.pos.x, a2.pos.z - b2.pos.z) - b2.yaw) > 0.12) {
+    const guarded = b2.shield && Math.cos(Math.atan2(a2.pos.x - b2.pos.x, a2.pos.z - b2.pos.z) - b2.yaw) > 0.12;
+    if (guarded) {
       b2.energy = Math.max(0, b2.energy - damage * 0.34);
       damage *= 0.22;
       if (b2.energy < 1) {
@@ -12654,6 +12786,8 @@ var Match = class {
           gear: b2.kit[key],
           hand: key
         });
+        if (this.relay && key === "back" && this.carrier === b2)
+          this.releaseCore(b2, a2);
         delete b2.takenFrom[key];
         b2.kit[key] = "empty";
         b2.armor[key] = 0;
@@ -12666,14 +12800,19 @@ var Match = class {
     this.emit("hit", b2, void 0, {
       source: a2.id,
       dir: unit(delta(b2.eye, a2.eye)),
+      surface: guarded ? "shield" : "armor",
+      amount: damage,
       part: key
     });
     if (this.controlled(a2.id))
       this.events.push({
         type: "damage",
+        stolen,
         source: a2.id,
         id: b2.id,
         amount: damage,
+        part: key,
+        surface: guarded ? "shield" : "armor",
         pos: offset(b2.eye, 0, 0, 0.58, 0)
       });
     if (b2.hp > 0) return;
@@ -12687,18 +12826,13 @@ var Match = class {
     }
     if (this.mode === 3)
       this.tags.push({
-        pos: p2(b2.pos.x, floor(b2.pos.x, b2.pos.z, 0, b2.pos.y), b2.pos.z),
+        pos: p(b2.pos.x, floor(b2.pos.x, b2.pos.z, 0, b2.pos.y), b2.pos.z),
         team: b2.team,
         until: this.clock + 24,
         id: this.nextId++
       });
     if (b2.size > 1) this.award(0);
-    if (this.carrier === b2) {
-      this.carrier = null;
-      this.core = p2(b2.pos.x, floor(b2.pos.x, b2.pos.z, 0, b2.pos.y), b2.pos.z);
-      this.loose = 14;
-      this.emit("take", b2, "\u80FD\u6E90\u6838\u5FC3\u5DF2\u6389\u843D");
-    }
+    if (this.carrier === b2) this.releaseCore(b2);
     for (const k2 of slots)
       if (b2.kit[k2] !== "empty" && (k2 === "right" || this.random() < 0.4))
         this.drop(
@@ -12732,12 +12866,13 @@ var Match = class {
       rocket.pos = hit.end;
       if (!hit.target && hit.t >= travel && rocket.left > 1e-3) continue;
       this.missiles.splice(i2, 1);
-      if (hit.target) this.hurt(hit.target, owner, hit.part, guns.pod[0]);
+      if (hit.target)
+        this.hurt(hit.target, owner, hit.part, guns.pod[0], rocket.stolen);
       for (const b2 of this.bots) {
         if (b2 === hit.target || b2.team === owner.team || length(delta(b2.eye, hit.end)) >= 4)
           continue;
         if (clear(along(hit.end, dir, -0.05), b2.eye))
-          this.hurt(b2, owner, "body", 23);
+          this.hurt(b2, owner, "body", 23, rocket.stolen);
       }
       this.events.push({
         type: "detonate",
@@ -12784,8 +12919,10 @@ var Match = class {
       }
     }
     const { origin, dir } = this.barrel(m2, hand, aim);
+    const from = m2.takenFrom[hand === "skill" ? "back" : hand];
+    const stolen = g2 !== "pulse" && from != null && from >= 0 && this.bots[from]?.team !== m2.team;
     if (g2 === "pod") {
-      this.missiles.push({ pos: origin, dir, owner: m2, left: range });
+      this.missiles.push({ pos: origin, dir, owner: m2, left: range, stolen });
       this.events.push({
         type: "launch",
         pos: origin,
@@ -12799,15 +12936,16 @@ var Match = class {
     const jitter = spread * (m2.focused && g2 !== "shot" ? 0.53 : 1) * (m2.kit.legs === "tank" ? 0.7 : 1) * (1 + m2.speed * 0.024 + m2.mass * 7e-3);
     for (let i2 = 0; i2 < n2; i2++) {
       const noise = () => jitter * (this.random() * 2 - 1);
-      const v2 = unit(p2(dir.x + noise(), dir.y + noise(), dir.z + noise()));
+      const v2 = unit(p(dir.x + noise(), dir.y + noise(), dir.z + noise()));
       const { target, part, end, surface, normal, t: t2 } = this.trace(
         origin,
         v2,
         m2.team,
         range
       );
+      const connected = !!target && target.immune <= 0;
       if (target) {
-        this.hurt(target, m2, part, damage);
+        this.hurt(target, m2, part, damage, stolen);
         if (target.dead && hand !== "skill" && m2.takenFrom[hand] === target.id)
           this.emit("counter", m2, "\u593A\u68B0\u53CD\u6740 \xB7 " + names[g2], {
             gear: g2,
@@ -12828,28 +12966,120 @@ var Match = class {
         pos: along(origin, v2, Math.min(muzzle, Math.max(0, t2 - 0.025))),
         end,
         gear: g2,
-        hit: !!target
+        hit: connected
       });
     }
+  }
+  // Both teams may cut off a charged carrier. A trailing team can also contest the relay early.
+  interceptPoint(m2) {
+    const carrier = this.carrier;
+    if (!this.relay || !this.interceptsLeft(m2.team) || !carrier || carrier.team === m2.team || this.needsRelay && this.score[m2.team] >= this.score[carrier.team])
+      return;
+    const side = m2.team ? -1 : 1;
+    const goal = this.needsRelay ? this.closestRelay(carrier.pos) : carrier.pos;
+    let best;
+    let cost = Infinity;
+    for (const [x2, z2] of [
+      [14, -6],
+      [-14, -6],
+      [7, -12],
+      [-5, -9],
+      [10, -16],
+      [-13, -18]
+    ]) {
+      const q2 = p(x2 * side, 0, z2 * side);
+      if (floor(q2.x, q2.z, 1.1) > 0 || platform(q2.x, q2.z, 1)) continue;
+      if (this.bots.some(
+        (b2) => b2 !== m2 && !b2.dead && (distance(b2.pos, q2) < (b2.team === m2.team ? 3 : 15) || b2.team !== m2.team && distance(b2.pos, q2) < 32 && clear(b2.eye, p(q2.x, 2.5, q2.z)))
+      ))
+        continue;
+      const rank = distance(q2, goal);
+      if (rank < cost) {
+        best = q2;
+        cost = rank;
+      }
+    }
+    return best;
+  }
+  refit(m2, rally, intercept = false) {
+    const {
+      id,
+      kills,
+      captures,
+      salvage,
+      deaths,
+      human,
+      callsign,
+      helmet,
+      shoulder
+    } = m2;
+    const next = new Mech(id);
+    const kit = this.kits.get(id) ?? (id === 0 ? this.startingKit : void 0);
+    if (kit) next.kit = { ...kit };
+    else if (this.relay && id >= 3) next.kit = new Mech(id - 3).kit;
+    this.markStarting(next);
+    if (rally && !m2.dead) {
+      for (const slot of slots)
+        if (m2.kit[slot] !== "empty") {
+          next.kit[slot] = m2.kit[slot];
+          for (const key of ["registered", "issued", "takenFrom"]) {
+            delete next[key][slot];
+            if (slot in m2[key])
+              Object.assign(next[key], { [slot]: m2[key][slot] });
+          }
+        }
+    }
+    Object.assign(m2, next, {
+      kills,
+      captures,
+      salvage,
+      deaths,
+      human,
+      callsign,
+      helmet,
+      shoulder,
+      immune: rally ? 1 : 2
+    });
+    if (intercept) {
+      const point = this.interceptPoint(m2);
+      if (point) {
+        m2.pos = point;
+        this.usedIntercept[m2.team]++;
+        this.emit("intercept", m2);
+      }
+    }
+    if (this.relay && !rally && Math.abs(m2.pos.z) > 30) {
+      const side = m2.team ? -1 : 1;
+      const risk = (q2) => this.bots.reduce((total, b2) => {
+        if (b2 === m2 || b2.dead) return total;
+        const d2 = distance(q2, b2.pos);
+        if (b2.team === m2.team) return total + (d2 < 3 ? 100 : 0);
+        return total + (d2 < 12 ? 50 : 0) + (d2 < 32 && clear(b2.eye, p(q2.x, 2.5, q2.z)) ? 32 - d2 : 0);
+      }, 0);
+      let best = risk(m2.pos);
+      if (best > 0)
+        for (const [x2, z2] of [
+          [-11, -35],
+          [14, -32],
+          [-5, -40],
+          [7, -39],
+          [0, -42]
+        ]) {
+          const q2 = p(x2 * side, 0, z2 * side);
+          if (floor(q2.x, q2.z, 1.1) > 0) continue;
+          const score = risk(q2);
+          if (score < best) {
+            best = score;
+            m2.pos = q2;
+          }
+        }
+    }
+    this.emit("spawn", m2);
   }
   updateMech(m2, i2) {
     if (m2.dead) {
       m2.dead = Math.max(0, m2.dead - step);
-      if (!m2.dead) {
-        const { id, kills, captures, salvage, deaths } = m2;
-        Object.assign(m2, new Mech(id), {
-          kills,
-          captures,
-          salvage,
-          deaths,
-          immune: 2
-        });
-        const kit = this.kits.get(id) ?? (id === 0 ? this.startingKit : void 0);
-        if (kit) m2.kit = { ...kit };
-        else if (this.relay && id >= 3) m2.kit = new Mech(id - 3).kit;
-        this.markStarting(m2);
-        this.emit("spawn", m2);
-      }
+      if (!m2.dead) this.refit(m2, false, !!i2.boost || !this.controlled(m2.id));
       return;
     }
     const dt = step;
@@ -12891,7 +13121,7 @@ var Match = class {
       m2.dash = 0.21;
       m2.cd.dash = 0.82;
       m2.energy -= dashCost;
-      const d2 = unit(p2(i2.x, 0, i2.z));
+      const d2 = unit(p(i2.x, 0, i2.z));
       m2.dx = i2.x || i2.z ? d2.x : Math.sin(i2.yaw);
       m2.dz = i2.x || i2.z ? d2.z : Math.cos(i2.yaw);
       this.emit("dash", m2);
@@ -12984,7 +13214,7 @@ var Match = class {
           b2.vy = 8;
           const knock = unit(delta(m2.pos, b2.pos));
           for (let j2 = 0; j2 < 8; j2++) {
-            const q2 = along(b2.pos, p2(knock.x, 0, knock.z), 0.38);
+            const q2 = along(b2.pos, p(knock.x, 0, knock.z), 0.38);
             if (Math.abs(q2.x) > 31 || Math.abs(q2.z) > 43 || floor(q2.x, q2.z, 0.88) > b2.pos.y || platform(q2.x, q2.z, 0.86))
               break;
             b2.pos = q2;
@@ -12997,7 +13227,7 @@ var Match = class {
     let best = Infinity, target = -1;
     for (const b2 of enemies) {
       const d2 = distance(m2.pos, b2.pos), angle = Math.atan2(b2.pos.x - m2.pos.x, b2.pos.z - m2.pos.z);
-      if (d2 > (this.priming ? 17 : 62) || d2 > 10 && Math.cos(angle - m2.yaw) < -0.38 || !clear(m2.eye, b2.eye))
+      if (this.relay && b2.immune > 0 && b2 !== carry || d2 > (this.priming ? 17 : 62) || d2 > 10 && Math.cos(angle - m2.yaw) < -0.38 || !clear(m2.eye, b2.eye))
         continue;
       const cost = d2 + (b2 === carry ? -30 : 0) + b2.hp * 0.035 - (m2.target === b2.id ? 7 : 0);
       if (cost < best) {
@@ -13016,7 +13246,7 @@ var Match = class {
     if (this.mode !== 0) {
       const enemy = enemies.find((b2) => b2.id === target);
       const lane = m2.id % 3 - 1;
-      dest = enemy?.pos || (m2.memory > this.clock ? m2.lastSeen : p2(lane * 5, 0, side * 4));
+      dest = enemy?.pos || (m2.memory > this.clock ? m2.lastSeen : p(lane * 5, 0, side * 4));
       if (this.mode === 2)
         dest = offset(this.zone, 0, lane * 1.85, 0, -side * 1.37);
       if (this.mode === 3) {
@@ -13025,7 +13255,7 @@ var Match = class {
         if (chip) dest = chip.pos;
       }
       if (this.mode === 4) {
-        if (m2 === this.boss) dest = p2(0, 0, Math.sin(this.clock * 0.35) * 3);
+        if (m2 === this.boss) dest = p(0, 0, Math.sin(this.clock * 0.35) * 3);
         else if (!m2.team) dest = offset(this.boss.pos, 0, lane * 3, 0, -5);
         else dest = enemy?.pos || offset(this.boss.pos, 0, lane * 4, 0, -5);
       }
@@ -13037,27 +13267,31 @@ var Match = class {
       dest = carry.team === m2.team ? offset(carry.pos, 0, m2.id % 2 ? 3 : -3, 0, side * 3) : carry.pos;
     } else if (this.relay && !this.loose) {
       const role = m2.id % 3;
-      if (this.priming && role === 1) dest = p2(-side * 5, 0, -side * 3);
-      if (this.priming && role === 2) dest = p2(side * 4, 0, -side * 1);
+      if (this.priming && role === 1) dest = p(-side * 5, 0, -side * 3);
+      if (this.priming && role === 2) dest = p(side * 4, 0, -side * 1);
     } else if (!urgent && !this.loose) {
       if (m2.id === 3 && this.clock % 25 < 13)
-        dest = field ? sectors[2] : p2(-20, 4.6, 12);
-      if (m2.id === 2 && m2.pos.z < -10) dest = p2(7, 0, -8);
-      if (m2.id === 5 && m2.pos.z > 11) dest = p2(-6, 0, 8);
+        dest = field ? sectors[2] : p(-20, 4.6, 12);
+      if (m2.id === 2 && m2.pos.z < -10) dest = p(7, 0, -8);
+      if (m2.id === 5 && m2.pos.z > 11) dest = p(-6, 0, 8);
     }
     if (!this.mode && !carry && !this.loose && !urgent && target < 0 && m2.memory > this.clock && (this.relay ? m2.id % 3 === 2 : m2.id === 2))
       dest = m2.lastSeen;
-    if (this.relay && carry && carry.team !== m2.team && !this.needsRelay && m2.id % 3 === 1)
-      dest = base(carry.team);
+    if (this.relay && carry && carry.team !== m2.team && !this.needsRelay && m2.id % 3 === 2) {
+      const gate = base(carry.team);
+      dest = distance(carry.pos, gate) < 11 ? carry.pos : p(carry.pos.x * 0.34, 0, side * 23);
+    }
     if (carry && this.needsRelay && carry !== m2) {
       const relay = this.closestRelay(carry.pos);
       if (m2.team !== carry.team && m2.id % 3 !== 1) dest = relay;
+      if (m2.team !== carry.team && m2.id % 3 === 2 && this.attune > 0.58)
+        dest = p(relay.x * 0.7, 0, side * 15);
       if (m2.team === carry.team && m2.id % 3 === 2) dest = relay;
     }
     if (this.priming && Math.abs(m2.pos.z) > 18 && m2.pos.z * side < 0) {
-      dest = m2.id % 3 === 1 ? p2(14 * side, 0, -16 * side) : p2(-15 * side, 0, -16 * side);
+      dest = m2.id % 3 === 1 ? p(14 * side, 0, -16 * side) : p(-15 * side, 0, -16 * side);
     }
-    if (m2 !== carry && !urgent && !m2.cd.use) {
+    if (m2 !== carry && (!urgent || this.relay && !carry) && !m2.cd.use) {
       const d2 = this.nearby(
         m2,
         (this.relay ? m2.id % 3 === 2 : m2.id === 4) ? 11 : 4.5
@@ -13068,15 +13302,15 @@ var Match = class {
     if (m2.size === 1 && this.mode === 4 && !m2.team && this.bombs.some((b2) => distance(b2.pos, m2.pos) < 4.8))
       dest = offset(m2.pos, m2.yaw, m2.id % 2 ? 6 : -6, 0, -3);
     if (field === 2 && this.heat > 6 && pads.some((q2) => distance(q2, m2.pos) < 3.6))
-      dest = p2(0, 0, 0);
+      dest = p(0, 0, 0);
     m2.goal = { ...dest };
     m2.waypoint = navigate(m2.pos, dest);
     m2.nextThink = this.clock + 0.15 + this.random() * 0.09;
   }
   ai(m2) {
-    if (m2.dead) return idle();
+    if (m2.dead) return { ...idle(), boost: true };
     if (m2.nextThink <= this.clock) this.think(m2);
-    const d2 = delta(m2.pos, m2.waypoint), dir = unit(p2(d2.x, 0, d2.z)), dist = distance(m2.pos, m2.goal);
+    const d2 = delta(m2.pos, m2.waypoint), dir = unit(p(d2.x, 0, d2.z)), dist = distance(m2.pos, m2.goal);
     const b2 = this.bots[m2.target], visible = b2 && !b2.dead && clear(m2.eye, b2.eye);
     const range = visible ? distance(b2.pos, m2.pos) : 1e3;
     const i2 = {
@@ -13263,9 +13497,16 @@ var Match = class {
         this.reset = 6;
         this.unlock = this.attune = 0;
         this.missiles.length = 0;
-        this.core = p2();
+        this.core = p();
         this.carrier = null;
+        this.loose = 0;
+        this.linkedTeam = -1;
+        this.usedIntercept = [0, 0];
         for (const mech of this.bots) {
+          if (this.relay) {
+            this.refit(mech, true);
+            continue;
+          }
           if (mech.dead) continue;
           const spawn = new Mech(mech.id);
           mech.drive = new Drive();
@@ -13284,7 +13525,7 @@ var Match = class {
       }
     } else if (this.loose > 0 && (this.loose -= step) <= 0 || Math.abs(this.core.x) > 32 || Math.abs(this.core.z) > 44 || this.core.y < 0) {
       this.loose = 0;
-      this.core = p2();
+      this.core = p();
       this.attune = 0;
       this.emit("info", this.player, "\u6838\u5FC3\u5DF2\u91CD\u7F6E");
     }
@@ -13315,7 +13556,7 @@ var actions = {
   KeyV: ["\u593A\u6838", "Core"],
   Tab: ["\u6218\u51B5", "Score"]
 };
-var keys = Object.keys(actions);
+var keys2 = Object.keys(actions);
 
 // src/workshop.ts
 var choices = {
@@ -13325,115 +13566,6 @@ var choices = {
   legs: ["spring", "tank"]
 };
 var parts = [...choices.right, ...choices.back, ...choices.legs];
-
-// src/protocol.ts
-var keys2 = [
-  "left",
-  "right",
-  "boost",
-  "jump",
-  "dash",
-  "skill",
-  "ram",
-  "use",
-  "alt",
-  "vent",
-  "focus",
-  "coreOnly",
-  "classic"
-];
-var once = [
-  "jump",
-  "dash",
-  "skill",
-  "ram",
-  "use",
-  "alt",
-  "vent",
-  "coreOnly"
-];
-function decodeInput(data) {
-  if (!Array.isArray(data) || data.length !== 7 || !data.every(Number.isFinite))
-    return;
-  const [x2, z2, yaw, ax, ay, az, mask] = data;
-  if (Math.abs(yaw) > 1e6 || Math.max(Math.abs(ax), Math.abs(ay), Math.abs(az)) > 280)
-    return;
-  const i2 = {
-    x: clamp(x2, -1, 1),
-    z: clamp(z2, -1, 1),
-    yaw,
-    aim: { x: ax, y: ay, z: az }
-  };
-  keys2.forEach((k2, j2) => i2[k2] = !!(mask & 1 << j2));
-  return i2;
-}
-var num = (n2) => Math.round(n2 * 1e3) / 1e3;
-var pos = (p3) => [num(p3.x), num(p3.y), num(p3.z)];
-function snapshot(g2, round) {
-  return {
-    type: "frame",
-    round,
-    clock: num(g2.clock),
-    time: num(g2.time),
-    ot: g2.ot,
-    winner: g2.winner,
-    score: g2.score,
-    core: pos(g2.core),
-    carrier: g2.carrier?.id ?? -1,
-    reset: num(g2.reset),
-    unlock: g2.unlock,
-    attune: g2.attune,
-    loose: num(g2.loose),
-    sector: g2.sector,
-    occupation: g2.occupation,
-    progress: g2.progress,
-    tags: g2.tags,
-    bombs: g2.bombs,
-    nextBomb: g2.nextBomb,
-    bots: g2.bots.map((b2) => ({
-      p: pos(b2.pos),
-      yaw: num(b2.yaw),
-      pitch: num(b2.pitch),
-      vy: num(b2.vy),
-      speed: num(b2.speed),
-      stride: num(b2.stride),
-      hp: num(b2.hp),
-      maxHp: b2.maxHp,
-      size: b2.size,
-      energy: num(b2.energy),
-      dead: num(b2.dead),
-      dash: num(b2.dash),
-      guardLock: num(b2.guardLock),
-      ramWindup: num(b2.ramWindup),
-      spool: b2.spool,
-      immune: num(b2.immune),
-      lastHit: num(b2.lastHit),
-      f: +b2.boost + 2 * +b2.focused + 4 * +b2.shield,
-      kit: b2.kit,
-      armor: b2.armor,
-      cd: b2.cd,
-      charge: b2.charge,
-      heat: b2.heat,
-      kills: b2.kills,
-      captures: b2.captures,
-      deaths: b2.deaths,
-      salvage: b2.salvage
-    })),
-    drops: g2.drops.map((d2) => {
-      const q2 = d2.body.rotation();
-      return {
-        id: d2.id,
-        gear: d2.gear,
-        owner: d2.owner,
-        p: pos(d2.pos),
-        r: [num(q2.x), num(q2.y), num(q2.z), num(q2.w)],
-        ready: num(d2.ready)
-      };
-    }),
-    events: g2.events
-  };
-}
-var cpu = ["\u5148\u950B", "\u78D0\u77F3", "\u75BE\u98CE", "\u730E\u96BC", "\u62FE\u8352\u8005", "\u94C1\u536B"];
 
 // server/rooms.ts
 var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -13492,7 +13624,8 @@ var Rooms = class {
       if (!m2 || typeof m2 !== "object") return;
       if (m2.type === "ping") return send(ws, { type: "pong", t: m2.t });
       if (!room) {
-        if (m2.type !== "join" || m2.version !== 6) return fail("version");
+        if (m2.type !== "join" || m2.version !== protocolVersion)
+          return fail("version");
         const p3 = pilot(m2.pilot);
         if (!p3) return fail("name");
         let r2;
@@ -13776,7 +13909,11 @@ async function main() {
     if (path === "/health") {
       res.setHeader("Content-Type", "application/json");
       return res.end(
-        JSON.stringify({ ok: true, protocol: 6, rooms: rooms.all.size })
+        JSON.stringify({
+          ok: true,
+          protocol: protocolVersion,
+          rooms: rooms.all.size
+        })
       );
     }
     const file = path === "/" ? "index.html" : path.slice(1);

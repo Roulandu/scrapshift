@@ -116,10 +116,82 @@ async function run() {
       draw(2);
       return [engine.isWebGPU, attached, draws, view.exhaust.attached];
     },
+    intercept() {
+      a.pos = p(0, 0, -9);
+      a.focused = false;
+      a.dead = 2.3;
+      a.hp = 0;
+      game.clock = 45;
+      game.time = 435;
+      game.unlock = 1;
+      game.reset = 0;
+      hud.notice = "";
+      hud.until = 0;
+      hud.numbers.clear();
+      game.carrier = b;
+      b.pos = p(11, 0, 12);
+      game.attune = 1;
+      game.score = [0, 1];
+      view.reset();
+      hud.reason = "R-13  /  电磁炮";
+      draw(6);
+      return [!!game.interceptPoint(a), game.interceptsLeft(0)];
+    },
+    impactCheck() {
+      const hit = {
+        type: "hit",
+        id: 0,
+        pos: a.pos,
+        dir: p(1, 0, 0),
+        amount: 56,
+      };
+      view.rigs[0].root.rotation.y = 0;
+      view.event(hit);
+      const tilt = view.rigs[0].impactRoll;
+      view.event({
+        type: "fire",
+        gear: "rail",
+        id: 0,
+        pos: a.eye,
+        hit: true,
+        surface: "armor",
+        hand: "right",
+        end: b.eye,
+        dir: p(0, 0, 1),
+      });
+      const pause = view.rigs[0].hold[0];
+      view.event({ type: "spawn", pos: a.pos, id: 0 });
+      hud.hit = 0;
+      hud.event({ type: "fire", id: 0, pos: a.eye, hit: true }, 4);
+      const noFalseHit = hud.hit === 0;
+      hud.event(
+        {
+          type: "damage",
+          source: 0,
+          id: 3,
+          amount: 8,
+          pos: b.eye,
+          surface: "shield",
+        },
+        4,
+      );
+      return [
+        tilt > 0,
+        pause === 0.042,
+        !view.rigs[0].hold[0] && !view.kickV,
+        noFalseHit,
+        hud.defended && hud.hit > 4,
+      ];
+    },
     acquire() {
       const hit = aim();
       frame({ ...idle(), focus: true, aim: hit.end });
-      return [hit.target?.id, hit.part, view.outlined?.name];
+      return [
+        hit.target?.id,
+        hit.part,
+        view.outlined?.name,
+        view.rigs[0].node("right")!.visibility,
+      ];
     },
     fire() {
       for (let i = 0; i < 95 && b.kit.right !== "empty"; i++) {

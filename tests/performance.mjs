@@ -38,7 +38,9 @@ const click = (id) =>
     .first()
     .click();
 try {
-  await p.goto(pathToFileURL(resolve("SCRAPSHIFT.html")).href);
+  await p.goto(
+    pathToFileURL(resolve(process.env.PERF_GAME || "SCRAPSHIFT.html")).href,
+  );
   await click("settings");
   await p.selectOption("[data-key=quality]", "2");
   if (gpu) await p.selectOption("[data-key=gpu]", "1");
@@ -103,6 +105,7 @@ try {
     quant = (x) => +times[Math.floor(n * x)]?.toFixed(2);
   const slow = times.slice(Math.floor(0.99 * n));
   const report = {
+    build: process.env.PERF_BUILD || "local",
     viewport: p.viewportSize(),
     quality: "high",
     adapter,
@@ -125,6 +128,7 @@ try {
   console.log(report);
   writeFileSync(
     (process.env.DRIVE_RESULTS || "comparisons/") +
+      (process.env.PERF_PREFIX || "") +
       (gpu ? "webgpu" : "webgl") +
       "-performance.json",
     JSON.stringify(report, null, 2),

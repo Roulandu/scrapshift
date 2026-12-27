@@ -31,18 +31,23 @@ try {
     assert.equal(res.status, 200);
     return res;
   };
-  assert.equal((await (await get("/health")).json()).protocol, 6);
+  assert.equal((await (await get("/health")).json()).protocol, 7);
   const html = await (await get("/")).text();
   const script = html.match(/src="([^"]+\.js)"/)[1];
   assert.ok((await (await get(script)).arrayBuffer()).byteLength > 10000);
   console.log("Standalone server, health, game HTML and JS bundle passed");
-  const test = spawn(process.execPath, ["tests/rooms.mjs"], {
-    env,
-    windowsHide: true,
-    stdio: "inherit",
-  });
-  const [code] = await once(test, "exit");
-  assert.equal(code, 0);
+  const checks = process.argv.includes("--clients")
+    ? ["rooms", "takeover", "online"]
+    : ["rooms"];
+  for (const check of checks) {
+    const test = spawn(process.execPath, ["tests/" + check + ".mjs"], {
+      env,
+      windowsHide: true,
+      stdio: "inherit",
+    });
+    const [code] = await once(test, "exit");
+    assert.equal(code, 0);
+  }
 } finally {
   child.kill();
 }

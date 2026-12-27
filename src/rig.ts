@@ -22,6 +22,29 @@ export class Rig {
   spin = [0, 0];
   braced = false;
   slashStop = 0;
+  impactRoll = 0;
+  impactPitch = 0;
+  hold = [0, 0];
+  impact(direction: { x: number; z: number }, amount: number) {
+    const yaw = this.root.rotation.y;
+    const strength = clamp(amount / 70, 0.06, 1);
+    this.impactRoll = clamp(
+      this.impactRoll +
+        (direction.x * Math.cos(yaw) - direction.z * Math.sin(yaw)) *
+          strength *
+          0.145,
+      -0.2,
+      0.2,
+    );
+    this.impactPitch = clamp(
+      this.impactPitch -
+        (direction.z * Math.cos(yaw) + direction.x * Math.sin(yaw)) *
+          strength *
+          0.12,
+      -0.17,
+      0.17,
+    );
+  }
   guard = 0;
   tread = 0;
   reverse = 1;
@@ -373,6 +396,8 @@ export class Rig {
     }
     this.lean +=
       ((m.dash ? 0.182 : this.walk * 0.058) - this.lean) * Math.min(1, dt * 12);
+    this.impactRoll *= Math.exp(-11 * dt);
+    this.impactPitch *= Math.exp(-11 * dt);
     this.hit *= Math.exp(-16 * dt);
     this.shieldHit *= Math.exp(-10 * dt);
     this.tread += (dt * m.speed * this.reverse) / 0.27;
@@ -410,7 +435,8 @@ export class Rig {
       this.lean -
         m.ramWindup * 1.25 +
         this.damp -
-        this.hit * 0.044 -
+        this.hit * 0.025 +
+        this.impactPitch -
         0.046 * Math.max(...this.recoil),
       -turn -
         this.yawLag * 0.21 +
@@ -419,7 +445,8 @@ export class Rig {
       0.046 * Math.cos(m.stride) * walk -
         this.yawLag * 0.113 -
         0.092 * turn -
-        this.twist * 0.38,
+        this.twist * 0.38 +
+        this.impactRoll,
     );
     body.position.z =
       -(this.lean + this.damp) * 1.69 - 0.065 * Math.max(...this.recoil);
@@ -536,13 +563,20 @@ export class Rig {
           -0.2 * flame.scaling.y * Math.sin(flame.rotation.x),
         );
       }
-      this.recoil[j] *= Math.exp(-dt * (g === "rail" ? 8 : 17));
+      const recoilDt = Math.max(0, dt - this.hold[j]);
+      this.hold[j] = Math.max(0, this.hold[j] - dt);
+      this.recoil[j] *= Math.exp(-recoilDt * (g === "rail" ? 8 : 17));
       this.spin[j] +=
-        ((m.cd[hand] > 0.008 && m.cd[hand] < 0.15 ? 1 : 0) - this.spin[j]) *
+        ((g === "gat"
+          ? m.spool[hand]
+          : m.cd[hand] > 0.008 && m.cd[hand] < 0.15
+            ? 1
+            : 0) -
+          this.spin[j]) *
         Math.min(1, dt * 8);
       if (!arm || !gun) continue;
       const spring = g === "rail" ? 24 : g === "shot" ? 31 : 49;
-      for (let d = dt; d > 0; d -= 0.006) {
+      for (let d = recoilDt; d > 0; d -= 0.006) {
         const t = Math.min(0.006, d);
         this.speedV[j] -=
           t *
@@ -561,8 +595,15 @@ export class Rig {
         phase * 0.082 * (1 - this.stance * 0.89) -
         this.travel[j] * 0.159 -
         this.lean;
+      const tuck =
+        !this.id && !this.v.garage
+          ? this.v.zoom * clamp(0.6 + this.v.sideBlend * s, 0, 1)
+          : 0;
       arm.position.y =
-        2.581 + (0.023 * phase - 0.049 * this.travel[j]) + 0.086 * this.stance;
+        2.581 +
+        (0.023 * phase - 0.049 * this.travel[j]) +
+        0.086 * this.stance -
+        0.53 * tuck;
       arm.rotation.y =
         -s *
           (0.139 -
@@ -637,7 +678,10 @@ export class Rig {
         this.node("mantle")!.position.y =
           0.055 * Math.sin(time * (m.hp < 1260 ? 6 : 2));
       arm.position.x =
-        s * (1.236 + (this.pending === hand ? this.lock * this.lock * 3 : 0));
+        s *
+        (1.236 -
+          0.14 * tuck +
+          (this.pending === hand ? this.lock * this.lock * 3 : 0));
     }
   }
 }

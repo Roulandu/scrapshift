@@ -183,6 +183,7 @@ export type Effect = {
   dir?: Point;
   source?: number;
   recovered?: boolean;
+  stolen?: boolean;
   victim?: number;
   surface?: "armor" | "shield" | "ground" | "metal" | "sea" | "air";
 };
@@ -232,6 +233,16 @@ export class Match {
   unlock = 0;
   attune = 0;
   linkedTeam = -1;
+  // A team has one intercept plus two extra lane deployments for each point behind.
+  usedIntercept = [0, 0];
+  interceptsLeft(team: number) {
+    return Math.max(
+      0,
+      1 +
+        2 * Math.max(0, this.score[1 - team] - this.score[team]) -
+        this.usedIntercept[team],
+    );
+  }
   get priming() {
     return this.relay && this.unlock < 1 && !this.ot;
   }
@@ -247,7 +258,13 @@ export class Match {
   drops: Drop[] = [];
   events: Effect[] = [];
   world = new R.World(p(0, -23, 0));
-  missiles: { pos: Point; dir: Point; owner: Mech; left: number }[] = [];
+  missiles: {
+    pos: Point;
+    dir: Point;
+    owner: Mech;
+    left: number;
+    stolen?: boolean;
+  }[] = [];
   random() {
     this.seed = (Math.imul(1664525, this.seed) + 1013904223) >>> 0;
     return this.seed / 4294967296;
@@ -436,6 +453,8 @@ export class Match {
   canTake(m: Mech) {
     return (
       this.mode === 0 &&
+      !m.dead &&
+      m.cd.use <= 0 &&
       !this.carrier &&
       !this.priming &&
       !this.reset &&
@@ -594,13 +613,23 @@ export class Match {
     }
     return { end, target, part, surface, normal, t };
   }
-  hurt(b: Mech, a: Mech, key: Slot | "body", damage: number) {
+  private releaseCore(m: Mech, attacker?: Mech) {
+    this.carrier = null;
+    this.core = p(m.pos.x, floor(m.pos.x, m.pos.z, 0, m.pos.y), m.pos.z);
+    this.loose = 14;
+    if (attacker) m.cd.use = Math.max(m.cd.use, 1.25);
+    this.emit("take", m, attacker ? "背挂断裂 · 核心脱落" : "能源核心已掉落", {
+      source: attacker?.id,
+      part: attacker ? "back" : undefined,
+    });
+  }
+  hurt(b: Mech, a: Mech, key: Slot | "body", damage: number, stolen = false) {
     if (b.dead || b.immune > 0) return;
     if (a !== b) b.assists.set(a.id, this.clock);
-    if (
+    const guarded =
       b.shield &&
-      Math.cos(Math.atan2(a.pos.x - b.pos.x, a.pos.z - b.pos.z) - b.yaw) > 0.12
-    ) {
+      Math.cos(Math.atan2(a.pos.x - b.pos.x, a.pos.z - b.pos.z) - b.yaw) > 0.12;
+    if (guarded) {
       b.energy = Math.max(0, b.energy - damage * 0.34);
       damage *= 0.22;
       if (b.energy < 1) {
@@ -633,6 +662,8 @@ export class Match {
           gear: b.kit[key],
           hand: key,
         });
+        if (this.relay && key === "back" && this.carrier === b)
+          this.releaseCore(b, a);
         delete b.takenFrom[key];
         b.kit[key] = "empty";
         b.armor[key] = 0;
@@ -645,14 +676,19 @@ export class Match {
     this.emit("hit", b, undefined, {
       source: a.id,
       dir: unit(delta(b.eye, a.eye)),
+      surface: guarded ? "shield" : "armor",
+      amount: damage,
       part: key,
     });
     if (this.controlled(a.id))
       this.events.push({
         type: "damage",
+        stolen,
         source: a.id,
         id: b.id,
         amount: damage,
+        part: key,
+        surface: guarded ? "shield" : "armor",
         pos: offset(b.eye, 0, 0, 0.58, 0),
       });
     if (b.hp > 0) return;
@@ -672,12 +708,7 @@ export class Match {
         id: this.nextId++,
       });
     if (b.size > 1) this.award(0);
-    if (this.carrier === b) {
-      this.carrier = null;
-      this.core = p(b.pos.x, floor(b.pos.x, b.pos.z, 0, b.pos.y), b.pos.z);
-      this.loose = 14;
-      this.emit("take", b, "能源核心已掉落");
-    }
+    if (this.carrier === b) this.releaseCore(b);
     for (const k of slots)
       if (b.kit[k] !== "empty" && (k === "right" || this.random() < 0.4))
         this.drop(
@@ -712,7 +743,8 @@ export class Match {
       rocket.pos = hit.end;
       if (!hit.target && hit.t >= travel && rocket.left > 0.001) continue;
       this.missiles.splice(i, 1);
-      if (hit.target) this.hurt(hit.target, owner, hit.part, guns.pod[0]);
+      if (hit.target)
+        this.hurt(hit.target, owner, hit.part, guns.pod[0], rocket.stolen);
       for (const b of this.bots) {
         if (
           b === hit.target ||
@@ -721,7 +753,7 @@ export class Match {
         )
           continue;
         if (clear(along(hit.end, dir, -0.05), b.eye))
-          this.hurt(b, owner, "body", 23);
+          this.hurt(b, owner, "body", 23, rocket.stolen);
       }
       this.events.push({
         type: "detonate",
@@ -781,8 +813,14 @@ export class Match {
       }
     }
     const { origin, dir } = this.barrel(m, hand, aim);
+    const from = m.takenFrom[hand === "skill" ? "back" : hand];
+    const stolen =
+      g !== "pulse" &&
+      from != null &&
+      from >= 0 &&
+      this.bots[from]?.team !== m.team;
     if (g === "pod") {
-      this.missiles.push({ pos: origin, dir, owner: m, left: range });
+      this.missiles.push({ pos: origin, dir, owner: m, left: range, stolen });
       this.events.push({
         type: "launch",
         pos: origin,
@@ -807,8 +845,9 @@ export class Match {
         m.team,
         range,
       );
+      const connected = !!target && target.immune <= 0;
       if (target) {
-        this.hurt(target, m, part, damage);
+        this.hurt(target, m, part, damage, stolen);
         if (target.dead && hand !== "skill" && m.takenFrom[hand] === target.id)
           this.emit("counter", m, "夺械反杀 · " + names[g], {
             gear: g,
@@ -830,29 +869,140 @@ export class Match {
         pos: along(origin, v, Math.min(muzzle, Math.max(0, t - 0.025))),
         end,
         gear: g,
-        hit: !!target,
+        hit: connected,
       });
     }
+  }
+  // Both teams may cut off a charged carrier. A trailing team can also contest the relay early.
+  interceptPoint(m: Mech) {
+    const carrier = this.carrier;
+    if (
+      !this.relay ||
+      !this.interceptsLeft(m.team) ||
+      !carrier ||
+      carrier.team === m.team ||
+      (this.needsRelay && this.score[m.team] >= this.score[carrier.team])
+    )
+      return;
+    const side = m.team ? -1 : 1;
+    const goal = this.needsRelay ? this.closestRelay(carrier.pos) : carrier.pos;
+    let best: Point | undefined;
+    let cost = Infinity;
+    for (const [x, z] of [
+      [14, -6],
+      [-14, -6],
+      [7, -12],
+      [-5, -9],
+      [10, -16],
+      [-13, -18],
+    ]) {
+      const q = p(x * side, 0, z * side);
+      if (floor(q.x, q.z, 1.1) > 0 || platform(q.x, q.z, 1)) continue;
+      if (
+        this.bots.some(
+          (b) =>
+            b !== m &&
+            !b.dead &&
+            (distance(b.pos, q) < (b.team === m.team ? 3 : 15) ||
+              (b.team !== m.team &&
+                distance(b.pos, q) < 32 &&
+                clear(b.eye, p(q.x, 2.5, q.z)))),
+        )
+      )
+        continue;
+      const rank = distance(q, goal);
+      if (rank < cost) {
+        best = q;
+        cost = rank;
+      }
+    }
+    return best;
+  }
+  private refit(m: Mech, rally: boolean, intercept = false) {
+    const {
+      id,
+      kills,
+      captures,
+      salvage,
+      deaths,
+      human,
+      callsign,
+      helmet,
+      shoulder,
+    } = m;
+    const next = new Mech(id);
+    const kit = this.kits.get(id) ?? (id === 0 ? this.startingKit : undefined);
+    if (kit) next.kit = { ...kit };
+    else if (this.relay && id >= 3) next.kit = new Mech(id - 3).kit;
+    this.markStarting(next);
+    // Keep surviving field equipment with its provenance but never clone a detached trophy.
+    if (rally && !m.dead)
+      for (const slot of slots)
+        if (m.kit[slot] !== "empty") {
+          next.kit[slot] = m.kit[slot];
+          for (const key of ["registered", "issued", "takenFrom"] as const) {
+            delete next[key][slot];
+            if (slot in m[key])
+              Object.assign(next[key], { [slot]: m[key][slot] });
+          }
+        }
+    Object.assign(m, next, {
+      kills,
+      captures,
+      salvage,
+      deaths,
+      human,
+      callsign,
+      helmet,
+      shoulder,
+      immune: rally ? 1 : 2,
+    });
+    if (intercept) {
+      const point = this.interceptPoint(m);
+      if (point) {
+        m.pos = point;
+        this.usedIntercept[m.team]++;
+        this.emit("intercept", m);
+      }
+    }
+    if (this.relay && !rally && Math.abs(m.pos.z) > 30) {
+      // If the launch lane is being watched, deploy behind cover at the same end.
+      const side = m.team ? -1 : 1;
+      const risk = (q: Point) =>
+        this.bots.reduce((total, b) => {
+          if (b === m || b.dead) return total;
+          const d = distance(q, b.pos);
+          if (b.team === m.team) return total + (d < 3 ? 100 : 0);
+          return (
+            total +
+            (d < 12 ? 50 : 0) +
+            (d < 32 && clear(b.eye, p(q.x, 2.5, q.z)) ? 32 - d : 0)
+          );
+        }, 0);
+      let best = risk(m.pos);
+      if (best > 0)
+        for (const [x, z] of [
+          [-11, -35],
+          [14, -32],
+          [-5, -40],
+          [7, -39],
+          [0, -42],
+        ]) {
+          const q = p(x * side, 0, z * side);
+          if (floor(q.x, q.z, 1.1) > 0) continue;
+          const score = risk(q);
+          if (score < best) {
+            best = score;
+            m.pos = q;
+          }
+        }
+    }
+    this.emit("spawn", m);
   }
   updateMech(m: Mech, i: Input) {
     if (m.dead) {
       m.dead = Math.max(0, m.dead - step);
-      if (!m.dead) {
-        const { id, kills, captures, salvage, deaths } = m;
-        Object.assign(m, new Mech(id), {
-          kills,
-          captures,
-          salvage,
-          deaths,
-          immune: 2,
-        });
-        const kit =
-          this.kits.get(id) ?? (id === 0 ? this.startingKit : undefined);
-        if (kit) m.kit = { ...kit };
-        else if (this.relay && id >= 3) m.kit = new Mech(id - 3).kit;
-        this.markStarting(m);
-        this.emit("spawn", m);
-      }
+      if (!m.dead) this.refit(m, false, !!i.boost || !this.controlled(m.id));
       return;
     }
     const dt = step;
@@ -1050,6 +1200,7 @@ export class Match {
       const d = distance(m.pos, b.pos),
         angle = Math.atan2(b.pos.x - m.pos.x, b.pos.z - m.pos.z);
       if (
+        (this.relay && b.immune > 0 && b !== carry) ||
         d > (this.priming ? 17 : 62) ||
         (d > 10 && Math.cos(angle - m.yaw) < -0.38) ||
         !clear(m.eye, b.eye)
@@ -1133,12 +1284,19 @@ export class Match {
       carry &&
       carry.team !== m.team &&
       !this.needsRelay &&
-      m.id % 3 === 1
-    )
-      dest = base(carry.team);
+      m.id % 3 === 2
+    ) {
+      const gate = base(carry.team);
+      dest =
+        distance(carry.pos, gate) < 11
+          ? carry.pos
+          : p(carry.pos.x * 0.34, 0, side * 23);
+    }
     if (carry && this.needsRelay && carry !== m) {
       const relay = this.closestRelay(carry.pos);
       if (m.team !== carry.team && m.id % 3 !== 1) dest = relay;
+      if (m.team !== carry.team && m.id % 3 === 2 && this.attune > 0.58)
+        dest = p(relay.x * 0.7, 0, side * 15);
       if (m.team === carry.team && m.id % 3 === 2) dest = relay;
     }
     if (this.priming && Math.abs(m.pos.z) > 18 && m.pos.z * side < 0) {
@@ -1148,7 +1306,7 @@ export class Match {
           ? p(14 * side, 0, -16 * side)
           : p(-15 * side, 0, -16 * side);
     }
-    if (m !== carry && !urgent && !m.cd.use) {
+    if (m !== carry && (!urgent || (this.relay && !carry)) && !m.cd.use) {
       const d = this.nearby(
         m,
         (this.relay ? m.id % 3 === 2 : m.id === 4) ? 11 : 4.5,
@@ -1182,7 +1340,7 @@ export class Match {
     m.nextThink = this.clock + 0.15 + this.random() * 0.09;
   }
   ai(m: Mech): Input {
-    if (m.dead) return idle();
+    if (m.dead) return { ...idle(), boost: true };
     if (m.nextThink <= this.clock) this.think(m);
     const d = delta(m.pos, m.waypoint),
       dir = unit(p(d.x, 0, d.z)),
@@ -1437,7 +1595,14 @@ export class Match {
         this.missiles.length = 0;
         this.core = p();
         this.carrier = null;
+        this.loose = 0;
+        this.linkedTeam = -1;
+        this.usedIntercept = [0, 0];
         for (const mech of this.bots) {
+          if (this.relay) {
+            this.refit(mech, true);
+            continue;
+          }
           if (mech.dead) continue;
           const spawn = new Mech(mech.id);
           mech.drive = new Drive();

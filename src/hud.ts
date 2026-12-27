@@ -33,6 +33,7 @@ export class Hud {
   bindings = defaults();
   numbers = new Map<number, { amount: number; pos: Point; t: number }>();
   c: CanvasRenderingContext2D;
+  deploying = false;
   hit = 0;
   critical = 0;
   defended = false;
@@ -80,7 +81,11 @@ export class Hud {
         t: time + 0.48,
       });
     }
-    if (e.hit && !e.id) {
+    if (e.type === "intercept" && !e.id) {
+      this.notice = english ? "Forward deployment" : "前线拦截 · 已部署";
+      this.until = time + 1.2;
+    }
+    if (e.type === "damage" && e.source === 0 && e.amount) {
       this.hit = time + 0.146;
       this.defended = e.surface === "shield";
     }
@@ -419,18 +424,16 @@ export class Hud {
       c.arc(0, 0, 29, start, start - a * 1.06 * q, a > 0);
       c.stroke();
     }
-    const charging = Math.max(m.charge.left, m.charge.right);
+    const charging = Math.max(
+      ...(["left", "right"] as const).map(
+        (k) => m.charge[k] / (m.kit[k] === "blade" ? 0.105 : 0.32),
+      ),
+    );
     if (charging) {
       c.strokeStyle = blue;
       c.lineWidth = 3;
       c.beginPath();
-      c.arc(
-        0,
-        0,
-        23,
-        -Math.PI / 2,
-        (1 - charging / 0.32) * Math.PI * 2 - Math.PI / 2,
-      );
+      c.arc(0, 0, 23, -Math.PI / 2, (1 - charging) * Math.PI * 2 - Math.PI / 2);
       c.stroke();
     }
     rect(-1.5, -1.5, 3, 3, "white");
@@ -473,9 +476,32 @@ export class Hud {
             c.stroke();
           }
         c.restore();
-        panel(x - 91 * z, y + 43 * z, 182 * z, 31 * z, gold);
+        const hint =
+          k === "body" || t.kit[k] === "empty"
+            ? ""
+            : k === "back"
+              ? t === g.carrier && g.relay
+                ? english
+                  ? "Drop core"
+                  : "击落核心"
+                : english
+                  ? "Disable pack"
+                  : "破坏背挂"
+              : k === "legs"
+                ? english
+                  ? "Slow"
+                  : "减速"
+                : english
+                  ? "Disarm"
+                  : "卸武";
+        const width = (hint ? 260 : 182) * z;
+        panel(x - width / 2, y + 43 * z, width, 31 * z, gold);
         text(
-          part + "   " + Math.ceil(ratio * 100) + "%",
+          (english ? tr(part) : part) +
+            "   " +
+            Math.ceil(ratio * 100) +
+            "%" +
+            (hint ? "  /  " + hint : ""),
           x,
           y + 64 * z,
           14,
@@ -634,6 +660,24 @@ export class Hud {
         rect(x - 132 * z, 112 * z, 264 * z * value, 4 * z, gold);
         if (this.until > now) text(this.notice, x, 150 * z, 15, gold);
       } else if (this.until > now) text(this.notice, x, ly, 19, gold);
+      else if (g.relay && g.carrier && !g.reset)
+        text(
+          g.carrier.team
+            ? english
+              ? "Break the pack to drop the core"
+              : "拦截携核者 · 击断背挂可卸核"
+            : g.carrier === m
+              ? english
+                ? "Return to the blue base"
+                : "已充能 · 返回蓝色基地"
+              : english
+                ? "Cover the return route"
+                : "已充能 · 掩护队友回基地",
+          x,
+          ly,
+          16,
+          g.carrier.team ? gold : blue,
+        );
       else if (g.relay && !g.carrier && !g.reset)
         text(
           (english ? "Take core · " : "夺取核心 · ") +
@@ -668,6 +712,15 @@ export class Hud {
     for (const b of arena)
       rect(b.x - b.w / 2, b.z - b.d / 2, b.w, b.d, "#869cb1");
     for (const s of [-1, 1]) rect(-5, 35 * s - 2, 10, 4, s < 0 ? blue : red);
+    const insert = m.dead ? g.interceptPoint(m) : undefined;
+    if (insert) {
+      c.save();
+      c.translate(insert.x, insert.z);
+      c.rotate(Math.PI / 4);
+      rect(-2.8, -2.8, 5.6, 5.6, gold);
+      rect(-1.6, -1.6, 3.2, 3.2, this.deploying ? blue : dark);
+      c.restore();
+    }
     for (const b of g.bots) {
       if (
         b.dead ||
@@ -876,6 +929,35 @@ export class Hud {
       text("机甲损毁", x, y - 25 * z, 36);
       text(this.reason, x, y + 58 * z, 16, gold);
       text("重新部署　" + Math.ceil(m.dead), x, y + 22 * z, 22, gold);
+      if (insert) {
+        const left = g.interceptsLeft(m.team);
+        panel(
+          x - 198 * z,
+          y + 79 * z,
+          396 * z,
+          40 * z,
+          this.deploying ? blue : gold,
+        );
+        const key = caption(this.bindings.Space) + " / A";
+        text(
+          english
+            ? (this.deploying
+                ? "Deploying forward"
+                : "Hold " + key + " to intercept") +
+                "   ·   Team ×" +
+                left
+            : (this.deploying
+                ? "前线拦截已就绪"
+                : "按住 " + key + " 前线拦截") +
+                "   ·   全队剩余 " +
+                left +
+                " 次",
+          x,
+          y + 105 * z,
+          16,
+          this.deploying ? blue : gold,
+        );
+      }
     }
     if (tab && !(g instanceof Induction)) {
       rect(x - 320 * z, y - 213 * z, 640 * z, 426 * z, "#041220f5");

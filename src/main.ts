@@ -9,6 +9,8 @@ import {
   Pad,
   type Action,
 } from "./bindings";
+import { Intent } from "./intent";
+const intent = new Intent();
 const pad = new Pad();
 let capture: Action | undefined;
 let stick = { x: 0, z: 0 };
@@ -378,6 +380,15 @@ function guide() {
       objective().detail +
       " " +
       fields[options.field].brief +
+      (options.field === 0 && options.mode === 0
+        ? english
+          ? " Break the carrier’s pack to drop the core. When prompted, hold " +
+            key("Space") +
+            " / A to respawn on the flank."
+          : " 击断背挂能让携核者掉核。复活时若有拦截提示，按住 " +
+            key("Space") +
+            " / A 从侧翼出击。"
+        : "") +
       '</p><div class="keys">' +
       guideKeys
         .map(([k, t]) => '<div class="row"><kbd>' + k + "</kbd>" + t + "</div>")
@@ -743,6 +754,7 @@ function unlock() {
   sound.ambience();
   if (document.pointerLockElement) document.exitPointerLock();
   recorder.pending = undefined;
+  intent.clear();
   held.clear();
   pressed.clear();
 }
@@ -1264,11 +1276,14 @@ function input(): Input {
     vent: pressed.has("KeyR"),
     skill: pressed.has("KeyQ"),
   };
+  const command = intent.read(match, i, pressed);
   pressed.clear();
-  return i;
+  return command;
 }
 function processEvents() {
   for (const e of match.events) {
+    if (!e.id && ["boom", "spawn", "swap", "break"].includes(e.type))
+      intent.clear();
     if (!e.id && ((e.type === "swap" && e.gear) || e.type === "spawn"))
       view.livery(
         active(),
@@ -1336,6 +1351,7 @@ function frame(now: number) {
   if (pressed.delete("KeyX")) view.shoulder *= -1;
   view.config = options;
   hud.bindings = options.bindings;
+  hud.deploying = held.has("Space") || pad.previous.has("Space");
   view.recoil = options.recoil / 100;
   if (net.live) net.tick(dt, view.yaw, input, pressed.size > 0);
   else {

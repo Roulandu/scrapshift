@@ -43,6 +43,13 @@ export function binding(k: Bindings, code: string) {
   if (code === "ShiftRight") code = "ShiftLeft";
   return keys.find((a) => k[a] === code);
 }
+export function stickPair(x: number, y: number, look = false) {
+  const n = Math.hypot(x, y);
+  if (n <= 0.16) return [0, 0];
+  const t = Math.min(1, (n - 0.16) / 0.84);
+  const gain = (look ? t * (0.38 + 0.62 * t) : t) / n;
+  return [x * gain, y * gain];
+}
 export class Pad {
   previous = new Set<string>();
   read(dt: number, pressed: Set<string>) {
@@ -74,16 +81,15 @@ export class Pad {
     });
     this.previous = current;
 
-    const axis = (index: number) => {
-      const f = pad?.axes[index] || 0;
-      return (Math.sign(f) * Math.max(0, Math.abs(f) - 0.16)) / 0.84;
-    };
+    const axes = pad?.axes ?? [];
+    const [mx, my] = stickPair(axes[0] || 0, axes[1] || 0);
+    const [rx, ry] = stickPair(axes[2] || 0, axes[3] || 0, true);
     const gain = Math.min(dt, 0.05) * (current.has("ControlLeft") ? 1.45 : 3.2);
     return {
-      x: axis(0),
-      z: -axis(1),
-      yaw: axis(2) * gain,
-      pitch: -axis(3) * gain * 0.74,
+      x: mx,
+      z: -my,
+      yaw: rx * gain,
+      pitch: -ry * gain * 0.74,
     };
   }
 }

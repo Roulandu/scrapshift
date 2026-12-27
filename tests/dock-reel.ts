@@ -39,7 +39,9 @@ async function prepare() {
         });
         reader.readAsDataURL(e.data);
         await done;
-        await (window as any).saveChunk(String(reader.result).split(",").at(-1));
+        await (window as any).saveChunk(
+          String(reader.result).split(",").at(-1),
+        );
       });
     };
     const events: unknown[] = [];
@@ -58,7 +60,14 @@ async function prepare() {
             acc -= step;
             for (const e of g.events) {
               if (
-                ["score", "take", "swap", "boom", "counter"].includes(e.type) &&
+                [
+                  "score",
+                  "take",
+                  "intercept",
+                  "swap",
+                  "boom",
+                  "counter",
+                ].includes(e.type) &&
                 (!e.id || e.type === "score" || e.type === "take")
               )
                 events.push([+g.clock.toFixed(2), e.type, e.id, e.gear]);
@@ -72,6 +81,7 @@ async function prepare() {
           view.yaw = g.player.yaw;
           view.pitch = -0.11;
           view.draw(g, dt, 0.35);
+          hud.deploying = !!g.player.dead;
           hud.draw(g, view, false);
           c.drawImage(world, 0, 0, out.width, out.height);
           c.drawImage(hud.canvas, 0, 0);

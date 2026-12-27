@@ -176,7 +176,21 @@ export class Sound {
       schedule(src);
     }
   }
+  lastImpact = -1;
   effect(e: Effect, m: Mech) {
+    if (e.type === "damage" && e.source === 0 && e.amount) {
+      const now = this.context?.currentTime ?? 0;
+      if (now - this.lastImpact < 0.045) return;
+      this.lastImpact = now;
+      this.lowpass = 18000;
+      this.voiceLimit = 80;
+      if (e.surface === "shield") this.play(1620, 630, 0.12, 0.115);
+      else {
+        this.play(1080, 1820, 0.055, 0.12);
+        if (e.amount >= 38) this.play(242, 56, 0.14, 0.29, 0, true, 0.018);
+      }
+      return;
+    }
     if (["trail", "damage", "pellet", "info", "spawn"].includes(e.type)) return;
     this.voiceLimit = [
       "boom",
@@ -205,6 +219,10 @@ export class Sound {
     const tone = (f: number, t: number, l: number, g: number) =>
       this.play(f, t, l, g * v, pan);
     switch (e.type) {
+      case "intercept":
+        noise(2500, 160, 0.36, 0.55);
+        tone(115, 39, 0.32, 0.46);
+        break;
       case "overload":
         tone(726, 72, 0.5, 0.45);
         noise(7700, 250, 0.23, 0.36);
@@ -264,7 +282,7 @@ export class Sound {
         if (e.gear === "rail") tone(1150, 38, 0.48, 0.42);
         else tone(160, 32, 0.19, 0.46);
         noise(6700, 100, e.gear === "gat" ? 0.15 : 0.35, 0.7);
-        if (e.hit && !e.id) tone(1320, 780, 0.06, 0.12);
+
         break;
       case "boom":
       case "break":

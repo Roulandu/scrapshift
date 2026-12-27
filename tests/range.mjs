@@ -50,6 +50,7 @@ try {
   console.log("target", target);
   assert.deepEqual(target.slice(0, 2), [3, "right"]);
   assert.ok(target[2]);
+  assert.ok(target[3] > 0.95);
   if (!gpu)
     await p.screenshot({
       path: (process.env.DRIVE_RESULTS || "comparisons/") + "range-aim.jpg",
@@ -103,6 +104,16 @@ try {
   console.log(
     "Wall occlusion, fade, recovery, shoulders and ADS passed",
     camera,
+  );
+  assert.deepEqual(await action("impactCheck"), [true, true, true, true, true]);
+  assert.deepEqual(await action("intercept"), [true, 3]);
+  if (!gpu)
+    await p.screenshot({
+      path: (process.env.DRIVE_RESULTS || "comparisons/") + "intercept.jpg",
+      quality: 95,
+    });
+  console.log(
+    "Local hit hold, directional impact, immunity, shield confirmation, intercept preview passed",
   );
   assert.deepEqual(errors, []);
 } finally {

@@ -1,0 +1,238 @@
+[
+  {
+    "seed": 4203,
+    "rows": [
+      {
+        "firstLoss": 1,
+        "offers": [
+          2,
+          2
+        ],
+        "deployed": [
+          1,
+          1
+        ],
+        "unarmed": [
+          0.05,
+          0.07
+        ],
+        "carrierChanges": 5,
+        "team": 1,
+        "at": 75.37
+      },
+      {
+        "firstLoss": 1,
+        "offers": [
+          4,
+          0
+        ],
+        "deployed": [
+          3,
+          0
+        ],
+        "unarmed": [
+          0,
+          0
+        ],
+        "carrierChanges": 1,
+        "team": 1,
+        "at": 113.02
+      },
+      {
+        "firstLoss": 0,
+        "offers": [
+          8,
+          3
+        ],
+        "deployed": [
+          5,
+          0
+        ],
+        "unarmed": [
+          0.32,
+          0.02
+        ],
+        "carrierChanges": 6,
+        "team": 1,
+        "at": 189.23
+      }
+    ]
+  },
+  {
+    "seed": 4206,
+    "rows": [
+      {
+        "firstLoss": 0,
+        "offers": [
+          2,
+          3
+        ],
+        "deployed": [
+          1,
+          1
+        ],
+        "unarmed": [
+          0.7,
+          0
+        ],
+        "carrierChanges": 1,
+        "team": 0,
+        "at": 50.73
+      },
+      {
+        "firstLoss": 1,
+        "offers": [
+          2,
+          8
+        ],
+        "deployed": [
+          1,
+          3
+        ],
+        "unarmed": [
+          0.2,
+          0
+        ],
+        "carrierChanges": 10,
+        "team": 0,
+        "at": 128.67
+      },
+      {
+        "firstLoss": 0,
+        "offers": [
+          2,
+          7
+        ],
+        "deployed": [
+          1,
+          4
+        ],
+        "unarmed": [
+          0,
+          0.02
+        ],
+        "carrierChanges": 1,
+        "team": 0,
+        "at": 179.57
+      }
+    ]
+  },
+  {
+    "seed": 4207,
+    "rows": [
+      {
+        "firstLoss": 0,
+        "offers": [
+          0,
+          2
+        ],
+        "deployed": [
+          0,
+          1
+        ],
+        "unarmed": [
+          0.07,
+          0
+        ],
+        "carrierChanges": 1,
+        "team": 0,
+        "at": 48.33
+      },
+      {
+        "firstLoss": 0,
+        "offers": [
+          0,
+          1
+        ],
+        "deployed": [
+          0,
+          1
+        ],
+        "unarmed": [
+          0,
+          0.27
+        ],
+        "carrierChanges": 1,
+        "team": 0,
+        "at": 88.15
+      },
+      {
+        "firstLoss": 0,
+        "offers": [
+          0,
+          5
+        ],
+        "deployed": [
+          0,
+          4
+        ],
+        "unarmed": [
+          0,
+          0
+        ],
+        "carrierChanges": 1,
+        "team": 0,
+        "at": 127.23
+      }
+    ]
+  },
+  {
+    "seed": 4211,
+    "rows": [
+      {
+        "firstLoss": 1,
+        "offers": [
+          0,
+          2
+        ],
+        "deployed": [
+          0,
+          1
+        ],
+        "unarmed": [
+          0.48,
+          0
+        ],
+        "carrierChanges": 0,
+        "team": 0,
+        "at": 36.35
+      },
+      {
+        "firstLoss": 1,
+        "offers": [
+          0,
+          8
+        ],
+        "deployed": [
+          0,
+          3
+        ],
+        "unarmed": [
+          0.02,
+          0
+        ],
+        "carrierChanges": 0,
+        "team": 0,
+        "at": 76.63
+      },
+      {
+        "firstLoss": 0,
+        "offers": [
+          0,
+          6
+        ],
+        "deployed": [
+          0,
+          4
+        ],
+        "unarmed": [
+          0,
+          0
+        ],
+        "carrierChanges": 3,
+        "team": 0,
+        "at": 122.5
+      }
+    ]
+  }
+]

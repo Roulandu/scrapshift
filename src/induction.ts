@@ -95,7 +95,13 @@ export class Induction extends Match {
       right: aggressive && elapsed % 3 < 0.33,
     };
   }
-  override hurt(b: Mech, a: Mech, k: Slot | "body", damage: number) {
+  override hurt(
+    b: Mech,
+    a: Mech,
+    k: Slot | "body",
+    damage: number,
+    stolen = false,
+  ) {
     if (b === this.boss) {
       if (this.phase === 0 || this.phase === 3) return;
       if (this.phase === 1) {
@@ -112,6 +118,7 @@ export class Induction extends Match {
       a,
       this.phase === 4 && b === this.player ? "body" : k,
       damage,
+      stolen,
     );
   }
   override use(m: Mech, alt = false, d?: Drop | null) {

@@ -3,7 +3,14 @@ import { english, tr } from "./language";
 import { fields, rules } from "./operations";
 import { type Match, type Input, idle } from "./match";
 import { type Design } from "./workshop";
-import { Replica, encodeInput, type Lobby, type Frame, cpu } from "./protocol";
+import {
+  Replica,
+  protocolVersion,
+  encodeInput,
+  type Lobby,
+  type Frame,
+  cpu,
+} from "./protocol";
 const say = (zh: string, en: string) => (english ? en : zh);
 const button = (id: string, label: string, main = false) =>
   '<button data-net="' +
@@ -397,7 +404,7 @@ export class Online {
         s = this.hooks.settings();
       this.send({
         type: "join",
-        version: 6,
+        version: protocolVersion,
         create,
         id: this.id,
         token: resume ? this.token : "",

@@ -437,7 +437,11 @@ export class Fx {
         p(noise() * 0.7, 2 + Math.random(), noise() * 0.7),
       );
     if (e.surface !== "sea") {
-      this.burst(end, e.type === "pellet" ? 2 : solid ? 2 : 7);
+      if (e.hit && e.gear === "rail") {
+        this.get("arc", end, 0.104, 0.83);
+        this.get("wave", end, 0.17, 0.42);
+        this.burst(end, 13);
+      } else this.burst(end, e.type === "pellet" ? 2 : solid ? 2 : 7);
       const n = e.normal || p(0, 1, 0);
       const a = this.get(
         "scorch",

@@ -1,3 +1,4 @@
+import { protocolVersion } from "../src/protocol";
 import R from "@dimforge/rapier3d-compat";
 import { createServer } from "node:http";
 import { networkInterfaces } from "node:os";
@@ -35,7 +36,11 @@ async function main() {
     if (path === "/health") {
       res.setHeader("Content-Type", "application/json");
       return res.end(
-        JSON.stringify({ ok: true, protocol: 6, rooms: rooms.all.size }),
+        JSON.stringify({
+          ok: true,
+          protocol: protocolVersion,
+          rooms: rooms.all.size,
+        }),
       );
     }
     const file = path === "/" ? "index.html" : path.slice(1);

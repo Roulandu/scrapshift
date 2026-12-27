@@ -1,3 +1,4 @@
+const results = process.env.DRIVE_RESULTS || "comparisons/rally/";
 import { chromium, trigger } from "./headless.mjs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
@@ -25,7 +26,7 @@ page.setDefaultTimeout(16000);
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const snap = (name) =>
-  page.screenshot({ path: "comparisons/drive/" + name + ".jpg", quality: 93 });
+  page.screenshot({ path: results + name + ".jpg", quality: 93 });
 await page.addInitScript(() => {
   const text = CanvasRenderingContext2D.prototype.fillText;
   window.phase = 0;
@@ -154,10 +155,7 @@ try {
     rec.stop();
     return ready;
   });
-  writeFileSync(
-    "comparisons/drive/first-sortie.webm",
-    Buffer.from(data, "base64"),
-  );
+  writeFileSync(results + "first-sortie.webm", Buffer.from(data, "base64"));
   await snap("win");
   console.log(await page.locator("#overlay").innerText());
   await click("garage");

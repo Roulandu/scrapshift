@@ -1,0 +1,21 @@
+{
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "quality": "high",
+  "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 (0x00002484) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "api": "BJS - [22:40:07]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation",
+  "seconds": 60.024300000000004,
+  "frames": 5171,
+  "averageFPS": 86.15,
+  "low1pct": 27.4,
+  "msAverage": 11.61,
+  "msMedian": 13.8,
+  "ms95": 20.8,
+  "ms99": 27.8,
+  "framesOver33ms": 28,
+  "rounds": 0,
+  "errors": [],
+  "external": []
+}

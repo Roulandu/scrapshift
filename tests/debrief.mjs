@@ -1,3 +1,4 @@
+const results = process.env.DRIVE_RESULTS || "comparisons/rally/";
 import { chromium } from "./headless.mjs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
@@ -65,7 +66,7 @@ try {
     JSON.stringify(counters),
   );
   assert.ok(!(await p.evaluate(() => window.overlap)));
-  await p.screenshot({ path: "comparisons/drive/debrief.jpg", quality: 94 });
+  await p.screenshot({ path: results + "debrief.jpg", quality: 94 });
   const file = p.waitForEvent("download");
   await click("telemetry");
   const data = JSON.parse(readFileSync(await (await file).path(), "utf8"));

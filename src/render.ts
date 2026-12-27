@@ -361,10 +361,13 @@ export class View {
     if (e.type === "step" && !e.id) this.footShock = 0.042;
     const rig = this.rigs[e.id];
     if (e.type === "hit") {
-      rig.hit = 1;
-      if (rig.bubble.isEnabled()) rig.shieldHit = 1;
+      rig.hit = Math.min(1, rig.hit + Math.min(1, (e.amount ?? 16) / 38));
+      if (e.dir) rig.impact(e.dir, e.amount ?? 15);
+      if (e.surface === "shield") rig.shieldHit = 1;
     }
     if (e.type === "swap" || e.type === "break") {
+      if (e.hand === "left" || e.hand === "right")
+        rig.hold[e.hand === "left" ? 1 : 0] = 0;
       rig.lock = 0.39;
       rig.pending = e.hand || "";
     }
@@ -382,6 +385,9 @@ export class View {
       if (e.gear === "blade" && e.hit) rig.slashStop = 0.093;
       rig.strike(e.hand === "left" ? 1 : 0, stroke);
       if (!e.id) {
+        if (e.hit && e.surface === "armor")
+          rig.hold[e.hand === "left" ? 1 : 0] =
+            e.gear === "rail" ? 0.042 : e.gear === "shot" ? 0.028 : 0;
         this.spring = stiffness;
         this.lensKick = Math.min(
           0.039,
@@ -395,9 +401,39 @@ export class View {
         this.spread = Math.min(17, this.spread + stroke * 13);
       }
     }
-    if (!e.id && (e.type === "hit" || e.type === "ram" || e.type === "dash"))
-      this.shake = 0.13;
+    if (!e.id && e.type === "hit") {
+      this.shake = Math.max(
+        this.shake,
+        Math.min(0.125, 0.014 + (e.amount ?? 10) * 0.00175),
+      );
+      if (e.dir)
+        this.rollImpulse = clamp(
+          this.rollImpulse +
+            (e.dir.x * Math.cos(this.yaw) - e.dir.z * Math.sin(this.yaw)) *
+              Math.min(0.031, (e.amount ?? 10) * 0.0008),
+          -0.055,
+          0.055,
+        );
+    }
+    if (!e.id && (e.type === "ram" || e.type === "dash")) this.shake = 0.095;
+    if (e.type === "spawn") {
+      rig.hold.fill(0);
+      rig.recoil.fill(0);
+      rig.speedV.fill(0);
+      rig.travel.fill(0);
+      rig.impactRoll = rig.impactPitch = rig.hit = rig.slashStop = 0;
+    }
     if (!e.id && e.type === "spawn") {
+      this.kick =
+        this.kickV =
+        this.side =
+        this.spread =
+        this.lensKick =
+        this.rollImpulse =
+        this.dashLens =
+        this.shake =
+        this.footShock =
+          0;
       this.yaw = 0;
       this.pitch = -0.052;
     }
@@ -436,6 +472,8 @@ export class View {
         r.shieldHit =
           0;
       r.old = p();
+      r.hold.fill(0);
+      r.impactRoll = r.impactPitch = r.slashStop = 0;
       r.spin.fill(0);
       r.recoil.fill(0);
       r.travel.fill(0);
@@ -561,7 +599,29 @@ export class View {
           );
       }
       const fade = clamp((this.boom - 0.24) * 3.5, 0, 1);
-      for (const mesh of this.rigs[0].parts) mesh.visibility = fade;
+      // Clear the sightline without moving either the reticle ray or the weapon socket.
+      const pilot = this.rigs[0];
+      const right = pilot.node("right"),
+        left = pilot.node("left");
+      const opacity =
+        1 -
+        0.94 *
+          smooth *
+          clamp(
+            (0.96 - this.boom) * 3.2 + 1 - Math.abs(this.sideBlend) * 1.65,
+            0,
+            1,
+          );
+      for (const mesh of pilot.parts) {
+        const shoulder =
+          mesh === right ||
+          mesh.parent === right ||
+          mesh === left ||
+          mesh.parent === left
+            ? opacity
+            : 1;
+        mesh.visibility = fade * shoulder;
+      }
       for (const [id, item] of this.loot)
         if (!g.drops.some((d) => d.id === id)) {
           item.dispose();

@@ -1,0 +1,210 @@
+=== rc-unit ===
+> scrapshift@6.0.0-preview.2 test
+> tsx tests/rally-checks.ts && tsx tests/induction.ts && tsx tests/drive.ts && tsx tests/simulation.ts && tsx tests/operations.ts && tsx tests/geometry.ts && tsx tests/workshop.ts && tsx tests/replica.ts
+
+Synchronized refit, safe mirrored intercepts, drop lockout, armor, action queue, pickup identity and stick response passed
+[ 0, 1, 2, 3, 4, 5 ] 0 4.699999999999989 { x: 0.3307946312692575, y: 0, z: -30.7312191570724 } 0 [
+  {
+    type: 'counter',
+    pos: { x: 0.9228635348864215, y: 2.5, z: -23.09079166961145 },
+    id: 0,
+    text: '夺械反杀 · 电磁炮',
+    gear: 'rail',
+    hand: 'right',
+    victim: 3
+  }
+]
+[ 0, 1, 2, 3, 4, 5 ] 0 4.699999999999989 { x: 0.3307946312692575, y: 0, z: -30.7312191570724 } 0 [
+  {
+    type: 'counter',
+    pos: { x: 0.9228635348864215, y: 2.5, z: -23.09079166961145 },
+    id: 0,
+    text: '夺械反杀 · 电磁炮',
+    gear: 'rail',
+    hand: 'right',
+    victim: 3
+  }
+]
+Core and salvage contests: closest wins, ties replay and both seats can win
+Drive ramps, braking, classic response and buffered jump passed
+Priming, relay requirements, interception and starter equipment passed
+Edge grace, expired input, three mass bands, dash cost and reticle vs core selection passed
+Salvage, overtime, missiles, cover and independent random streams OK
+idle [ 0, 3 ] 124 [
+  [ 0, 0, 0 ],
+  [ 8, 0, 4 ],
+  [ 1, 0, 6 ],
+  [ 3, 2, 3 ],
+  [ 14, 1, 2 ],
+  [ 5, 0, 3 ]
+]
+auto [ 3, 1 ] 185 [
+  [ 6, 1, 2 ],
+  [ 22, 0, 1 ],
+  [ 9, 2, 9 ],
+  [ 9, 0, 7 ],
+  [ 13, 1, 4 ],
+  [ 8, 0, 11 ]
+]
+idle [ 0, 3 ] 112 [
+  [ 0, 0, 0 ],
+  [ 4, 0, 3 ],
+  [ 5, 0, 10 ],
+  [ 6, 2, 3 ],
+  [ 11, 1, 1 ],
+  [ 4, 0, 5 ]
+]
+auto [ 0, 3 ] 127 [
+  [ 6, 0, 3 ],
+  [ 8, 0, 3 ],
+  [ 8, 0, 4 ],
+  [ 5, 1, 1 ],
+  [ 10, 2, 3 ],
+  [ 8, 0, 9 ]
+]
+idle [ 0, 3 ] 147 [
+  [ 0, 0, 0 ],
+  [ 7, 0, 0 ],
+  [ 4, 0, 9 ],
+  [ 4, 1, 2 ],
+  [ 16, 1, 6 ],
+  [ 4, 1, 11 ]
+]
+auto [ 2, 3 ] 219 [
+  [ 11, 1, 8 ],
+  [ 19, 1, 2 ],
+  [ 8, 0, 9 ],
+  [ 8, 0, 8 ],
+  [ 26, 0, 7 ],
+  [ 8, 3, 9 ]
+]
+0 能源争夺 2/3 288 s 1 boss 220 kills 11,31,19,10,18,18
+0 钢铁歼灭 18/16 74 s 0 boss 0 kills 7,9,2,1,5,10
+0 移动阵线 60/20 116 s 0 boss 220 kills 8,16,4,4,9,6
+0 赏金回收 10/7 34 s 0 boss 220 kills 2,6,2,3,0,4
+0 巨像围猎 0/1 210 s 1 boss 313 kills 2,11,12,42,11,13
+1 能源争夺 3/0 37 s 0 boss 220 kills 1,5,4,1,1,1
+1 钢铁歼灭 17/18 63 s 1 boss 0 kills 5,11,1,7,7,4
+1 移动阵线 60/33 137 s 0 boss 220 kills 6,15,13,5,11,10
+1 赏金回收 10/9 41 s 0 boss 0 kills 5,4,3,4,5,1
+1 巨像围猎 1/0 80 s 0 boss 0 kills 1,7,6,20,4,2
+2 能源争夺 3/0 94 s 0 boss 220 kills 7,15,3,5,4,7
+2 钢铁歼灭 18/16 70 s 0 boss 220 kills 6,10,2,1,9,6
+2 移动阵线 60/19 117 s 0 boss 220 kills 10,13,7,7,6,7
+2 赏金回收 8/10 39 s 1 boss 0 kills 3,6,2,4,3,3
+2 巨像围猎 1/0 69 s 0 boss 0 kills 2,4,6,11,6,6
+3 能源争夺 3/2 66 s 0 boss 220 kills 4,6,3,2,5,2
+3 钢铁歼灭 17/18 67 s 1 boss 220 kills 7,5,5,2,6,10
+3 移动阵线 60/34 134 s 0 boss 0 kills 12,15,8,6,13,6
+3 赏金回收 6/10 34 s 1 boss 135 kills 1,3,4,1,6,3
+3 巨像围猎 1/0 67 s 0 boss 0 kills 2,3,5,17,4,0
+Launch, thermal vent, charge, denial, expiration, contest, rotation and timeout checks passed
+M-07 LOD 0 146324 base triangles excluding decals and particles
+M-07 LOD 1 45126 base triangles excluding decals and particles
+100 compatible loadouts deployed and respawned
+Enemy module capture, player loss, AI salvage, repeat capture without duplicate credit passed
+Shell geometry, paints, serial transfer, validation and legacy migration checks passed
+Network loadout: own recovery earns nothing, enemy capture credited once
+4 maps x 6 seats: perspective, score, sectors, pilot, salvage, input, interpolation and stale frames passed
+Dock priming, charge, carrier and dedicated core key replicated on both teams
+
+=== net-final ===
+Standalone server, health, game HTML and JS bundle passed
+Protocols 5 and 6 explicitly rejected
+Six automated WS seats, reciprocal damage and synchronized disarm 2.55 136 175.48
+Drop-in, AI takeover, room isolation, co-op capacity and host permissions OK
+No input: AI began moving the idle pilot at 0.7
+Resuming control stopped the autopilot 0.95
+Reconnect recovered seat 3, expired token rejected after 18046 ms
+created [local] 127.0.0.1:5189
+pointer [ 'world', 'world' ]
+both firing 66.7999999999999 66.5999999999999
+active 2.15 [
+  [ 0, 0, -23.698 ],
+  [ 4.836, 0, -24.686 ],
+  [ -4.661, 0, -21.085 ],
+  [ 0, 0, 23.698 ],
+  [ -4.836, 0, 24.686 ],
+  [ 5.004, 0, 21.441 ]
+] [
+  0, 3, 0, 3, 0, 3, 0, 3,
+  0, 3, 0, 3, 0, 3, 0, 3,
+  0, 3, 0, 3, 0, 3, 0, 3,
+  0
+]
+seat retained after reload
+new host 3 AI reclaimed seat 0 [ -8.946, 0, -18.841 ]
+Independent browsers: link, seats, map sync, input, AI, reconnect, succession OK
+
+=== input-final ===
+Synthetic standard pad dash, fire, disconnect, keyboard jump and offline export passed 4 20 [
+  10.5, 22.5, 10.6,
+  18.2,  9.6,  7.9,
+   9.6, 15.7
+]
+
+=== controls-final ===
+BJS - [22:38:53]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation low 1103
+quality 1 width 1600
+quality 2 width 1600
+All presets, garage modules, ADS x2, firing, pause/resume, blur, IndexedDB and offline requests checked
+errors []
+
+=== debrief-final ===
+Clash result, death reasons, local JSON, restart, audio budget and cleanup [ 16, 18 ] 1 { active: 8, max: 72, played: 1255 }
+
+=== range-f ===
+target [ 3, 'right', 'M07/cowl/3/1/1', 1 ]
+detached [ 'empty', true, true, true, true ]
+airborne [ 2.677800416946411, true ]
+salvaged [ 'rail', 'M07/rail/0/1/0', true, true, true ]
+WebGPU, heat enabled, frames refracted, heat after release [ false, true, 4, false ]
+20 reset cycles released unused painted meshes and retained active arms
+Wall occlusion, fade, recovery, shoulders and ADS passed {
+  near: [ 0.08409755077294612, -13.720245724884299, 0 ],
+  releasing: 0.1432642174396128,
+  right: 2.03,
+  left: -2.0262977592198483,
+  wide: 1.0700016708052684,
+  aim: 0.6366500027761387,
+  boom: 1,
+  visible: 1
+}
+Local hit hold, directional impact, immunity, shield confirmation, intercept preview passed
+
+=== sortie-f ===
+phase 1
+phase 2
+phase 3
+phase 4
+phase 5
+phase 6
+01 / EMERGENCY START
+撤离成功
+
+R-13 已击毁。回到机库，在仓库中查看回收的电磁炮。
+
+行动用时
+15 s
+拆卸 / 夺械反杀
+2 / 1
+带战利品回工坊
+导出本局数据
+返回主菜单
+Recovered 电磁炮　#0001
+R-13 · 紧急启动
+右臂
+左臂
+
+=== page-final ===
+100 [ 29, 12 ] { worse: 6, save: 23, same: 6, reverse: 5, long: 1 }
+150 [ 30, 28 ] { worse: 23, save: 25, same: 5, reverse: 13, long: 2 }
+200 [ 53, 21 ] { worse: 17, save: 49, same: 4, reverse: 13, long: 3 }
+350 [ 83, 49 ] { worse: 40, save: 74, same: 9, reverse: 26, long: 5 }
+Range pairs, filtered replays, 90s video, tutorial, offline links and mobile width passed
+
+=== form-f ===
+Filtered round distribution, seed details and timed replay passed
+Video playback passed [ 1280, 720 ]
+Video playback passed [ 1440, 810 ]
+Synthetic forms only. Offline export, duplicate, invalid and returning-player filters passed

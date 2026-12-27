@@ -39,6 +39,7 @@ for (const map of [0, 1, 2, 3]) {
     })),
   };
   g.score = [13, 37];
+  g.usedIntercept = [0, 2];
   g.winner = 1;
   g.carrier = g.bots[4];
   g.sector = 1;
@@ -65,6 +66,7 @@ for (const map of [0, 1, 2, 3]) {
       distance(game.player.pos, p(s * b.pos.x, 0, s * b.pos.z)) < 0.001,
     );
     assert.equal(game.score[0], flip ? 37 : 13);
+    assert.deepEqual(game.usedIntercept, flip ? [2, 0] : [0, 2]);
     assert.equal(game.winner, flip ? 0 : 1);
     assert.equal(game.occupation, flip ? 1 : 0);
     assert.equal(game.carrier!.id, r.remap(4));

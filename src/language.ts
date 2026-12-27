@@ -298,6 +298,7 @@ const catalog: Record<string, string> = {
   夺取了能源核心: "took the core",
   的: "lost ",
   被击落: "",
+  "背挂断裂 · 核心脱落": "Mount severed · core dropped",
   能源核心已掉落: "Core dropped",
   被熔流击毁: "hit a thermal vent",
   击毁了: "destroyed",

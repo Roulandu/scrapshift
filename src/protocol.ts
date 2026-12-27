@@ -98,6 +98,7 @@ export function snapshot(g: Match, round: number) {
     ot: g.ot,
     winner: g.winner,
     score: g.score,
+    usedIntercept: [...g.usedIntercept],
     core: pos(g.core),
     carrier: g.carrier?.id ?? -1,
     reset: num(g.reset),
@@ -209,6 +210,7 @@ export class Replica {
     g.ot = f.ot;
     g.winner = team(f.winner);
     g.score = [f.score[team(0)], f.score[team(1)]];
+    g.usedIntercept = [f.usedIntercept[team(0)], f.usedIntercept[team(1)]];
     g.reset = f.reset;
     g.unlock = f.unlock;
     g.attune = f.attune;
@@ -302,3 +304,5 @@ export class Replica {
     }
   }
 }
+
+export const protocolVersion = 7;

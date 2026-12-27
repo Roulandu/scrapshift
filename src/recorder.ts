@@ -19,11 +19,14 @@ export class Recorder {
     shots: 0,
     hits: 0,
     damage: 0,
+    stolenDamage: 0,
     breaks: 0,
     lost: 0,
     swaps: 0,
     stolen: 0,
     counters: 0,
+    intercepts: 0,
+    forcedDrops: 0,
     firstHit: 0,
     firstBreak: 0,
   };
@@ -50,6 +53,9 @@ export class Recorder {
   }
   log(e: Effect, t: number) {
     const a = this.stats;
+    if (e.type === "intercept" && !e.id) a.intercepts++;
+    if (e.type === "take" && e.part === "back" && e.source === 0)
+      a.forcedDrops++;
     if (e.type === "boom") {
       if (e.id === 0) a.deaths++;
       else if (e.source === 0) a.kills++;
@@ -58,6 +64,7 @@ export class Recorder {
     if (e.type === "damage" && e.source === 0) {
       a.hits++;
       a.damage += e.amount || 0;
+      if (e.stolen) a.stolenDamage += e.amount || 0;
       a.firstHit ||= t;
     }
     if (e.type === "break" && e.source === 0) {
@@ -72,9 +79,16 @@ export class Recorder {
     if (e.type === "counter" && !e.id) a.counters++;
     if (
       (e.id === 0 || e.source === 0) &&
-      ["boom", "swap", "break", "counter", "take", "score", "spawn"].includes(
-        e.type,
-      ) &&
+      [
+        "boom",
+        "swap",
+        "break",
+        "counter",
+        "take",
+        "intercept",
+        "score",
+        "spawn",
+      ].includes(e.type) &&
       this.events.length < 2048
     )
       this.events.push({
@@ -82,7 +96,7 @@ export class Recorder {
         type: e.type,
         source: e.source,
         gear: e.gear,
-        part: e.hand,
+        part: e.hand ?? e.part,
         reason: e.type === "boom" ? e.text : undefined,
       });
   }

@@ -1,0 +1,12009 @@
+{
+  "summary": {
+    "n": 200,
+    "blue": 102,
+    "unfinished": 0,
+    "sweeps": 21,
+    "deciders": 118,
+    "short": 24,
+    "long": 3,
+    "firstWins": 123,
+    "twoDown": 75,
+    "rallies": 54,
+    "hit": 5.28,
+    "take": 19.47,
+    "score": 42.17,
+    "duration": 234.36,
+    "inserts": 1741,
+    "forced": 743,
+    "deaths": 18006,
+    "spawnKills": 1460,
+    "steals": 3000,
+    "stolen": 4193,
+    "counters": 230
+  },
+  "rows": [
+    {
+      "seed": 10000,
+      "inserts": 6,
+      "forced": 0,
+      "winner": 0,
+      "points": [
+        3,
+        0
+      ],
+      "goals": [
+        0,
+        0,
+        0
+      ],
+      "times": [
+        39.87,
+        99.35,
+        137.65
+      ],
+      "hit": 5.3,
+      "take": 19.9,
+      "duration": 137.65,
+      "dead": [
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0
+      ],
+      "run": [
+        9.38,
+        9.55,
+        7.58
+      ],
+      "gap": 3,
+      "passes": 17,
+      "steals": 6,
+      "upsets": 2,
+      "stolen": 12,
+      "counters": 0,
+      "deaths": 54,
+      "spawnKills": 1
+    },
+    {
+      "seed": 10001,
+      "inserts": 8,
+      "forced": 6,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "times": [
+        75.53,
+        186,
+        241.92,
+        281.8,
+        319.93
+      ],
+      "hit": 5.25,
+      "take": 19.43,
+      "duration": 319.93,
+      "dead": [
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.72,
+        10.72,
+        7.33,
+        7.18,
+        7.37
+      ],
+      "gap": 2,
+      "passes": 39,
+      "steals": 20,
+      "upsets": 8,
+      "stolen": 25,
+      "counters": 1,
+      "deaths": 120,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10002,
+      "inserts": 8,
+      "forced": 6,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        64.02,
+        112.08,
+        150.88,
+        254.13
+      ],
+      "hit": 5.38,
+      "take": 19.17,
+      "duration": 254.13,
+      "dead": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.87,
+        8.82,
+        7.15,
+        7.22
+      ],
+      "gap": 2,
+      "passes": 27,
+      "steals": 20,
+      "upsets": 6,
+      "stolen": 16,
+      "counters": 0,
+      "deaths": 99,
+      "spawnKills": 12
+    },
+    {
+      "seed": 10003,
+      "inserts": 7,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        0,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        1
+      ],
+      "times": [
+        47.5,
+        111.08,
+        151.72
+      ],
+      "hit": 5.22,
+      "take": 19.37,
+      "duration": 151.72,
+      "dead": [
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        1
+      ],
+      "entries": [
+        0,
+        0,
+        1
+      ],
+      "run": [
+        9.05,
+        8.25,
+        8.83
+      ],
+      "gap": 3,
+      "passes": 19,
+      "steals": 12,
+      "upsets": 4,
+      "stolen": 17,
+      "counters": 0,
+      "deaths": 57,
+      "spawnKills": 2
+    },
+    {
+      "seed": 10004,
+      "inserts": 12,
+      "forced": 8,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        62.08,
+        163.6,
+        231.57,
+        310.28
+      ],
+      "hit": 5.18,
+      "take": 19.53,
+      "duration": 310.28,
+      "dead": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.08,
+        7.13,
+        7.17,
+        7.97
+      ],
+      "gap": 2,
+      "passes": 45,
+      "steals": 32,
+      "upsets": 10,
+      "stolen": 35,
+      "counters": 1,
+      "deaths": 120,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10005,
+      "inserts": 6,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        55.63,
+        113.9,
+        168.22,
+        206.1
+      ],
+      "hit": 5.23,
+      "take": 19.28,
+      "duration": 206.1,
+      "dead": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.12,
+        7.42,
+        7.22,
+        7.18
+      ],
+      "gap": 2,
+      "passes": 24,
+      "steals": 17,
+      "upsets": 2,
+      "stolen": 19,
+      "counters": 0,
+      "deaths": 81,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10006,
+      "inserts": 9,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        55.73,
+        94.57,
+        149.15,
+        220.67,
+        258.12
+      ],
+      "hit": 5.25,
+      "take": 20.6,
+      "duration": 258.12,
+      "dead": [
+        1,
+        2,
+        1,
+        2,
+        0
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.45,
+        10.35,
+        9.23,
+        7.83,
+        7.68
+      ],
+      "gap": 1,
+      "passes": 28,
+      "steals": 16,
+      "upsets": 3,
+      "stolen": 15,
+      "counters": 0,
+      "deaths": 100,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10007,
+      "inserts": 7,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        60.77,
+        114.85,
+        169.95,
+        211.38,
+        250.98
+      ],
+      "hit": 5.28,
+      "take": 18.98,
+      "duration": 250.98,
+      "dead": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "run": [
+        9.07,
+        7.08,
+        8.07,
+        8.45,
+        7.67
+      ],
+      "gap": 1,
+      "passes": 25,
+      "steals": 14,
+      "upsets": 4,
+      "stolen": 23,
+      "counters": 0,
+      "deaths": 96,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10008,
+      "inserts": 7,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        38,
+        75.37,
+        112.62,
+        193.13
+      ],
+      "hit": 5.18,
+      "take": 19.25,
+      "duration": 193.13,
+      "dead": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "missing": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        8.57,
+        8.2,
+        7.85,
+        10.12
+      ],
+      "gap": 2,
+      "passes": 23,
+      "steals": 13,
+      "upsets": 6,
+      "stolen": 17,
+      "counters": 1,
+      "deaths": 78,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10009,
+      "inserts": 9,
+      "forced": 6,
+      "winner": 1,
+      "points": [
+        0,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        1
+      ],
+      "times": [
+        103.83,
+        180.95,
+        220.15
+      ],
+      "hit": 5.3,
+      "take": 19.85,
+      "duration": 220.15,
+      "dead": [
+        1,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.08,
+        7.7,
+        8.18
+      ],
+      "gap": 3,
+      "passes": 29,
+      "steals": 21,
+      "upsets": 5,
+      "stolen": 23,
+      "counters": 1,
+      "deaths": 85,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10010,
+      "inserts": 6,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        42.8,
+        81.32,
+        161.32,
+        199.15,
+        277.1
+      ],
+      "hit": 5.33,
+      "take": 19.83,
+      "duration": 277.1,
+      "dead": [
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9,
+        8.8,
+        8.35,
+        8.88,
+        8.53
+      ],
+      "gap": 1,
+      "passes": 31,
+      "steals": 20,
+      "upsets": 0,
+      "stolen": 24,
+      "counters": 1,
+      "deaths": 107,
+      "spawnKills": 12
+    },
+    {
+      "seed": 10011,
+      "inserts": 8,
+      "forced": 4,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        36.73,
+        94.7,
+        162.58,
+        206.7,
+        248.22
+      ],
+      "hit": 5.18,
+      "take": 19.47,
+      "duration": 248.22,
+      "dead": [
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.08,
+        9.78,
+        7.37,
+        8.72,
+        9.4
+      ],
+      "gap": 1,
+      "passes": 32,
+      "steals": 15,
+      "upsets": 6,
+      "stolen": 30,
+      "counters": 2,
+      "deaths": 101,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10012,
+      "inserts": 8,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        58.35,
+        108.55,
+        163.27,
+        200.87,
+        239.07
+      ],
+      "hit": 5.35,
+      "take": 19.93,
+      "duration": 239.07,
+      "dead": [
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        9.28,
+        7.88,
+        7.25,
+        8.38,
+        8.12
+      ],
+      "gap": 1,
+      "passes": 21,
+      "steals": 10,
+      "upsets": 1,
+      "stolen": 25,
+      "counters": 0,
+      "deaths": 95,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10013,
+      "inserts": 6,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        37.73,
+        79.13,
+        118.02,
+        181.73,
+        255.9
+      ],
+      "hit": 5.35,
+      "take": 20.32,
+      "duration": 255.9,
+      "dead": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.85,
+        8.82,
+        7.67,
+        7.73,
+        8.58
+      ],
+      "gap": 1,
+      "passes": 23,
+      "steals": 14,
+      "upsets": 4,
+      "stolen": 25,
+      "counters": 1,
+      "deaths": 92,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10014,
+      "inserts": 11,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        36.93,
+        80.02,
+        118.63,
+        221.8,
+        269.2
+      ],
+      "hit": 5.38,
+      "take": 19.4,
+      "duration": 269.2,
+      "dead": [
+        0,
+        2,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.28,
+        8.15,
+        7.92,
+        11.1,
+        9.12
+      ],
+      "gap": 2,
+      "passes": 29,
+      "steals": 18,
+      "upsets": 8,
+      "stolen": 20,
+      "counters": 4,
+      "deaths": 103,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10015,
+      "inserts": 7,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        37,
+        103.67,
+        149.62,
+        200.92
+      ],
+      "hit": 5.32,
+      "take": 18.65,
+      "duration": 200.92,
+      "dead": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.27,
+        8.87,
+        8.62,
+        9.57
+      ],
+      "gap": 2,
+      "passes": 25,
+      "steals": 19,
+      "upsets": 7,
+      "stolen": 17,
+      "counters": 1,
+      "deaths": 76,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10016,
+      "inserts": 7,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        37.53,
+        91.65,
+        163.22,
+        203.95
+      ],
+      "hit": 5.22,
+      "take": 20.12,
+      "duration": 203.95,
+      "dead": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        7.98,
+        8.22,
+        7.52,
+        8.77
+      ],
+      "gap": 2,
+      "passes": 20,
+      "steals": 13,
+      "upsets": 6,
+      "stolen": 18,
+      "counters": 1,
+      "deaths": 70,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10017,
+      "inserts": 9,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        49.42,
+        89.35,
+        150.92,
+        200.52
+      ],
+      "hit": 5.28,
+      "take": 19.73,
+      "duration": 200.52,
+      "dead": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.42,
+        7.67,
+        9.05,
+        8.05
+      ],
+      "gap": 2,
+      "passes": 21,
+      "steals": 15,
+      "upsets": 3,
+      "stolen": 19,
+      "counters": 0,
+      "deaths": 75,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10018,
+      "inserts": 11,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        34.77,
+        74.97,
+        115.58,
+        189.57,
+        243.5
+      ],
+      "hit": 5.15,
+      "take": 18.63,
+      "duration": 243.5,
+      "dead": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        7.45,
+        7.43,
+        7.63,
+        9.32,
+        7.47
+      ],
+      "gap": 2,
+      "passes": 23,
+      "steals": 15,
+      "upsets": 5,
+      "stolen": 25,
+      "counters": 1,
+      "deaths": 91,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10019,
+      "inserts": 9,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        54.87,
+        108.82,
+        166.67,
+        209.77,
+        246.33
+      ],
+      "hit": 5.33,
+      "take": 19.05,
+      "duration": 246.33,
+      "dead": [
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "run": [
+        7.7,
+        10.32,
+        7.13,
+        7.27,
+        8.08
+      ],
+      "gap": 1,
+      "passes": 24,
+      "steals": 17,
+      "upsets": 3,
+      "stolen": 26,
+      "counters": 3,
+      "deaths": 91,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10020,
+      "inserts": 10,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        37.7,
+        132.93,
+        209.55,
+        261.83,
+        320.78
+      ],
+      "hit": 5.15,
+      "take": 18.98,
+      "duration": 320.78,
+      "dead": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        8.25,
+        8.75,
+        8.05,
+        8.73,
+        8.57
+      ],
+      "gap": 1,
+      "passes": 47,
+      "steals": 35,
+      "upsets": 8,
+      "stolen": 30,
+      "counters": 1,
+      "deaths": 126,
+      "spawnKills": 12
+    },
+    {
+      "seed": 10021,
+      "inserts": 9,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        50.4,
+        97.9,
+        135.6,
+        195.58
+      ],
+      "hit": 5.23,
+      "take": 19.53,
+      "duration": 195.58,
+      "dead": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.72,
+        7.47,
+        7.43,
+        9.35
+      ],
+      "gap": 2,
+      "passes": 17,
+      "steals": 9,
+      "upsets": 2,
+      "stolen": 24,
+      "counters": 0,
+      "deaths": 74,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10022,
+      "inserts": 10,
+      "forced": 7,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        60.43,
+        99.22,
+        151.32,
+        233.65,
+        286.6
+      ],
+      "hit": 5.38,
+      "take": 19.52,
+      "duration": 286.6,
+      "dead": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.68,
+        8.02,
+        8.02,
+        7.78,
+        10.6
+      ],
+      "gap": 1,
+      "passes": 32,
+      "steals": 22,
+      "upsets": 6,
+      "stolen": 28,
+      "counters": 1,
+      "deaths": 106,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10023,
+      "inserts": 11,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        46.15,
+        113.78,
+        189.27,
+        248.17,
+        286.63
+      ],
+      "hit": 5.32,
+      "take": 19.65,
+      "duration": 286.63,
+      "dead": [
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        7.37,
+        8.82,
+        8.75,
+        9.42,
+        7.63
+      ],
+      "gap": 1,
+      "passes": 34,
+      "steals": 20,
+      "upsets": 5,
+      "stolen": 30,
+      "counters": 2,
+      "deaths": 111,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10024,
+      "inserts": 6,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        56.95,
+        120.77,
+        159.47,
+        201.87,
+        261.82
+      ],
+      "hit": 5.32,
+      "take": 20.55,
+      "duration": 261.82,
+      "dead": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.85,
+        7.82,
+        9.58,
+        8.28,
+        9.25
+      ],
+      "gap": 1,
+      "passes": 23,
+      "steals": 15,
+      "upsets": 3,
+      "stolen": 28,
+      "counters": 4,
+      "deaths": 98,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10025,
+      "inserts": 12,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "times": [
+        36.97,
+        74.17,
+        151.37,
+        207.37,
+        276.77
+      ],
+      "hit": 5.32,
+      "take": 19.5,
+      "duration": 276.77,
+      "dead": [
+        0,
+        3,
+        2,
+        0,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.23,
+        8.92,
+        7.68,
+        7.22,
+        8.17
+      ],
+      "gap": 2,
+      "passes": 28,
+      "steals": 19,
+      "upsets": 8,
+      "stolen": 16,
+      "counters": 2,
+      "deaths": 106,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10026,
+      "inserts": 11,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        67.6,
+        110.18,
+        149.77,
+        208.52
+      ],
+      "hit": 5.1,
+      "take": 19.27,
+      "duration": 208.52,
+      "dead": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        9.32,
+        10.2,
+        7.72,
+        8.65
+      ],
+      "gap": 2,
+      "passes": 20,
+      "steals": 12,
+      "upsets": 3,
+      "stolen": 25,
+      "counters": 1,
+      "deaths": 80,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10027,
+      "inserts": 8,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        35.42,
+        90.42,
+        158.53,
+        196.27,
+        236.8
+      ],
+      "hit": 5.12,
+      "take": 19.37,
+      "duration": 236.8,
+      "dead": [
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.55,
+        7.32,
+        9.4,
+        7.68,
+        8.68
+      ],
+      "gap": 1,
+      "passes": 15,
+      "steals": 8,
+      "upsets": 3,
+      "stolen": 25,
+      "counters": 3,
+      "deaths": 85,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10028,
+      "inserts": 6,
+      "forced": 8,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        40.2,
+        109.57,
+        165.48,
+        218.4,
+        259.07
+      ],
+      "hit": 5.28,
+      "take": 20.4,
+      "duration": 259.07,
+      "dead": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "run": [
+        8.78,
+        8.93,
+        7.4,
+        11.72,
+        8.35
+      ],
+      "gap": 1,
+      "passes": 23,
+      "steals": 17,
+      "upsets": 7,
+      "stolen": 12,
+      "counters": 0,
+      "deaths": 96,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10029,
+      "inserts": 10,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        42.07,
+        80.98,
+        140.4,
+        197.88
+      ],
+      "hit": 5.37,
+      "take": 19.73,
+      "duration": 197.88,
+      "dead": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "run": [
+        9.25,
+        6.78,
+        7.33,
+        8.52
+      ],
+      "gap": 2,
+      "passes": 18,
+      "steals": 10,
+      "upsets": 4,
+      "stolen": 19,
+      "counters": 0,
+      "deaths": 77,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10030,
+      "inserts": 9,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        0
+      ],
+      "goals": [
+        0,
+        0,
+        0
+      ],
+      "times": [
+        38.08,
+        75.27,
+        162.83
+      ],
+      "hit": 5.27,
+      "take": 19.93,
+      "duration": 162.83,
+      "dead": [
+        1,
+        1,
+        2
+      ],
+      "missing": [
+        1,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0
+      ],
+      "run": [
+        7.47,
+        8.4,
+        8.67
+      ],
+      "gap": 3,
+      "passes": 14,
+      "steals": 9,
+      "upsets": 3,
+      "stolen": 11,
+      "counters": 0,
+      "deaths": 59,
+      "spawnKills": 2
+    },
+    {
+      "seed": 10031,
+      "inserts": 9,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        57.07,
+        144.48,
+        209.7,
+        245.18,
+        281.75
+      ],
+      "hit": 5.38,
+      "take": 18.68,
+      "duration": 281.75,
+      "dead": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        8.88,
+        8.77,
+        9.13,
+        7.4,
+        7.35
+      ],
+      "gap": 1,
+      "passes": 27,
+      "steals": 20,
+      "upsets": 6,
+      "stolen": 17,
+      "counters": 1,
+      "deaths": 105,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10032,
+      "inserts": 10,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "times": [
+        38.13,
+        105.53,
+        156.55,
+        217.92,
+        261.05
+      ],
+      "hit": 5.38,
+      "take": 19.3,
+      "duration": 261.05,
+      "dead": [
+        0,
+        2,
+        0,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.15,
+        8.03,
+        9.18,
+        9.08,
+        9.25
+      ],
+      "gap": 2,
+      "passes": 29,
+      "steals": 21,
+      "upsets": 10,
+      "stolen": 27,
+      "counters": 2,
+      "deaths": 95,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10033,
+      "inserts": 7,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        0
+      ],
+      "goals": [
+        0,
+        0,
+        0
+      ],
+      "times": [
+        52.57,
+        111.25,
+        171.85
+      ],
+      "hit": 5.22,
+      "take": 20.05,
+      "duration": 171.85,
+      "dead": [
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.2,
+        7.6,
+        8.32
+      ],
+      "gap": 3,
+      "passes": 15,
+      "steals": 14,
+      "upsets": 4,
+      "stolen": 18,
+      "counters": 2,
+      "deaths": 63,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10034,
+      "inserts": 5,
+      "forced": 1,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        36.05,
+        76.98,
+        113.95,
+        157.45,
+        196.18
+      ],
+      "hit": 5.32,
+      "take": 19.35,
+      "duration": 196.18,
+      "dead": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        1,
+        0,
+        0,
+        2
+      ],
+      "run": [
+        7.42,
+        8.75,
+        7.4,
+        7.83,
+        8.88
+      ],
+      "gap": 1,
+      "passes": 13,
+      "steals": 5,
+      "upsets": 3,
+      "stolen": 19,
+      "counters": 1,
+      "deaths": 73,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10035,
+      "inserts": 12,
+      "forced": 11,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        88.72,
+        155.27,
+        232.43,
+        286.57,
+        342.05
+      ],
+      "hit": 5.25,
+      "take": 20.62,
+      "duration": 342.05,
+      "dead": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        10.47,
+        9.17,
+        10.25,
+        9.33,
+        7.32
+      ],
+      "gap": 1,
+      "passes": 40,
+      "steals": 27,
+      "upsets": 8,
+      "stolen": 30,
+      "counters": 2,
+      "deaths": 130,
+      "spawnKills": 16
+    },
+    {
+      "seed": 10036,
+      "inserts": 6,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        39.92,
+        80.3,
+        120.12,
+        161.6,
+        251.72
+      ],
+      "hit": 5.4,
+      "take": 20.27,
+      "duration": 251.72,
+      "dead": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.1,
+        6.9,
+        7.52,
+        9.42,
+        9.58
+      ],
+      "gap": 1,
+      "passes": 28,
+      "steals": 15,
+      "upsets": 3,
+      "stolen": 25,
+      "counters": 2,
+      "deaths": 98,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10037,
+      "inserts": 11,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        36.85,
+        74.22,
+        139.68,
+        214.35,
+        289.92
+      ],
+      "hit": 5.07,
+      "take": 19.6,
+      "duration": 289.92,
+      "dead": [
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.57,
+        7.4,
+        9,
+        7.42,
+        7.53
+      ],
+      "gap": 1,
+      "passes": 29,
+      "steals": 18,
+      "upsets": 5,
+      "stolen": 21,
+      "counters": 1,
+      "deaths": 110,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10038,
+      "inserts": 5,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        47.62,
+        85.83,
+        126.13,
+        163.85,
+        202.43
+      ],
+      "hit": 5.32,
+      "take": 19.72,
+      "duration": 202.43,
+      "dead": [
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.67,
+        8.63,
+        9.28,
+        7.23,
+        7.2
+      ],
+      "gap": 1,
+      "passes": 13,
+      "steals": 5,
+      "upsets": 1,
+      "stolen": 18,
+      "counters": 0,
+      "deaths": 76,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10039,
+      "inserts": 10,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "times": [
+        67.42,
+        106.72,
+        150.33,
+        195.53,
+        244.15
+      ],
+      "hit": 5.27,
+      "take": 19.77,
+      "duration": 244.15,
+      "dead": [
+        1,
+        2,
+        2,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.78,
+        7.82,
+        10.37,
+        7.35,
+        10.12
+      ],
+      "gap": 2,
+      "passes": 29,
+      "steals": 15,
+      "upsets": 3,
+      "stolen": 13,
+      "counters": 0,
+      "deaths": 97,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10040,
+      "inserts": 8,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        50.7,
+        93.77,
+        131.17,
+        184.32
+      ],
+      "hit": 5.1,
+      "take": 20.1,
+      "duration": 184.32,
+      "dead": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.2,
+        9.32,
+        8.28,
+        8.6
+      ],
+      "gap": 2,
+      "passes": 17,
+      "steals": 11,
+      "upsets": 4,
+      "stolen": 15,
+      "counters": 1,
+      "deaths": 70,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10041,
+      "inserts": 9,
+      "forced": 6,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        51.97,
+        89.67,
+        142.28,
+        218.1,
+        283.67
+      ],
+      "hit": 5.23,
+      "take": 20,
+      "duration": 283.67,
+      "dead": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "run": [
+        9.02,
+        8.65,
+        7.78,
+        10.03,
+        9.62
+      ],
+      "gap": 1,
+      "passes": 32,
+      "steals": 19,
+      "upsets": 5,
+      "stolen": 24,
+      "counters": 2,
+      "deaths": 109,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10042,
+      "inserts": 9,
+      "forced": 6,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        86.65,
+        148.67,
+        189.83,
+        249.02
+      ],
+      "hit": 5.33,
+      "take": 20.78,
+      "duration": 249.02,
+      "dead": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "run": [
+        8.97,
+        9.92,
+        8.73,
+        11.58
+      ],
+      "gap": 2,
+      "passes": 29,
+      "steals": 15,
+      "upsets": 4,
+      "stolen": 27,
+      "counters": 2,
+      "deaths": 96,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10043,
+      "inserts": 9,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        35.48,
+        71.88,
+        110.37,
+        194.2,
+        243.08
+      ],
+      "hit": 5.32,
+      "take": 19.22,
+      "duration": 243.08,
+      "dead": [
+        0,
+        0,
+        2,
+        3,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        2
+      ],
+      "run": [
+        7.57,
+        7.5,
+        8.42,
+        8.6,
+        7.42
+      ],
+      "gap": 1,
+      "passes": 17,
+      "steals": 11,
+      "upsets": 4,
+      "stolen": 18,
+      "counters": 0,
+      "deaths": 88,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10044,
+      "inserts": 10,
+      "forced": 5,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        41.2,
+        104.17,
+        177.12,
+        225.48
+      ],
+      "hit": 5.37,
+      "take": 20.32,
+      "duration": 225.48,
+      "dead": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.47,
+        9.33,
+        7.88,
+        8.1
+      ],
+      "gap": 2,
+      "passes": 21,
+      "steals": 12,
+      "upsets": 3,
+      "stolen": 22,
+      "counters": 1,
+      "deaths": 88,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10045,
+      "inserts": 8,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "times": [
+        56.93,
+        99.9,
+        139.02,
+        186.67,
+        226.12
+      ],
+      "hit": 5.17,
+      "take": 19.12,
+      "duration": 226.12,
+      "dead": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "run": [
+        8.88,
+        8.73,
+        9.67,
+        8.18,
+        8.97
+      ],
+      "gap": 2,
+      "passes": 22,
+      "steals": 8,
+      "upsets": 2,
+      "stolen": 19,
+      "counters": 1,
+      "deaths": 85,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10046,
+      "inserts": 10,
+      "forced": 8,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        41.12,
+        84.88,
+        135.72,
+        229.33,
+        300.08
+      ],
+      "hit": 5.23,
+      "take": 19.65,
+      "duration": 300.08,
+      "dead": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.03,
+        8.72,
+        9.8,
+        8.03,
+        9.77
+      ],
+      "gap": 1,
+      "passes": 34,
+      "steals": 21,
+      "upsets": 6,
+      "stolen": 34,
+      "counters": 2,
+      "deaths": 115,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10047,
+      "inserts": 11,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        66.82,
+        116.93,
+        172.22,
+        220.35,
+        256.62
+      ],
+      "hit": 5.33,
+      "take": 20.62,
+      "duration": 256.62,
+      "dead": [
+        2,
+        1,
+        1,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        7.72,
+        7.85,
+        8.82,
+        8.8,
+        7.17
+      ],
+      "gap": 1,
+      "passes": 18,
+      "steals": 13,
+      "upsets": 3,
+      "stolen": 22,
+      "counters": 1,
+      "deaths": 89,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10048,
+      "inserts": 12,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "times": [
+        36.92,
+        81,
+        124.77,
+        172.45,
+        210.3
+      ],
+      "hit": 5.37,
+      "take": 18.83,
+      "duration": 210.3,
+      "dead": [
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "run": [
+        9.1,
+        8.73,
+        8.95,
+        8.12,
+        7.97
+      ],
+      "gap": 2,
+      "passes": 13,
+      "steals": 11,
+      "upsets": 6,
+      "stolen": 14,
+      "counters": 1,
+      "deaths": 75,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10049,
+      "inserts": 11,
+      "forced": 7,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        37.67,
+        121.65,
+        209,
+        291.63
+      ],
+      "hit": 5.07,
+      "take": 20.05,
+      "duration": 291.63,
+      "dead": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.23,
+        7.8,
+        7.62,
+        9.05
+      ],
+      "gap": 2,
+      "passes": 37,
+      "steals": 22,
+      "upsets": 7,
+      "stolen": 15,
+      "counters": 0,
+      "deaths": 114,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10050,
+      "inserts": 15,
+      "forced": 5,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "times": [
+        88.47,
+        151.73,
+        202.47,
+        262.08,
+        314.55
+      ],
+      "hit": 5.38,
+      "take": 19.82,
+      "duration": 314.55,
+      "dead": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        8.95,
+        9.22,
+        7.83,
+        7.65,
+        7.4
+      ],
+      "gap": 2,
+      "passes": 44,
+      "steals": 30,
+      "upsets": 9,
+      "stolen": 36,
+      "counters": 1,
+      "deaths": 120,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10051,
+      "inserts": 12,
+      "forced": 11,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        34.47,
+        97.25,
+        211.55,
+        330.47,
+        374.7
+      ],
+      "hit": 5.25,
+      "take": 18.5,
+      "duration": 374.7,
+      "dead": [
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.37,
+        8.82,
+        7.38,
+        8.22,
+        9.32
+      ],
+      "gap": 1,
+      "passes": 40,
+      "steals": 24,
+      "upsets": 7,
+      "stolen": 31,
+      "counters": 3,
+      "deaths": 139,
+      "spawnKills": 18
+    },
+    {
+      "seed": 10052,
+      "inserts": 8,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "times": [
+        45.88,
+        87.32,
+        129.38,
+        203.28
+      ],
+      "hit": 5.18,
+      "take": 19.65,
+      "duration": 203.28,
+      "dead": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.35,
+        7.7,
+        7.55,
+        9.3
+      ],
+      "gap": 2,
+      "passes": 19,
+      "steals": 11,
+      "upsets": 3,
+      "stolen": 26,
+      "counters": 1,
+      "deaths": 79,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10053,
+      "inserts": 14,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "times": [
+        76.32,
+        127.55,
+        190.67,
+        226.7,
+        279.63
+      ],
+      "hit": 5.37,
+      "take": 19.32,
+      "duration": 279.63,
+      "dead": [
+        1,
+        2,
+        2,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.23,
+        8.5,
+        8.6,
+        7.3,
+        9.43
+      ],
+      "gap": 2,
+      "passes": 29,
+      "steals": 19,
+      "upsets": 4,
+      "stolen": 26,
+      "counters": 2,
+      "deaths": 106,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10054,
+      "inserts": 9,
+      "forced": 4,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        60.53,
+        149.42,
+        194.92,
+        253.23,
+        292.32
+      ],
+      "hit": 5.35,
+      "take": 19.55,
+      "duration": 292.32,
+      "dead": [
+        1,
+        1,
+        0,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.43,
+        8.43,
+        9.25,
+        8.67,
+        7.57
+      ],
+      "gap": 1,
+      "passes": 37,
+      "steals": 29,
+      "upsets": 10,
+      "stolen": 21,
+      "counters": 2,
+      "deaths": 112,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10055,
+      "inserts": 14,
+      "forced": 6,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        38.42,
+        94.67,
+        207.5,
+        259.7,
+        351.45
+      ],
+      "hit": 5.33,
+      "take": 20.32,
+      "duration": 351.45,
+      "dead": [
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.5,
+        7.37,
+        9.53,
+        8.77,
+        7.73
+      ],
+      "gap": 2,
+      "passes": 55,
+      "steals": 37,
+      "upsets": 13,
+      "stolen": 30,
+      "counters": 2,
+      "deaths": 138,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10056,
+      "inserts": 8,
+      "forced": 6,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        37.98,
+        81.03,
+        137.37,
+        204.6
+      ],
+      "hit": 5.1,
+      "take": 19.57,
+      "duration": 204.6,
+      "dead": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.72,
+        9.05,
+        10.05,
+        7.02
+      ],
+      "gap": 2,
+      "passes": 21,
+      "steals": 15,
+      "upsets": 5,
+      "stolen": 20,
+      "counters": 2,
+      "deaths": 83,
+      "spawnKills": 4
+    },
+    {
+      "seed": 10057,
+      "inserts": 7,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        0
+      ],
+      "goals": [
+        0,
+        0,
+        0
+      ],
+      "times": [
+        35.82,
+        114.57,
+        154.52
+      ],
+      "hit": 5.38,
+      "take": 19.45,
+      "duration": 154.52,
+      "dead": [
+        0,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0
+      ],
+      "run": [
+        7.37,
+        9.35,
+        8.03
+      ],
+      "gap": 3,
+      "passes": 18,
+      "steals": 10,
+      "upsets": 4,
+      "stolen": 12,
+      "counters": 0,
+      "deaths": 60,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10058,
+      "inserts": 10,
+      "forced": 10,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        83.43,
+        151.45,
+        195.02,
+        244.18,
+        286.02
+      ],
+      "hit": 5.22,
+      "take": 19.47,
+      "duration": 286.02,
+      "dead": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        10.52,
+        8.18,
+        8.28,
+        8.87,
+        8.92
+      ],
+      "gap": 1,
+      "passes": 36,
+      "steals": 23,
+      "upsets": 7,
+      "stolen": 25,
+      "counters": 3,
+      "deaths": 112,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10059,
+      "inserts": 12,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        44.37,
+        125.2,
+        190.62,
+        260.77
+      ],
+      "hit": 5.08,
+      "take": 19.38,
+      "duration": 260.77,
+      "dead": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        8.03,
+        9.95,
+        7.55,
+        10.55
+      ],
+      "gap": 2,
+      "passes": 40,
+      "steals": 31,
+      "upsets": 14,
+      "stolen": 22,
+      "counters": 1,
+      "deaths": 103,
+      "spawnKills": 12
+    },
+    {
+      "seed": 10060,
+      "inserts": 8,
+      "forced": 6,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        59.38,
+        99.37,
+        152.93,
+        193.03,
+        304.05
+      ],
+      "hit": 5.33,
+      "take": 19.73,
+      "duration": 304.05,
+      "dead": [
+        2,
+        2,
+        1,
+        3,
+        2
+      ],
+      "missing": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.53,
+        7.62,
+        8.1,
+        6.95,
+        7.17
+      ],
+      "gap": 1,
+      "passes": 37,
+      "steals": 26,
+      "upsets": 5,
+      "stolen": 31,
+      "counters": 0,
+      "deaths": 115,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10061,
+      "inserts": 8,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        37.18,
+        95.97,
+        132.6,
+        198.05
+      ],
+      "hit": 5.28,
+      "take": 19.32,
+      "duration": 198.05,
+      "dead": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.32,
+        8.9,
+        7.1,
+        8.2
+      ],
+      "gap": 2,
+      "passes": 16,
+      "steals": 7,
+      "upsets": 3,
+      "stolen": 19,
+      "counters": 0,
+      "deaths": 73,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10062,
+      "inserts": 6,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        38.1,
+        82.83,
+        129.07,
+        170.38,
+        212.62
+      ],
+      "hit": 5.1,
+      "take": 19.1,
+      "duration": 212.62,
+      "dead": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.15,
+        9,
+        7.83,
+        8.42,
+        9.18
+      ],
+      "gap": 1,
+      "passes": 15,
+      "steals": 10,
+      "upsets": 2,
+      "stolen": 20,
+      "counters": 2,
+      "deaths": 78,
+      "spawnKills": 2
+    },
+    {
+      "seed": 10063,
+      "inserts": 8,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        72.63,
+        109.03,
+        160.88,
+        205.03,
+        265.85
+      ],
+      "hit": 5.48,
+      "take": 20,
+      "duration": 265.85,
+      "dead": [
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.55,
+        8.27,
+        8.25,
+        8.7,
+        8.38
+      ],
+      "gap": 1,
+      "passes": 28,
+      "steals": 17,
+      "upsets": 1,
+      "stolen": 19,
+      "counters": 1,
+      "deaths": 101,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10064,
+      "inserts": 8,
+      "forced": 7,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "times": [
+        35.87,
+        105.25,
+        185.63,
+        224.53
+      ],
+      "hit": 5.3,
+      "take": 19.43,
+      "duration": 224.53,
+      "dead": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        7.8,
+        7.83,
+        8.88,
+        9.37
+      ],
+      "gap": 2,
+      "passes": 16,
+      "steals": 12,
+      "upsets": 2,
+      "stolen": 21,
+      "counters": 1,
+      "deaths": 81,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10065,
+      "inserts": 10,
+      "forced": 8,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        110.53,
+        163.58,
+        219.88,
+        264.38
+      ],
+      "hit": 5.33,
+      "take": 20.4,
+      "duration": 264.38,
+      "dead": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        10.97,
+        7.48,
+        8.83,
+        7.12
+      ],
+      "gap": 2,
+      "passes": 33,
+      "steals": 21,
+      "upsets": 4,
+      "stolen": 30,
+      "counters": 1,
+      "deaths": 99,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10066,
+      "inserts": 7,
+      "forced": 4,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        35.88,
+        75.42,
+        142.47,
+        189.18,
+        238.65
+      ],
+      "hit": 5.27,
+      "take": 19.2,
+      "duration": 238.65,
+      "dead": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.68,
+        6.75,
+        11.17,
+        7.58,
+        10.62
+      ],
+      "gap": 1,
+      "passes": 14,
+      "steals": 9,
+      "upsets": 3,
+      "stolen": 18,
+      "counters": 1,
+      "deaths": 85,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10067,
+      "inserts": 8,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        48.75,
+        99.65,
+        139.8,
+        228.37,
+        275.97
+      ],
+      "hit": 5.38,
+      "take": 20.05,
+      "duration": 275.97,
+      "dead": [
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.38,
+        7.95,
+        7.95,
+        8.58,
+        8.8
+      ],
+      "gap": 1,
+      "passes": 36,
+      "steals": 26,
+      "upsets": 10,
+      "stolen": 25,
+      "counters": 0,
+      "deaths": 111,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10068,
+      "inserts": 4,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        39.75,
+        95.83,
+        166.3,
+        202.68
+      ],
+      "hit": 5.25,
+      "take": 20.1,
+      "duration": 202.68,
+      "dead": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "run": [
+        8.83,
+        8.57,
+        7.02,
+        7.33
+      ],
+      "gap": 2,
+      "passes": 19,
+      "steals": 12,
+      "upsets": 2,
+      "stolen": 20,
+      "counters": 0,
+      "deaths": 74,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10069,
+      "inserts": 11,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        44.33,
+        100.08,
+        173.18,
+        250.23,
+        296.97
+      ],
+      "hit": 5.23,
+      "take": 18.55,
+      "duration": 296.97,
+      "dead": [
+        1,
+        1,
+        3,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.52,
+        7.75,
+        9.05,
+        9.93,
+        7.32
+      ],
+      "gap": 2,
+      "passes": 35,
+      "steals": 19,
+      "upsets": 8,
+      "stolen": 27,
+      "counters": 3,
+      "deaths": 119,
+      "spawnKills": 13
+    },
+    {
+      "seed": 10070,
+      "inserts": 9,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        0,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        1
+      ],
+      "times": [
+        50.52,
+        90,
+        160.85
+      ],
+      "hit": 5.35,
+      "take": 19.37,
+      "duration": 160.85,
+      "dead": [
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0
+      ],
+      "run": [
+        8.95,
+        7.27,
+        7.3
+      ],
+      "gap": 3,
+      "passes": 19,
+      "steals": 12,
+      "upsets": 5,
+      "stolen": 19,
+      "counters": 1,
+      "deaths": 62,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10071,
+      "inserts": 9,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        38.08,
+        92.95,
+        146.23,
+        201.87
+      ],
+      "hit": 5.13,
+      "take": 19.58,
+      "duration": 201.87,
+      "dead": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "run": [
+        8.5,
+        9.88,
+        9.32,
+        7.3
+      ],
+      "gap": 2,
+      "passes": 17,
+      "steals": 7,
+      "upsets": 3,
+      "stolen": 19,
+      "counters": 0,
+      "deaths": 77,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10072,
+      "inserts": 7,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        77.33,
+        125.73,
+        188.25,
+        227.7,
+        268.55
+      ],
+      "hit": 5.2,
+      "take": 18.72,
+      "duration": 268.55,
+      "dead": [
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.87,
+        9.65,
+        7.18,
+        8.42,
+        7
+      ],
+      "gap": 1,
+      "passes": 31,
+      "steals": 18,
+      "upsets": 1,
+      "stolen": 24,
+      "counters": 0,
+      "deaths": 104,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10073,
+      "inserts": 8,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "times": [
+        44.47,
+        80.18,
+        130.2,
+        174.9,
+        234.45
+      ],
+      "hit": 5.27,
+      "take": 18.7,
+      "duration": 234.45,
+      "dead": [
+        0,
+        0,
+        2,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.18,
+        6.92,
+        9.42,
+        9.83,
+        9.55
+      ],
+      "gap": 2,
+      "passes": 14,
+      "steals": 7,
+      "upsets": 2,
+      "stolen": 19,
+      "counters": 0,
+      "deaths": 85,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10074,
+      "inserts": 7,
+      "forced": 0,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        60.1,
+        104.18,
+        145.67,
+        184.3
+      ],
+      "hit": 5.07,
+      "take": 26.2,
+      "duration": 184.3,
+      "dead": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.23,
+        8.83,
+        7.35,
+        7.13
+      ],
+      "gap": 2,
+      "passes": 18,
+      "steals": 12,
+      "upsets": 2,
+      "stolen": 17,
+      "counters": 0,
+      "deaths": 72,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10075,
+      "inserts": 14,
+      "forced": 0,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        42,
+        95.73,
+        146.5,
+        200.68
+      ],
+      "hit": 5.23,
+      "take": 18.92,
+      "duration": 200.68,
+      "dead": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.7,
+        7.25,
+        9.22,
+        7.55
+      ],
+      "gap": 2,
+      "passes": 24,
+      "steals": 13,
+      "upsets": 5,
+      "stolen": 29,
+      "counters": 3,
+      "deaths": 77,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10076,
+      "inserts": 7,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        62.88,
+        103.65,
+        146.18,
+        182.35
+      ],
+      "hit": 5.3,
+      "take": 18.28,
+      "duration": 182.35,
+      "dead": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.15,
+        8.9,
+        9.82,
+        6.87
+      ],
+      "gap": 2,
+      "passes": 19,
+      "steals": 13,
+      "upsets": 2,
+      "stolen": 18,
+      "counters": 2,
+      "deaths": 70,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10077,
+      "inserts": 9,
+      "forced": 0,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        59.03,
+        111.55,
+        148.05,
+        186.93,
+        234.42
+      ],
+      "hit": 5.38,
+      "take": 19.53,
+      "duration": 234.42,
+      "dead": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        7.47,
+        8.23,
+        7.5,
+        7.55,
+        7.4
+      ],
+      "gap": 1,
+      "passes": 20,
+      "steals": 11,
+      "upsets": 3,
+      "stolen": 17,
+      "counters": 1,
+      "deaths": 85,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10078,
+      "inserts": 10,
+      "forced": 5,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        35.73,
+        73.55,
+        124.22,
+        170.6,
+        288.67
+      ],
+      "hit": 5.33,
+      "take": 19.25,
+      "duration": 288.67,
+      "dead": [
+        0,
+        2,
+        1,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.58,
+        7.75,
+        7.88,
+        9.35,
+        12.85
+      ],
+      "gap": 1,
+      "passes": 29,
+      "steals": 19,
+      "upsets": 3,
+      "stolen": 19,
+      "counters": 1,
+      "deaths": 112,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10079,
+      "inserts": 9,
+      "forced": 5,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        37.67,
+        102.93,
+        141.75,
+        202.72
+      ],
+      "hit": 5.2,
+      "take": 20.28,
+      "duration": 202.72,
+      "dead": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.5,
+        7.63,
+        10.2,
+        8.1
+      ],
+      "gap": 2,
+      "passes": 13,
+      "steals": 10,
+      "upsets": 4,
+      "stolen": 17,
+      "counters": 1,
+      "deaths": 74,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10080,
+      "inserts": 7,
+      "forced": 5,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        62.12,
+        103.43,
+        142.68,
+        222.85
+      ],
+      "hit": 5.25,
+      "take": 19.27,
+      "duration": 222.85,
+      "dead": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.33,
+        8.62,
+        7.25,
+        8.4
+      ],
+      "gap": 2,
+      "passes": 21,
+      "steals": 13,
+      "upsets": 5,
+      "stolen": 20,
+      "counters": 1,
+      "deaths": 85,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10081,
+      "inserts": 10,
+      "forced": 7,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        39.58,
+        128.82,
+        185.72,
+        221.57,
+        302.18
+      ],
+      "hit": 5.35,
+      "take": 19.73,
+      "duration": 302.18,
+      "dead": [
+        1,
+        2,
+        1,
+        0,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.37,
+        9.1,
+        11.33,
+        7.47,
+        8.25
+      ],
+      "gap": 2,
+      "passes": 39,
+      "steals": 21,
+      "upsets": 5,
+      "stolen": 27,
+      "counters": 3,
+      "deaths": 121,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10082,
+      "inserts": 11,
+      "forced": 6,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        55.28,
+        117.38,
+        167.13,
+        209.73,
+        290.05
+      ],
+      "hit": 5.25,
+      "take": 28.53,
+      "duration": 290.05,
+      "dead": [
+        1,
+        1,
+        1,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        8.78,
+        9.73,
+        9.43,
+        7.82,
+        9.23
+      ],
+      "gap": 1,
+      "passes": 37,
+      "steals": 21,
+      "upsets": 6,
+      "stolen": 24,
+      "counters": 3,
+      "deaths": 115,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10083,
+      "inserts": 12,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        69.8,
+        105.95,
+        185.63,
+        226.15
+      ],
+      "hit": 5.27,
+      "take": 19.32,
+      "duration": 226.15,
+      "dead": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.47,
+        7.42,
+        8.83,
+        11.05
+      ],
+      "gap": 2,
+      "passes": 22,
+      "steals": 10,
+      "upsets": 4,
+      "stolen": 24,
+      "counters": 1,
+      "deaths": 87,
+      "spawnKills": 2
+    },
+    {
+      "seed": 10084,
+      "inserts": 7,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        49.33,
+        87.72,
+        141.17,
+        181.02,
+        228.17
+      ],
+      "hit": 5.12,
+      "take": 19.45,
+      "duration": 228.17,
+      "dead": [
+        1,
+        0,
+        0,
+        2,
+        2
+      ],
+      "missing": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        10.4,
+        9.2,
+        9.02,
+        9.13,
+        7.33
+      ],
+      "gap": 1,
+      "passes": 19,
+      "steals": 9,
+      "upsets": 1,
+      "stolen": 19,
+      "counters": 1,
+      "deaths": 90,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10085,
+      "inserts": 8,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "times": [
+        35.68,
+        93.12,
+        134.33,
+        193.07,
+        234.13
+      ],
+      "hit": 5.38,
+      "take": 19.33,
+      "duration": 234.13,
+      "dead": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.62,
+        8.68,
+        10.15,
+        7.23,
+        9.65
+      ],
+      "gap": 2,
+      "passes": 16,
+      "steals": 11,
+      "upsets": 5,
+      "stolen": 18,
+      "counters": 2,
+      "deaths": 83,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10086,
+      "inserts": 9,
+      "forced": 4,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        35.58,
+        140.4,
+        189.4,
+        241.03,
+        278.4
+      ],
+      "hit": 5.35,
+      "take": 19.23,
+      "duration": 278.4,
+      "dead": [
+        0,
+        3,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "run": [
+        7.48,
+        8.13,
+        10.62,
+        10.28,
+        8.8
+      ],
+      "gap": 1,
+      "passes": 30,
+      "steals": 13,
+      "upsets": 6,
+      "stolen": 20,
+      "counters": 1,
+      "deaths": 105,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10087,
+      "inserts": 8,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        56.95,
+        98.12,
+        139.4,
+        180.65,
+        221.9
+      ],
+      "hit": 5.23,
+      "take": 19.43,
+      "duration": 221.9,
+      "dead": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9,
+        9.93,
+        8.75,
+        8.92,
+        6.93
+      ],
+      "gap": 1,
+      "passes": 15,
+      "steals": 6,
+      "upsets": 2,
+      "stolen": 19,
+      "counters": 1,
+      "deaths": 80,
+      "spawnKills": 4
+    },
+    {
+      "seed": 10088,
+      "inserts": 6,
+      "forced": 1,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        50.37,
+        88.18,
+        129.73,
+        171.23
+      ],
+      "hit": 5.15,
+      "take": 20.12,
+      "duration": 171.23,
+      "dead": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "run": [
+        7.3,
+        7.33,
+        7.27,
+        9.05
+      ],
+      "gap": 2,
+      "passes": 10,
+      "steals": 7,
+      "upsets": 1,
+      "stolen": 16,
+      "counters": 2,
+      "deaths": 59,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10089,
+      "inserts": 8,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        100.98,
+        168.95,
+        207.5,
+        276.93
+      ],
+      "hit": 5.27,
+      "take": 21,
+      "duration": 276.93,
+      "dead": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.07,
+        9.37,
+        7.38,
+        9.93
+      ],
+      "gap": 2,
+      "passes": 40,
+      "steals": 24,
+      "upsets": 5,
+      "stolen": 18,
+      "counters": 2,
+      "deaths": 112,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10090,
+      "inserts": 5,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "times": [
+        36.85,
+        89.1,
+        126.48,
+        182.62
+      ],
+      "hit": 5.17,
+      "take": 19.42,
+      "duration": 182.62,
+      "dead": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "run": [
+        7.3,
+        8.62,
+        8.28,
+        8.1
+      ],
+      "gap": 2,
+      "passes": 11,
+      "steals": 6,
+      "upsets": 3,
+      "stolen": 14,
+      "counters": 2,
+      "deaths": 63,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10091,
+      "inserts": 6,
+      "forced": 5,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "times": [
+        35.65,
+        97.07,
+        166.47,
+        203.13
+      ],
+      "hit": 5.23,
+      "take": 19.27,
+      "duration": 203.13,
+      "dead": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        7.57,
+        9.07,
+        8.9,
+        7.45
+      ],
+      "gap": 2,
+      "passes": 9,
+      "steals": 7,
+      "upsets": 2,
+      "stolen": 12,
+      "counters": 1,
+      "deaths": 75,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10092,
+      "inserts": 12,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        33.93,
+        87.4,
+        146.55,
+        234.17
+      ],
+      "hit": 5.07,
+      "take": 18.4,
+      "duration": 234.17,
+      "dead": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        6.85,
+        8.9,
+        7.28,
+        8.85
+      ],
+      "gap": 2,
+      "passes": 29,
+      "steals": 20,
+      "upsets": 9,
+      "stolen": 22,
+      "counters": 0,
+      "deaths": 92,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10093,
+      "inserts": 9,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        35.42,
+        73.15,
+        121.65,
+        173.67,
+        231.12
+      ],
+      "hit": 5.38,
+      "take": 19.18,
+      "duration": 231.12,
+      "dead": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.32,
+        7.35,
+        10.37,
+        7.23,
+        7.8
+      ],
+      "gap": 1,
+      "passes": 17,
+      "steals": 12,
+      "upsets": 4,
+      "stolen": 18,
+      "counters": 0,
+      "deaths": 83,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10094,
+      "inserts": 7,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "times": [
+        39.05,
+        77.5,
+        123.58,
+        212.57
+      ],
+      "hit": 5.23,
+      "take": 18.88,
+      "duration": 212.57,
+      "dead": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "run": [
+        8.55,
+        9.33,
+        9.3,
+        7.08
+      ],
+      "gap": 2,
+      "passes": 23,
+      "steals": 13,
+      "upsets": 4,
+      "stolen": 21,
+      "counters": 1,
+      "deaths": 80,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10095,
+      "inserts": 9,
+      "forced": 0,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        35.9,
+        79.02,
+        131.9,
+        171.1
+      ],
+      "hit": 5.35,
+      "take": 19.18,
+      "duration": 171.1,
+      "dead": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.5,
+        7.77,
+        9.22,
+        7.47
+      ],
+      "gap": 2,
+      "passes": 10,
+      "steals": 5,
+      "upsets": 1,
+      "stolen": 10,
+      "counters": 0,
+      "deaths": 61,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10096,
+      "inserts": 4,
+      "forced": 4,
+      "winner": 0,
+      "points": [
+        3,
+        0
+      ],
+      "goals": [
+        0,
+        0,
+        0
+      ],
+      "times": [
+        56.07,
+        92.52,
+        131.38
+      ],
+      "hit": 5.35,
+      "take": 18.65,
+      "duration": 131.38,
+      "dead": [
+        2,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        10,
+        7.47,
+        8.05
+      ],
+      "gap": 3,
+      "passes": 7,
+      "steals": 4,
+      "upsets": 0,
+      "stolen": 15,
+      "counters": 0,
+      "deaths": 47,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10097,
+      "inserts": 9,
+      "forced": 6,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        72.28,
+        119.58,
+        182.8,
+        234.57,
+        276.72
+      ],
+      "hit": 5.38,
+      "take": 29.12,
+      "duration": 276.72,
+      "dead": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "run": [
+        9.68,
+        9.92,
+        7.2,
+        9.87,
+        11.18
+      ],
+      "gap": 1,
+      "passes": 25,
+      "steals": 13,
+      "upsets": 3,
+      "stolen": 23,
+      "counters": 1,
+      "deaths": 107,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10098,
+      "inserts": 8,
+      "forced": 0,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        51.93,
+        119.3,
+        155.75,
+        191.37
+      ],
+      "hit": 5.22,
+      "take": 20.52,
+      "duration": 191.37,
+      "dead": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "run": [
+        9.85,
+        7.12,
+        7.88,
+        7.47
+      ],
+      "gap": 2,
+      "passes": 19,
+      "steals": 7,
+      "upsets": 2,
+      "stolen": 11,
+      "counters": 2,
+      "deaths": 73,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10099,
+      "inserts": 10,
+      "forced": 8,
+      "winner": 1,
+      "points": [
+        0,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        1
+      ],
+      "times": [
+        63.87,
+        146.52,
+        225.05
+      ],
+      "hit": 5.38,
+      "take": 28.43,
+      "duration": 225.05,
+      "dead": [
+        2,
+        3,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.4,
+        9,
+        9.2
+      ],
+      "gap": 3,
+      "passes": 27,
+      "steals": 18,
+      "upsets": 7,
+      "stolen": 24,
+      "counters": 1,
+      "deaths": 87,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10100,
+      "inserts": 11,
+      "forced": 6,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        57.07,
+        124.2,
+        193.22,
+        239.1,
+        306.2
+      ],
+      "hit": 5.13,
+      "take": 19.45,
+      "duration": 306.2,
+      "dead": [
+        2,
+        1,
+        0,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.93,
+        9.23,
+        8.9,
+        9.55,
+        8.87
+      ],
+      "gap": 1,
+      "passes": 32,
+      "steals": 20,
+      "upsets": 5,
+      "stolen": 36,
+      "counters": 2,
+      "deaths": 116,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10101,
+      "inserts": 6,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        36.9,
+        76.6,
+        112.58,
+        168.77,
+        251.68
+      ],
+      "hit": 5.25,
+      "take": 19.27,
+      "duration": 251.68,
+      "dead": [
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.75,
+        9.65,
+        7.45,
+        7.63,
+        7.55
+      ],
+      "gap": 1,
+      "passes": 21,
+      "steals": 10,
+      "upsets": 1,
+      "stolen": 22,
+      "counters": 2,
+      "deaths": 94,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10102,
+      "inserts": 7,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        55.62,
+        91.73,
+        165.85,
+        228.85
+      ],
+      "hit": 5.3,
+      "take": 19.42,
+      "duration": 228.85,
+      "dead": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        6.97,
+        7.33,
+        8.97,
+        7.48
+      ],
+      "gap": 2,
+      "passes": 17,
+      "steals": 12,
+      "upsets": 2,
+      "stolen": 18,
+      "counters": 0,
+      "deaths": 83,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10103,
+      "inserts": 8,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        56.6,
+        94.98,
+        133.07,
+        242.23,
+        280.48
+      ],
+      "hit": 5.35,
+      "take": 19.3,
+      "duration": 280.48,
+      "dead": [
+        2,
+        0,
+        2,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        12.9,
+        9.1,
+        8.8,
+        8.67,
+        7.17
+      ],
+      "gap": 1,
+      "passes": 35,
+      "steals": 18,
+      "upsets": 8,
+      "stolen": 22,
+      "counters": 2,
+      "deaths": 113,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10104,
+      "inserts": 11,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        35.8,
+        81.33,
+        138.75,
+        246.03,
+        302.42
+      ],
+      "hit": 5.2,
+      "take": 19.12,
+      "duration": 302.42,
+      "dead": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.73,
+        8.2,
+        8.42,
+        7.77,
+        8.85
+      ],
+      "gap": 1,
+      "passes": 38,
+      "steals": 27,
+      "upsets": 10,
+      "stolen": 19,
+      "counters": 2,
+      "deaths": 115,
+      "spawnKills": 14
+    },
+    {
+      "seed": 10105,
+      "inserts": 15,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "times": [
+        34.73,
+        102.5,
+        166.02,
+        241.92,
+        296.93
+      ],
+      "hit": 5.38,
+      "take": 18.48,
+      "duration": 296.93,
+      "dead": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.68,
+        8.88,
+        8.17,
+        8.47,
+        7.02
+      ],
+      "gap": 2,
+      "passes": 29,
+      "steals": 26,
+      "upsets": 12,
+      "stolen": 19,
+      "counters": 0,
+      "deaths": 112,
+      "spawnKills": 14
+    },
+    {
+      "seed": 10106,
+      "inserts": 8,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        35.6,
+        85.33,
+        147.48,
+        208.73,
+        248.08
+      ],
+      "hit": 5.4,
+      "take": 19,
+      "duration": 248.08,
+      "dead": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        7.68,
+        8.03,
+        9.78,
+        8.23,
+        7.48
+      ],
+      "gap": 1,
+      "passes": 19,
+      "steals": 13,
+      "upsets": 5,
+      "stolen": 19,
+      "counters": 1,
+      "deaths": 95,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10107,
+      "inserts": 10,
+      "forced": 10,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        38.68,
+        140.87,
+        238.73,
+        282.63,
+        322.68
+      ],
+      "hit": 5.17,
+      "take": 19.28,
+      "duration": 322.68,
+      "dead": [
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        10.32,
+        11.43,
+        8.5,
+        8.48,
+        7.45
+      ],
+      "gap": 1,
+      "passes": 35,
+      "steals": 18,
+      "upsets": 5,
+      "stolen": 35,
+      "counters": 2,
+      "deaths": 122,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10108,
+      "inserts": 9,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        35.35,
+        75.15,
+        134.18,
+        202.18,
+        255.77
+      ],
+      "hit": 5.38,
+      "take": 19.53,
+      "duration": 255.77,
+      "dead": [
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        6.88,
+        7.33,
+        8.6,
+        7.38,
+        10.2
+      ],
+      "gap": 1,
+      "passes": 21,
+      "steals": 15,
+      "upsets": 5,
+      "stolen": 22,
+      "counters": 1,
+      "deaths": 96,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10109,
+      "inserts": 9,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        38.02,
+        91.4,
+        136.57,
+        240.13
+      ],
+      "hit": 5.35,
+      "take": 18.68,
+      "duration": 240.13,
+      "dead": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "run": [
+        6.83,
+        7.43,
+        10.2,
+        7.6
+      ],
+      "gap": 2,
+      "passes": 36,
+      "steals": 23,
+      "upsets": 10,
+      "stolen": 28,
+      "counters": 0,
+      "deaths": 92,
+      "spawnKills": 4
+    },
+    {
+      "seed": 10110,
+      "inserts": 8,
+      "forced": 7,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        49.07,
+        88,
+        135.22,
+        188.78,
+        228.47
+      ],
+      "hit": 5.3,
+      "take": 19,
+      "duration": 228.47,
+      "dead": [
+        2,
+        0,
+        0,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        9.15,
+        8.23,
+        10.67,
+        7.6,
+        8.08
+      ],
+      "gap": 1,
+      "passes": 15,
+      "steals": 7,
+      "upsets": 3,
+      "stolen": 19,
+      "counters": 4,
+      "deaths": 90,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10111,
+      "inserts": 10,
+      "forced": 6,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "times": [
+        35.3,
+        85.35,
+        137.73,
+        188.52,
+        229.65
+      ],
+      "hit": 5.18,
+      "take": 19.07,
+      "duration": 229.65,
+      "dead": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "run": [
+        7.42,
+        8.58,
+        10.07,
+        9.87,
+        7.15
+      ],
+      "gap": 2,
+      "passes": 16,
+      "steals": 10,
+      "upsets": 4,
+      "stolen": 24,
+      "counters": 1,
+      "deaths": 80,
+      "spawnKills": 4
+    },
+    {
+      "seed": 10112,
+      "inserts": 10,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        86.03,
+        148.58,
+        185.23,
+        243.4
+      ],
+      "hit": 5.28,
+      "take": 19.2,
+      "duration": 243.4,
+      "dead": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.65,
+        7.82,
+        7.4,
+        6.75
+      ],
+      "gap": 2,
+      "passes": 31,
+      "steals": 21,
+      "upsets": 6,
+      "stolen": 17,
+      "counters": 2,
+      "deaths": 89,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10113,
+      "inserts": 8,
+      "forced": 1,
+      "winner": 0,
+      "points": [
+        3,
+        0
+      ],
+      "goals": [
+        0,
+        0,
+        0
+      ],
+      "times": [
+        37.62,
+        78.23,
+        122.13
+      ],
+      "hit": 5.2,
+      "take": 20.38,
+      "duration": 122.13,
+      "dead": [
+        1,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.25,
+        9.55,
+        8.93
+      ],
+      "gap": 3,
+      "passes": 8,
+      "steals": 5,
+      "upsets": 1,
+      "stolen": 8,
+      "counters": 1,
+      "deaths": 46,
+      "spawnKills": 1
+    },
+    {
+      "seed": 10114,
+      "inserts": 9,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        47.12,
+        92.87,
+        129.23,
+        178.85,
+        232.88
+      ],
+      "hit": 5.25,
+      "take": 19.33,
+      "duration": 232.88,
+      "dead": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.37,
+        8.68,
+        7.45,
+        8.18,
+        9.78
+      ],
+      "gap": 1,
+      "passes": 20,
+      "steals": 10,
+      "upsets": 4,
+      "stolen": 21,
+      "counters": 0,
+      "deaths": 88,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10115,
+      "inserts": 9,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        0,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        1
+      ],
+      "times": [
+        49.57,
+        99.27,
+        158.53
+      ],
+      "hit": 5.17,
+      "take": 28.35,
+      "duration": 158.53,
+      "dead": [
+        2,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1
+      ],
+      "run": [
+        7.75,
+        7.5,
+        9.4
+      ],
+      "gap": 3,
+      "passes": 18,
+      "steals": 13,
+      "upsets": 5,
+      "stolen": 18,
+      "counters": 1,
+      "deaths": 63,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10116,
+      "inserts": 8,
+      "forced": 0,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        39.5,
+        83,
+        119.45,
+        159.95,
+        208.1
+      ],
+      "hit": 5.18,
+      "take": 20.33,
+      "duration": 208.1,
+      "dead": [
+        1,
+        1,
+        0,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.42,
+        7.53,
+        7.65,
+        9.55,
+        7.52
+      ],
+      "gap": 1,
+      "passes": 17,
+      "steals": 10,
+      "upsets": 3,
+      "stolen": 22,
+      "counters": 4,
+      "deaths": 75,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10117,
+      "inserts": 7,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        35.9,
+        89.35,
+        129.8,
+        194.12,
+        253.9
+      ],
+      "hit": 5.18,
+      "take": 19.43,
+      "duration": 253.9,
+      "dead": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.47,
+        9.35,
+        8.08,
+        9.47,
+        8.78
+      ],
+      "gap": 1,
+      "passes": 21,
+      "steals": 13,
+      "upsets": 5,
+      "stolen": 22,
+      "counters": 1,
+      "deaths": 97,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10118,
+      "inserts": 10,
+      "forced": 8,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        52.7,
+        99.92,
+        142.52,
+        210.27,
+        272.67
+      ],
+      "hit": 5.37,
+      "take": 19.85,
+      "duration": 272.67,
+      "dead": [
+        2,
+        0,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.02,
+        7.75,
+        9.6,
+        9.12,
+        9.82
+      ],
+      "gap": 1,
+      "passes": 26,
+      "steals": 18,
+      "upsets": 4,
+      "stolen": 16,
+      "counters": 2,
+      "deaths": 103,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10119,
+      "inserts": 9,
+      "forced": 8,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        65.97,
+        106.38,
+        161.55,
+        217.9,
+        273.32
+      ],
+      "hit": 5.37,
+      "take": 20.58,
+      "duration": 273.32,
+      "dead": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.53,
+        8.32,
+        7.85,
+        8.53,
+        9.53
+      ],
+      "gap": 1,
+      "passes": 27,
+      "steals": 18,
+      "upsets": 3,
+      "stolen": 15,
+      "counters": 1,
+      "deaths": 103,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10120,
+      "inserts": 7,
+      "forced": 0,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        36.5,
+        85.02,
+        122.35,
+        159.45
+      ],
+      "hit": 5.3,
+      "take": 19.92,
+      "duration": 159.45,
+      "dead": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.63,
+        11.77,
+        7.9,
+        7.47
+      ],
+      "gap": 2,
+      "passes": 9,
+      "steals": 3,
+      "upsets": 1,
+      "stolen": 14,
+      "counters": 1,
+      "deaths": 59,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10121,
+      "inserts": 9,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        37.88,
+        103.25,
+        142.37,
+        192.88
+      ],
+      "hit": 5.22,
+      "take": 19.83,
+      "duration": 192.88,
+      "dead": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.57,
+        7.85,
+        8.28,
+        8.82
+      ],
+      "gap": 2,
+      "passes": 15,
+      "steals": 9,
+      "upsets": 3,
+      "stolen": 22,
+      "counters": 0,
+      "deaths": 73,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10122,
+      "inserts": 10,
+      "forced": 4,
+      "winner": 0,
+      "points": [
+        3,
+        0
+      ],
+      "goals": [
+        0,
+        0,
+        0
+      ],
+      "times": [
+        34.53,
+        77.05,
+        152.45
+      ],
+      "hit": 5.33,
+      "take": 18.73,
+      "duration": 152.45,
+      "dead": [
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.27,
+        7.8,
+        9.07
+      ],
+      "gap": 3,
+      "passes": 14,
+      "steals": 11,
+      "upsets": 5,
+      "stolen": 13,
+      "counters": 1,
+      "deaths": 58,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10123,
+      "inserts": 9,
+      "forced": 6,
+      "winner": 1,
+      "points": [
+        0,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        1
+      ],
+      "times": [
+        35.25,
+        125.65,
+        179.37
+      ],
+      "hit": 5.37,
+      "take": 19.35,
+      "duration": 179.37,
+      "dead": [
+        0,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0
+      ],
+      "run": [
+        7.35,
+        8.92,
+        10.13
+      ],
+      "gap": 3,
+      "passes": 25,
+      "steals": 17,
+      "upsets": 8,
+      "stolen": 21,
+      "counters": 1,
+      "deaths": 71,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10124,
+      "inserts": 12,
+      "forced": 4,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        35.92,
+        107.97,
+        164.63,
+        207.38,
+        284.72
+      ],
+      "hit": 5.4,
+      "take": 19.47,
+      "duration": 284.72,
+      "dead": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        6.92,
+        7.72,
+        7.02,
+        8.17,
+        8.67
+      ],
+      "gap": 2,
+      "passes": 28,
+      "steals": 17,
+      "upsets": 6,
+      "stolen": 16,
+      "counters": 1,
+      "deaths": 104,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10125,
+      "inserts": 5,
+      "forced": 0,
+      "winner": 1,
+      "points": [
+        0,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        1
+      ],
+      "times": [
+        37.73,
+        81.72,
+        118.18
+      ],
+      "hit": 5.32,
+      "take": 19.7,
+      "duration": 118.18,
+      "dead": [
+        0,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1
+      ],
+      "run": [
+        9.22,
+        8.78,
+        7.48
+      ],
+      "gap": 3,
+      "passes": 8,
+      "steals": 2,
+      "upsets": 1,
+      "stolen": 11,
+      "counters": 1,
+      "deaths": 42,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10126,
+      "inserts": 8,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        52.93,
+        92.48,
+        137.78,
+        224.43
+      ],
+      "hit": 5.2,
+      "take": 20.02,
+      "duration": 224.43,
+      "dead": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        9.25,
+        7.58,
+        9.82,
+        8.9
+      ],
+      "gap": 2,
+      "passes": 21,
+      "steals": 16,
+      "upsets": 6,
+      "stolen": 25,
+      "counters": 2,
+      "deaths": 86,
+      "spawnKills": 4
+    },
+    {
+      "seed": 10127,
+      "inserts": 8,
+      "forced": 5,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        56.65,
+        136.35,
+        181.78,
+        221.73,
+        280.18
+      ],
+      "hit": 5.23,
+      "take": 19.3,
+      "duration": 280.18,
+      "dead": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        7.8,
+        9.3,
+        9.05,
+        8.52,
+        8.63
+      ],
+      "gap": 1,
+      "passes": 37,
+      "steals": 20,
+      "upsets": 7,
+      "stolen": 22,
+      "counters": 3,
+      "deaths": 113,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10128,
+      "inserts": 9,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        36.38,
+        83.15,
+        132.23,
+        199.67,
+        241.32
+      ],
+      "hit": 5.27,
+      "take": 19.47,
+      "duration": 241.32,
+      "dead": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.67,
+        7.05,
+        9.07,
+        7.82,
+        9.05
+      ],
+      "gap": 1,
+      "passes": 24,
+      "steals": 16,
+      "upsets": 7,
+      "stolen": 15,
+      "counters": 0,
+      "deaths": 92,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10129,
+      "inserts": 7,
+      "forced": 1,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        39.68,
+        87.55,
+        135.53,
+        171.55
+      ],
+      "hit": 5.12,
+      "take": 19.92,
+      "duration": 171.55,
+      "dead": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.92,
+        7.93,
+        7.98,
+        7.22
+      ],
+      "gap": 2,
+      "passes": 12,
+      "steals": 7,
+      "upsets": 3,
+      "stolen": 11,
+      "counters": 0,
+      "deaths": 65,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10130,
+      "inserts": 8,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "times": [
+        57.83,
+        99.53,
+        136.75,
+        182.18,
+        222.07
+      ],
+      "hit": 5.23,
+      "take": 19.18,
+      "duration": 222.07,
+      "dead": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "run": [
+        8.85,
+        7.5,
+        6.83,
+        9.07,
+        8.05
+      ],
+      "gap": 2,
+      "passes": 24,
+      "steals": 18,
+      "upsets": 5,
+      "stolen": 20,
+      "counters": 0,
+      "deaths": 85,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10131,
+      "inserts": 6,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        37.77,
+        78.92,
+        119.2,
+        179.3,
+        227.12
+      ],
+      "hit": 5.38,
+      "take": 20.02,
+      "duration": 227.12,
+      "dead": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.6,
+        10.27,
+        8.98,
+        7.3,
+        7.17
+      ],
+      "gap": 1,
+      "passes": 18,
+      "steals": 10,
+      "upsets": 3,
+      "stolen": 28,
+      "counters": 3,
+      "deaths": 83,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10132,
+      "inserts": 10,
+      "forced": 7,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        56.68,
+        116.08,
+        199.37,
+        260.57,
+        305
+      ],
+      "hit": 5.38,
+      "take": 20.32,
+      "duration": 305,
+      "dead": [
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.65,
+        9.35,
+        7.58,
+        7.2,
+        7.32
+      ],
+      "gap": 1,
+      "passes": 31,
+      "steals": 19,
+      "upsets": 5,
+      "stolen": 26,
+      "counters": 1,
+      "deaths": 115,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10133,
+      "inserts": 11,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "times": [
+        50.28,
+        100.65,
+        140.5,
+        187.48,
+        226.8
+      ],
+      "hit": 5.38,
+      "take": 19.77,
+      "duration": 226.8,
+      "dead": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.58,
+        7.7,
+        8.48,
+        7.7,
+        7.77
+      ],
+      "gap": 2,
+      "passes": 17,
+      "steals": 12,
+      "upsets": 4,
+      "stolen": 24,
+      "counters": 0,
+      "deaths": 84,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10134,
+      "inserts": 9,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        51.47,
+        125.12,
+        195.35,
+        247.38,
+        283.68
+      ],
+      "hit": 5.37,
+      "take": 19.67,
+      "duration": 283.68,
+      "dead": [
+        1,
+        1,
+        2,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        7.87,
+        9.47,
+        8.98,
+        9.05,
+        7.22
+      ],
+      "gap": 1,
+      "passes": 29,
+      "steals": 20,
+      "upsets": 7,
+      "stolen": 31,
+      "counters": 3,
+      "deaths": 107,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10135,
+      "inserts": 12,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        50.82,
+        118.92,
+        188.47,
+        234.98
+      ],
+      "hit": 5.32,
+      "take": 28.02,
+      "duration": 234.98,
+      "dead": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "run": [
+        7.57,
+        7.6,
+        9.22,
+        7.4
+      ],
+      "gap": 2,
+      "passes": 27,
+      "steals": 16,
+      "upsets": 6,
+      "stolen": 19,
+      "counters": 1,
+      "deaths": 91,
+      "spawnKills": 4
+    },
+    {
+      "seed": 10136,
+      "inserts": 11,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        0,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        1
+      ],
+      "times": [
+        41.18,
+        110.58,
+        195.55
+      ],
+      "hit": 5.33,
+      "take": 20.22,
+      "duration": 195.55,
+      "dead": [
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.98,
+        8.63,
+        9.05
+      ],
+      "gap": 3,
+      "passes": 26,
+      "steals": 15,
+      "upsets": 7,
+      "stolen": 23,
+      "counters": 3,
+      "deaths": 76,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10137,
+      "inserts": 9,
+      "forced": 5,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        45.75,
+        95.03,
+        135.92,
+        174.58,
+        219.67
+      ],
+      "hit": 5.08,
+      "take": 18.85,
+      "duration": 219.67,
+      "dead": [
+        0,
+        2,
+        2,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        11.55,
+        8.85,
+        8.5,
+        7.85,
+        8.43
+      ],
+      "gap": 1,
+      "passes": 11,
+      "steals": 6,
+      "upsets": 2,
+      "stolen": 18,
+      "counters": 2,
+      "deaths": 81,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10138,
+      "inserts": 11,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        0
+      ],
+      "goals": [
+        0,
+        0,
+        0
+      ],
+      "times": [
+        61.12,
+        112.15,
+        197.03
+      ],
+      "hit": 5.32,
+      "take": 18.6,
+      "duration": 197.03,
+      "dead": [
+        1,
+        3,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.63,
+        8.83,
+        9.58
+      ],
+      "gap": 3,
+      "passes": 28,
+      "steals": 20,
+      "upsets": 7,
+      "stolen": 24,
+      "counters": 0,
+      "deaths": 79,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10139,
+      "inserts": 10,
+      "forced": 10,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "times": [
+        57.7,
+        94.92,
+        150.48,
+        314.58,
+        361.27
+      ],
+      "hit": 5.38,
+      "take": 19.88,
+      "duration": 361.27,
+      "dead": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.38,
+        8.5,
+        7.72,
+        7.83,
+        7.85
+      ],
+      "gap": 2,
+      "passes": 45,
+      "steals": 26,
+      "upsets": 11,
+      "stolen": 34,
+      "counters": 2,
+      "deaths": 136,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10140,
+      "inserts": 11,
+      "forced": 7,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "times": [
+        38.28,
+        114.98,
+        152,
+        194.72,
+        243.37
+      ],
+      "hit": 5.33,
+      "take": 20.47,
+      "duration": 243.37,
+      "dead": [
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "run": [
+        7.48,
+        9.15,
+        8.23,
+        7.62,
+        8.03
+      ],
+      "gap": 2,
+      "passes": 16,
+      "steals": 8,
+      "upsets": 3,
+      "stolen": 19,
+      "counters": 0,
+      "deaths": 89,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10141,
+      "inserts": 6,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        37.97,
+        77.53,
+        114.85,
+        157.95,
+        196.05
+      ],
+      "hit": 5.35,
+      "take": 19.4,
+      "duration": 196.05,
+      "dead": [
+        1,
+        1,
+        0,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "run": [
+        8.63,
+        8.88,
+        7.78,
+        8.88,
+        8.03
+      ],
+      "gap": 1,
+      "passes": 11,
+      "steals": 4,
+      "upsets": 2,
+      "stolen": 11,
+      "counters": 0,
+      "deaths": 70,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10142,
+      "inserts": 10,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        35.47,
+        78.88,
+        137.53,
+        201.98,
+        276.88
+      ],
+      "hit": 5.15,
+      "take": 19.23,
+      "duration": 276.88,
+      "dead": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.42,
+        8.87,
+        7.12,
+        8.13,
+        8.22
+      ],
+      "gap": 1,
+      "passes": 35,
+      "steals": 19,
+      "upsets": 3,
+      "stolen": 27,
+      "counters": 1,
+      "deaths": 108,
+      "spawnKills": 4
+    },
+    {
+      "seed": 10143,
+      "inserts": 8,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        0
+      ],
+      "goals": [
+        0,
+        0,
+        0
+      ],
+      "times": [
+        58.73,
+        101.6,
+        155.6
+      ],
+      "hit": 5.2,
+      "take": 19.32,
+      "duration": 155.6,
+      "dead": [
+        0,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.63,
+        10.6,
+        8.4
+      ],
+      "gap": 3,
+      "passes": 14,
+      "steals": 6,
+      "upsets": 1,
+      "stolen": 14,
+      "counters": 1,
+      "deaths": 55,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10144,
+      "inserts": 6,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        0,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        1
+      ],
+      "times": [
+        38.33,
+        77.68,
+        145.77
+      ],
+      "hit": 5.33,
+      "take": 18.43,
+      "duration": 145.77,
+      "dead": [
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.02,
+        6.87,
+        8.52
+      ],
+      "gap": 3,
+      "passes": 14,
+      "steals": 9,
+      "upsets": 4,
+      "stolen": 16,
+      "counters": 0,
+      "deaths": 57,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10145,
+      "inserts": 6,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        48.58,
+        90.62,
+        133.08,
+        180,
+        223.27
+      ],
+      "hit": 5.28,
+      "take": 19.52,
+      "duration": 223.27,
+      "dead": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "run": [
+        7.83,
+        10.2,
+        7.42,
+        8.75,
+        8.75
+      ],
+      "gap": 1,
+      "passes": 19,
+      "steals": 12,
+      "upsets": 4,
+      "stolen": 22,
+      "counters": 0,
+      "deaths": 87,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10146,
+      "inserts": 7,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        37.33,
+        76.93,
+        129.52,
+        176.38,
+        215.65
+      ],
+      "hit": 5.42,
+      "take": 19.58,
+      "duration": 215.65,
+      "dead": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        8.47,
+        8,
+        8.92,
+        9.63,
+        8.85
+      ],
+      "gap": 1,
+      "passes": 10,
+      "steals": 8,
+      "upsets": 2,
+      "stolen": 17,
+      "counters": 0,
+      "deaths": 74,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10147,
+      "inserts": 9,
+      "forced": 5,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        36.82,
+        104.75,
+        167.88,
+        205.4
+      ],
+      "hit": 5.32,
+      "take": 19.22,
+      "duration": 205.4,
+      "dead": [
+        0,
+        2,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.68,
+        8.72,
+        10.02,
+        8.4
+      ],
+      "gap": 2,
+      "passes": 16,
+      "steals": 9,
+      "upsets": 4,
+      "stolen": 25,
+      "counters": 0,
+      "deaths": 77,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10148,
+      "inserts": 7,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        71.3,
+        109.32,
+        182.55,
+        221.73,
+        272.93
+      ],
+      "hit": 5.32,
+      "take": 19.23,
+      "duration": 272.93,
+      "dead": [
+        0,
+        2,
+        1,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        11.98,
+        7.8,
+        7.92,
+        7.73,
+        9.42
+      ],
+      "gap": 1,
+      "passes": 31,
+      "steals": 19,
+      "upsets": 1,
+      "stolen": 12,
+      "counters": 0,
+      "deaths": 107,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10149,
+      "inserts": 11,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        55.57,
+        111.68,
+        151.72,
+        249.43
+      ],
+      "hit": 5.13,
+      "take": 18.8,
+      "duration": 249.43,
+      "dead": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        10.77,
+        8.6,
+        8.85,
+        9.28
+      ],
+      "gap": 2,
+      "passes": 34,
+      "steals": 23,
+      "upsets": 10,
+      "stolen": 16,
+      "counters": 0,
+      "deaths": 100,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10150,
+      "inserts": 9,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        36.15,
+        83.77,
+        126.67,
+        179.87,
+        225.75
+      ],
+      "hit": 5.25,
+      "take": 19.37,
+      "duration": 225.75,
+      "dead": [
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.63,
+        8.83,
+        8.82,
+        9.12,
+        8.57
+      ],
+      "gap": 1,
+      "passes": 19,
+      "steals": 11,
+      "upsets": 3,
+      "stolen": 13,
+      "counters": 1,
+      "deaths": 86,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10151,
+      "inserts": 11,
+      "forced": 6,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        39.42,
+        115.48,
+        214.72,
+        256.63,
+        296.18
+      ],
+      "hit": 5.4,
+      "take": 20.3,
+      "duration": 296.18,
+      "dead": [
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        7.72,
+        7.15,
+        7.92,
+        8.92,
+        9.43
+      ],
+      "gap": 1,
+      "passes": 34,
+      "steals": 32,
+      "upsets": 8,
+      "stolen": 29,
+      "counters": 1,
+      "deaths": 114,
+      "spawnKills": 15
+    },
+    {
+      "seed": 10152,
+      "inserts": 7,
+      "forced": 1,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        51.87,
+        103.35,
+        141.62,
+        177.38
+      ],
+      "hit": 5.33,
+      "take": 19.38,
+      "duration": 177.38,
+      "dead": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        7.85,
+        7.13,
+        7.63,
+        7.42
+      ],
+      "gap": 2,
+      "passes": 13,
+      "steals": 6,
+      "upsets": 2,
+      "stolen": 18,
+      "counters": 1,
+      "deaths": 67,
+      "spawnKills": 4
+    },
+    {
+      "seed": 10153,
+      "inserts": 7,
+      "forced": 0,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        47.17,
+        85.8,
+        121.92,
+        166.7
+      ],
+      "hit": 5.43,
+      "take": 19.57,
+      "duration": 166.7,
+      "dead": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.07,
+        7.3,
+        7.35,
+        7.53
+      ],
+      "gap": 2,
+      "passes": 12,
+      "steals": 7,
+      "upsets": 3,
+      "stolen": 13,
+      "counters": 0,
+      "deaths": 59,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10154,
+      "inserts": 7,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        35.52,
+        74.8,
+        122.35,
+        191.77
+      ],
+      "hit": 5.23,
+      "take": 18.73,
+      "duration": 191.77,
+      "dead": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.63,
+        7.22,
+        9.1,
+        7.42
+      ],
+      "gap": 2,
+      "passes": 19,
+      "steals": 11,
+      "upsets": 3,
+      "stolen": 18,
+      "counters": 0,
+      "deaths": 74,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10155,
+      "inserts": 9,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        36.17,
+        78.58,
+        117.5,
+        186.63,
+        223.08
+      ],
+      "hit": 5.22,
+      "take": 19.35,
+      "duration": 223.08,
+      "dead": [
+        0,
+        0,
+        2,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.7,
+        7.1,
+        7.77,
+        9.75,
+        7.28
+      ],
+      "gap": 1,
+      "passes": 17,
+      "steals": 11,
+      "upsets": 5,
+      "stolen": 12,
+      "counters": 0,
+      "deaths": 83,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10156,
+      "inserts": 12,
+      "forced": 7,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "times": [
+        58.75,
+        134.37,
+        186.67,
+        227.2,
+        302.75
+      ],
+      "hit": 5.3,
+      "take": 19.03,
+      "duration": 302.75,
+      "dead": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.8,
+        11.35,
+        7.8,
+        11.17,
+        7.3
+      ],
+      "gap": 2,
+      "passes": 35,
+      "steals": 27,
+      "upsets": 7,
+      "stolen": 23,
+      "counters": 3,
+      "deaths": 118,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10157,
+      "inserts": 10,
+      "forced": 4,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        48.98,
+        111.68,
+        170.53,
+        224.47
+      ],
+      "hit": 5.37,
+      "take": 19.93,
+      "duration": 224.47,
+      "dead": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.57,
+        7.47,
+        7.32,
+        10
+      ],
+      "gap": 2,
+      "passes": 27,
+      "steals": 19,
+      "upsets": 8,
+      "stolen": 26,
+      "counters": 1,
+      "deaths": 85,
+      "spawnKills": 4
+    },
+    {
+      "seed": 10158,
+      "inserts": 8,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        55.23,
+        111.72,
+        201.33,
+        249.13,
+        289.58
+      ],
+      "hit": 5.35,
+      "take": 20.68,
+      "duration": 289.58,
+      "dead": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        9.38,
+        7.58,
+        9.9,
+        7.9,
+        7.65
+      ],
+      "gap": 1,
+      "passes": 34,
+      "steals": 23,
+      "upsets": 4,
+      "stolen": 25,
+      "counters": 1,
+      "deaths": 106,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10159,
+      "inserts": 6,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        36.9,
+        74.2,
+        154.72,
+        192,
+        246.93
+      ],
+      "hit": 5.22,
+      "take": 19.17,
+      "duration": 246.93,
+      "dead": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.98,
+        7.42,
+        10.03,
+        7.68,
+        10.4
+      ],
+      "gap": 1,
+      "passes": 25,
+      "steals": 14,
+      "upsets": 0,
+      "stolen": 28,
+      "counters": 3,
+      "deaths": 92,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10160,
+      "inserts": 8,
+      "forced": 7,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        39.97,
+        85.27,
+        140.05,
+        185.25,
+        246.8
+      ],
+      "hit": 5.23,
+      "take": 20.37,
+      "duration": 246.8,
+      "dead": [
+        1,
+        2,
+        1,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        8.73,
+        7.13,
+        10.3,
+        8.48,
+        9.33
+      ],
+      "gap": 1,
+      "passes": 26,
+      "steals": 10,
+      "upsets": 3,
+      "stolen": 19,
+      "counters": 2,
+      "deaths": 96,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10161,
+      "inserts": 9,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        37.78,
+        79.7,
+        130.42,
+        210.15
+      ],
+      "hit": 5.35,
+      "take": 19.92,
+      "duration": 210.15,
+      "dead": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        9.02,
+        9.83,
+        8.43,
+        8.68
+      ],
+      "gap": 2,
+      "passes": 24,
+      "steals": 11,
+      "upsets": 5,
+      "stolen": 16,
+      "counters": 0,
+      "deaths": 82,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10162,
+      "inserts": 9,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        50.92,
+        126.83,
+        166.25,
+        206.17
+      ],
+      "hit": 5.13,
+      "take": 20.23,
+      "duration": 206.17,
+      "dead": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        9.12,
+        10.2,
+        8.37,
+        7.5
+      ],
+      "gap": 2,
+      "passes": 25,
+      "steals": 15,
+      "upsets": 6,
+      "stolen": 21,
+      "counters": 1,
+      "deaths": 84,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10163,
+      "inserts": 6,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "times": [
+        48.18,
+        102.3,
+        142.15,
+        181.68
+      ],
+      "hit": 5.22,
+      "take": 19.2,
+      "duration": 181.68,
+      "dead": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "run": [
+        9.28,
+        7.67,
+        7.22,
+        6.97
+      ],
+      "gap": 2,
+      "passes": 11,
+      "steals": 8,
+      "upsets": 2,
+      "stolen": 20,
+      "counters": 1,
+      "deaths": 68,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10164,
+      "inserts": 10,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        53.6,
+        145.43,
+        247.45,
+        289.28,
+        325.5
+      ],
+      "hit": 5.37,
+      "take": 19.93,
+      "duration": 325.5,
+      "dead": [
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.58,
+        9.53,
+        7.7,
+        7.35,
+        7.45
+      ],
+      "gap": 1,
+      "passes": 46,
+      "steals": 27,
+      "upsets": 9,
+      "stolen": 21,
+      "counters": 3,
+      "deaths": 126,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10165,
+      "inserts": 6,
+      "forced": 1,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        36.45,
+        89.67,
+        129.38,
+        189.33,
+        228.12
+      ],
+      "hit": 5.23,
+      "take": 19.43,
+      "duration": 228.12,
+      "dead": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.72,
+        8.25,
+        9.65,
+        7.42,
+        6.98
+      ],
+      "gap": 1,
+      "passes": 16,
+      "steals": 10,
+      "upsets": 4,
+      "stolen": 19,
+      "counters": 1,
+      "deaths": 84,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10166,
+      "inserts": 8,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        39.33,
+        111.75,
+        167.2,
+        203.3,
+        239.48
+      ],
+      "hit": 5.05,
+      "take": 18.32,
+      "duration": 239.48,
+      "dead": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.37,
+        9.25,
+        8.62,
+        7.38,
+        7.43
+      ],
+      "gap": 1,
+      "passes": 24,
+      "steals": 13,
+      "upsets": 4,
+      "stolen": 20,
+      "counters": 0,
+      "deaths": 89,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10167,
+      "inserts": 8,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        38.65,
+        84.42,
+        121.43,
+        187.28,
+        227.87
+      ],
+      "hit": 5.38,
+      "take": 19.95,
+      "duration": 227.87,
+      "dead": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "run": [
+        7.87,
+        9.22,
+        7.33,
+        8.65,
+        9.05
+      ],
+      "gap": 1,
+      "passes": 15,
+      "steals": 5,
+      "upsets": 2,
+      "stolen": 22,
+      "counters": 0,
+      "deaths": 85,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10168,
+      "inserts": 6,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        59.33,
+        136.82,
+        172.35,
+        210.13,
+        250.1
+      ],
+      "hit": 5.38,
+      "take": 19.43,
+      "duration": 250.1,
+      "dead": [
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        10.48,
+        8.37,
+        7.48,
+        7.38,
+        7.67
+      ],
+      "gap": 1,
+      "passes": 18,
+      "steals": 9,
+      "upsets": 3,
+      "stolen": 17,
+      "counters": 2,
+      "deaths": 91,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10169,
+      "inserts": 6,
+      "forced": 3,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        38.33,
+        78.07,
+        142.55,
+        180.2,
+        223.03
+      ],
+      "hit": 5.33,
+      "take": 20.18,
+      "duration": 223.03,
+      "dead": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        8.43,
+        7.57,
+        8.97,
+        7.02,
+        9.68
+      ],
+      "gap": 1,
+      "passes": 21,
+      "steals": 10,
+      "upsets": 2,
+      "stolen": 26,
+      "counters": 2,
+      "deaths": 84,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10170,
+      "inserts": 15,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        38.73,
+        124.35,
+        193.98,
+        250.93,
+        288.95
+      ],
+      "hit": 5.23,
+      "take": 20.35,
+      "duration": 288.95,
+      "dead": [
+        1,
+        1,
+        0,
+        0,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "run": [
+        8.25,
+        7.58,
+        7.53,
+        8.47,
+        9.23
+      ],
+      "gap": 2,
+      "passes": 32,
+      "steals": 22,
+      "upsets": 10,
+      "stolen": 28,
+      "counters": 1,
+      "deaths": 106,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10171,
+      "inserts": 8,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        42.28,
+        82.3,
+        136.48,
+        209.65,
+        252.62
+      ],
+      "hit": 5.27,
+      "take": 20.47,
+      "duration": 252.62,
+      "dead": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.68,
+        8.42,
+        7.37,
+        8.75,
+        9.6
+      ],
+      "gap": 1,
+      "passes": 26,
+      "steals": 16,
+      "upsets": 6,
+      "stolen": 23,
+      "counters": 0,
+      "deaths": 96,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10172,
+      "inserts": 11,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        62.9,
+        128.5,
+        186.87,
+        231.33,
+        289.38
+      ],
+      "hit": 5.22,
+      "take": 19.47,
+      "duration": 289.38,
+      "dead": [
+        0,
+        0,
+        1,
+        2,
+        2
+      ],
+      "missing": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.48,
+        8.9,
+        10.05,
+        8.15,
+        7.25
+      ],
+      "gap": 2,
+      "passes": 34,
+      "steals": 22,
+      "upsets": 6,
+      "stolen": 20,
+      "counters": 1,
+      "deaths": 112,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10173,
+      "inserts": 4,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        0,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        1
+      ],
+      "times": [
+        38.93,
+        80.63,
+        120.43
+      ],
+      "hit": 5.35,
+      "take": 19.8,
+      "duration": 120.43,
+      "dead": [
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.22,
+        9.05,
+        8.48
+      ],
+      "gap": 3,
+      "passes": 6,
+      "steals": 4,
+      "upsets": 1,
+      "stolen": 14,
+      "counters": 0,
+      "deaths": 40,
+      "spawnKills": 4
+    },
+    {
+      "seed": 10174,
+      "inserts": 12,
+      "forced": 5,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        115.02,
+        171.07,
+        222.22,
+        271.75,
+        322.42
+      ],
+      "hit": 5.25,
+      "take": 19.93,
+      "duration": 322.42,
+      "dead": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.32,
+        7.82,
+        8.12,
+        9.97,
+        8.98
+      ],
+      "gap": 1,
+      "passes": 37,
+      "steals": 22,
+      "upsets": 4,
+      "stolen": 26,
+      "counters": 2,
+      "deaths": 125,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10175,
+      "inserts": 5,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        57.07,
+        97.13,
+        133.82,
+        174.13
+      ],
+      "hit": 5.18,
+      "take": 19.05,
+      "duration": 174.13,
+      "dead": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.87,
+        8.93,
+        7.2,
+        7.17
+      ],
+      "gap": 2,
+      "passes": 15,
+      "steals": 10,
+      "upsets": 2,
+      "stolen": 15,
+      "counters": 3,
+      "deaths": 64,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10176,
+      "inserts": 9,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        53.82,
+        93.07,
+        148.45,
+        187.87,
+        227.13
+      ],
+      "hit": 5.13,
+      "take": 19.3,
+      "duration": 227.13,
+      "dead": [
+        1,
+        2,
+        2,
+        2,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.32,
+        8.88,
+        9,
+        8.57,
+        8.62
+      ],
+      "gap": 1,
+      "passes": 17,
+      "steals": 7,
+      "upsets": 2,
+      "stolen": 20,
+      "counters": 1,
+      "deaths": 85,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10177,
+      "inserts": 5,
+      "forced": 2,
+      "winner": 1,
+      "points": [
+        0,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        1
+      ],
+      "times": [
+        59.52,
+        112.73,
+        150.55
+      ],
+      "hit": 5.43,
+      "take": 19.98,
+      "duration": 150.55,
+      "dead": [
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.75,
+        8.68,
+        6.98
+      ],
+      "gap": 3,
+      "passes": 18,
+      "steals": 13,
+      "upsets": 3,
+      "stolen": 13,
+      "counters": 0,
+      "deaths": 57,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10178,
+      "inserts": 5,
+      "forced": 8,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        63.15,
+        109.92,
+        169.18,
+        205.53
+      ],
+      "hit": 5.28,
+      "take": 19.23,
+      "duration": 205.53,
+      "dead": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        7.7,
+        9.27,
+        10.35,
+        7.95
+      ],
+      "gap": 2,
+      "passes": 20,
+      "steals": 13,
+      "upsets": 2,
+      "stolen": 17,
+      "counters": 3,
+      "deaths": 75,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10179,
+      "inserts": 5,
+      "forced": 3,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        56.62,
+        96.83,
+        135.22,
+        173.03,
+        237.02
+      ],
+      "hit": 5.23,
+      "take": 27.52,
+      "duration": 237.02,
+      "dead": [
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.63,
+        7.78,
+        7.17,
+        7.62,
+        9.17
+      ],
+      "gap": 1,
+      "passes": 20,
+      "steals": 11,
+      "upsets": 2,
+      "stolen": 25,
+      "counters": 1,
+      "deaths": 89,
+      "spawnKills": 3
+    },
+    {
+      "seed": 10180,
+      "inserts": 6,
+      "forced": 0,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        35.87,
+        77.63,
+        122.6,
+        168.18
+      ],
+      "hit": 5.13,
+      "take": 19.28,
+      "duration": 168.18,
+      "dead": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.52,
+        9.45,
+        7.17,
+        9.18
+      ],
+      "gap": 2,
+      "passes": 13,
+      "steals": 9,
+      "upsets": 2,
+      "stolen": 16,
+      "counters": 1,
+      "deaths": 64,
+      "spawnKills": 9
+    },
+    {
+      "seed": 10181,
+      "inserts": 9,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        41.42,
+        101.38,
+        137.93,
+        201.88,
+        254.92
+      ],
+      "hit": 5.38,
+      "take": 19.2,
+      "duration": 254.92,
+      "dead": [
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        9.55,
+        8.87,
+        7.27,
+        9.15,
+        9.33
+      ],
+      "gap": 1,
+      "passes": 24,
+      "steals": 13,
+      "upsets": 4,
+      "stolen": 10,
+      "counters": 0,
+      "deaths": 98,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10182,
+      "inserts": 7,
+      "forced": 4,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        36.1,
+        93.18,
+        160.13,
+        200.68
+      ],
+      "hit": 5.17,
+      "take": 20.07,
+      "duration": 200.68,
+      "dead": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.25,
+        7.82,
+        10.92,
+        9.27
+      ],
+      "gap": 2,
+      "passes": 23,
+      "steals": 11,
+      "upsets": 2,
+      "stolen": 22,
+      "counters": 0,
+      "deaths": 79,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10183,
+      "inserts": 10,
+      "forced": 7,
+      "winner": 0,
+      "points": [
+        3,
+        0
+      ],
+      "goals": [
+        0,
+        0,
+        0
+      ],
+      "times": [
+        74.87,
+        131.95,
+        218
+      ],
+      "hit": 5.3,
+      "take": 19.63,
+      "duration": 218,
+      "dead": [
+        1,
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8,
+        9.87,
+        10.3
+      ],
+      "gap": 3,
+      "passes": 28,
+      "steals": 20,
+      "upsets": 5,
+      "stolen": 24,
+      "counters": 2,
+      "deaths": 84,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10184,
+      "inserts": 9,
+      "forced": 0,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        92.65,
+        127.83,
+        208.87,
+        260.02,
+        311.18
+      ],
+      "hit": 5.35,
+      "take": 19.33,
+      "duration": 311.18,
+      "dead": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        8.58,
+        7.35,
+        7.6,
+        9.1,
+        8.9
+      ],
+      "gap": 1,
+      "passes": 35,
+      "steals": 19,
+      "upsets": 2,
+      "stolen": 28,
+      "counters": 1,
+      "deaths": 113,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10185,
+      "inserts": 13,
+      "forced": 7,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "times": [
+        57.67,
+        100.22,
+        194.4,
+        270.98,
+        319.05
+      ],
+      "hit": 5.22,
+      "take": 19.53,
+      "duration": 319.05,
+      "dead": [
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.75,
+        7.32,
+        7.25,
+        7.37,
+        9.25
+      ],
+      "gap": 2,
+      "passes": 46,
+      "steals": 31,
+      "upsets": 12,
+      "stolen": 30,
+      "counters": 2,
+      "deaths": 127,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10186,
+      "inserts": 10,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "times": [
+        34.97,
+        123.12,
+        159.45,
+        204.97,
+        244.07
+      ],
+      "hit": 5.38,
+      "take": 18.33,
+      "duration": 244.07,
+      "dead": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.47,
+        8.55,
+        7.5,
+        7.65,
+        7.95
+      ],
+      "gap": 1,
+      "passes": 14,
+      "steals": 8,
+      "upsets": 4,
+      "stolen": 21,
+      "counters": 1,
+      "deaths": 82,
+      "spawnKills": 13
+    },
+    {
+      "seed": 10187,
+      "inserts": 10,
+      "forced": 4,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        40.22,
+        85.87,
+        128.52,
+        195.07,
+        231.58
+      ],
+      "hit": 5.32,
+      "take": 19.63,
+      "duration": 231.58,
+      "dead": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        8.65,
+        7.35,
+        8.07,
+        9.12,
+        8.05
+      ],
+      "gap": 1,
+      "passes": 18,
+      "steals": 8,
+      "upsets": 3,
+      "stolen": 22,
+      "counters": 0,
+      "deaths": 87,
+      "spawnKills": 12
+    },
+    {
+      "seed": 10188,
+      "inserts": 8,
+      "forced": 4,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        37.8,
+        126.18,
+        172.7,
+        231.7
+      ],
+      "hit": 5.23,
+      "take": 19.43,
+      "duration": 231.7,
+      "dead": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.97,
+        9.6,
+        8.1,
+        7.57
+      ],
+      "gap": 2,
+      "passes": 29,
+      "steals": 15,
+      "upsets": 7,
+      "stolen": 18,
+      "counters": 1,
+      "deaths": 92,
+      "spawnKills": 8
+    },
+    {
+      "seed": 10189,
+      "inserts": 7,
+      "forced": 0,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        36.05,
+        72.83,
+        122.28,
+        163.37,
+        219.48
+      ],
+      "hit": 5.23,
+      "take": 19.03,
+      "duration": 219.48,
+      "dead": [
+        0,
+        0,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.58,
+        7.75,
+        7.27,
+        7.9,
+        7.52
+      ],
+      "gap": 1,
+      "passes": 15,
+      "steals": 9,
+      "upsets": 1,
+      "stolen": 17,
+      "counters": 0,
+      "deaths": 80,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10190,
+      "inserts": 11,
+      "forced": 10,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "times": [
+        36.67,
+        190.18,
+        226.97,
+        322.45,
+        389.55
+      ],
+      "hit": 5.27,
+      "take": 19.28,
+      "duration": 389.55,
+      "dead": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        8.8,
+        8.52,
+        7.3,
+        7.52,
+        8.82
+      ],
+      "gap": 2,
+      "passes": 51,
+      "steals": 37,
+      "upsets": 15,
+      "stolen": 41,
+      "counters": 2,
+      "deaths": 151,
+      "spawnKills": 11
+    },
+    {
+      "seed": 10191,
+      "inserts": 11,
+      "forced": 6,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        42.73,
+        90.57,
+        150.4,
+        222.65,
+        326
+      ],
+      "hit": 5.3,
+      "take": 18.97,
+      "duration": 326,
+      "dead": [
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.6,
+        8.55,
+        10.62,
+        7.33,
+        9.93
+      ],
+      "gap": 1,
+      "passes": 47,
+      "steals": 28,
+      "upsets": 6,
+      "stolen": 22,
+      "counters": 0,
+      "deaths": 130,
+      "spawnKills": 13
+    },
+    {
+      "seed": 10192,
+      "inserts": 8,
+      "forced": 7,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        37,
+        101.03,
+        158.4,
+        212.87,
+        252.18
+      ],
+      "hit": 5.23,
+      "take": 19.38,
+      "duration": 252.18,
+      "dead": [
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "run": [
+        7.5,
+        8.52,
+        9.33,
+        7.22,
+        8.37
+      ],
+      "gap": 1,
+      "passes": 23,
+      "steals": 15,
+      "upsets": 6,
+      "stolen": 13,
+      "counters": 2,
+      "deaths": 91,
+      "spawnKills": 7
+    },
+    {
+      "seed": 10193,
+      "inserts": 10,
+      "forced": 4,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "times": [
+        37.7,
+        112.32,
+        157.42,
+        199.82,
+        242.72
+      ],
+      "hit": 5.28,
+      "take": 20.13,
+      "duration": 242.72,
+      "dead": [
+        1,
+        0,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.47,
+        7.97,
+        7.85,
+        8.85,
+        8.85
+      ],
+      "gap": 2,
+      "passes": 30,
+      "steals": 23,
+      "upsets": 10,
+      "stolen": 27,
+      "counters": 2,
+      "deaths": 96,
+      "spawnKills": 10
+    },
+    {
+      "seed": 10194,
+      "inserts": 8,
+      "forced": 7,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "times": [
+        37.22,
+        101.58,
+        163.02,
+        244.22
+      ],
+      "hit": 5.32,
+      "take": 19.37,
+      "duration": 244.22,
+      "dead": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.58,
+        8.28,
+        8.75,
+        9.42
+      ],
+      "gap": 2,
+      "passes": 29,
+      "steals": 22,
+      "upsets": 8,
+      "stolen": 27,
+      "counters": 1,
+      "deaths": 95,
+      "spawnKills": 12
+    },
+    {
+      "seed": 10195,
+      "inserts": 6,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        1
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "times": [
+        67.87,
+        113.43,
+        151.78,
+        189.88
+      ],
+      "hit": 5.23,
+      "take": 19.57,
+      "duration": 189.88,
+      "dead": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "run": [
+        7.5,
+        8.73,
+        9.1,
+        9.18
+      ],
+      "gap": 2,
+      "passes": 20,
+      "steals": 14,
+      "upsets": 1,
+      "stolen": 17,
+      "counters": 3,
+      "deaths": 71,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10196,
+      "inserts": 9,
+      "forced": 2,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "times": [
+        38.12,
+        76.02,
+        137.68,
+        181.45,
+        234.3
+      ],
+      "hit": 5.1,
+      "take": 20.02,
+      "duration": 234.3,
+      "dead": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.57,
+        7.53,
+        7.8,
+        8.43,
+        10.05
+      ],
+      "gap": 2,
+      "passes": 25,
+      "steals": 14,
+      "upsets": 6,
+      "stolen": 25,
+      "counters": 1,
+      "deaths": 90,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10197,
+      "inserts": 8,
+      "forced": 5,
+      "winner": 1,
+      "points": [
+        2,
+        3
+      ],
+      "goals": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        37.7,
+        74.15,
+        160.55,
+        218.95,
+        282.73
+      ],
+      "hit": 5.23,
+      "take": 20.62,
+      "duration": 282.73,
+      "dead": [
+        1,
+        0,
+        1,
+        2,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.22,
+        7.55,
+        8.6,
+        8.13,
+        9.32
+      ],
+      "gap": 1,
+      "passes": 37,
+      "steals": 27,
+      "upsets": 3,
+      "stolen": 28,
+      "counters": 3,
+      "deaths": 113,
+      "spawnKills": 6
+    },
+    {
+      "seed": 10198,
+      "inserts": 12,
+      "forced": 1,
+      "winner": 1,
+      "points": [
+        1,
+        3
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "times": [
+        36.03,
+        75.25,
+        127.05,
+        188.07
+      ],
+      "hit": 5.22,
+      "take": 19.48,
+      "duration": 188.07,
+      "dead": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.38,
+        8.73,
+        7.52,
+        9.23
+      ],
+      "gap": 2,
+      "passes": 19,
+      "steals": 11,
+      "upsets": 5,
+      "stolen": 19,
+      "counters": 2,
+      "deaths": 72,
+      "spawnKills": 5
+    },
+    {
+      "seed": 10199,
+      "inserts": 8,
+      "forced": 1,
+      "winner": 0,
+      "points": [
+        3,
+        2
+      ],
+      "goals": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        35.5,
+        95.15,
+        134.68,
+        174.23,
+        212.75
+      ],
+      "hit": 5.35,
+      "take": 19.38,
+      "duration": 212.75,
+      "dead": [
+        0,
+        2,
+        0,
+        2,
+        1
+      ],
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "entries": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "run": [
+        7.4,
+        7.6,
+        7.82,
+        7.55,
+        8.87
+      ],
+      "gap": 2,
+      "passes": 12,
+      "steals": 7,
+      "upsets": 3,
+      "stolen": 12,
+      "counters": 1,
+      "deaths": 77,
+      "spawnKills": 5
+    }
+  ]
+}

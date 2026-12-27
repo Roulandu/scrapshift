@@ -3,6 +3,8 @@ export const tuning = {
   light: { start: 0.075, stop: 0.09, turn: 0.095, dash: 32, cost: 13 },
   medium: { start: 0.1, stop: 0.12, turn: 0.135, dash: 29, cost: 15 },
   heavy: { start: 0.155, stop: 0.175, turn: 0.195, dash: 25, cost: 17 },
+  actionWindow: 0.1,
+  pickupWindow: 0.125,
   jumpBuffer: 0.14,
   edge: 0.095,
   ads: 0.16,

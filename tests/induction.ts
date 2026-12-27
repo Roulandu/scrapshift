@@ -39,6 +39,11 @@ for (const replay of [false, true]) {
     g.boss.hp,
     g.events.filter((e) => e.type === "counter"),
   );
+  assert.ok(
+    g.events.some(
+      (e) => e.type === "damage" && e.source === 0 && e.stolen && e.amount! > 0,
+    ),
+  );
   assert.equal(stages.size, 6);
   assert.equal(g.winner, 0);
   assert.equal(g.events.filter((e) => e.recovered).length, replay ? 0 : 1);
