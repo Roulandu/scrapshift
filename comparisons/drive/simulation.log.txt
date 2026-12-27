@@ -1,0 +1,107 @@
+> scrapshift@6.0.0-preview.1 test
+> tsx tests/induction.ts && tsx tests/drive.ts && tsx tests/simulation.ts && tsx tests/operations.ts && tsx tests/geometry.ts && tsx tests/workshop.ts && tsx tests/replica.ts
+
+[ 0, 1, 2, 3, 4, 5 ] 0 4.699999999999989 { x: 0.3307946312692575, y: 0, z: -30.7312191570724 } 0 [
+  {
+    type: 'counter',
+    pos: { x: 0.9228635348864215, y: 2.5, z: -23.09079166961145 },
+    id: 0,
+    text: '夺械反杀 · 电磁炮',
+    gear: 'rail',
+    hand: 'right',
+    victim: 3
+  }
+]
+[ 0, 1, 2, 3, 4, 5 ] 0 4.699999999999989 { x: 0.3307946312692575, y: 0, z: -30.7312191570724 } 0 [
+  {
+    type: 'counter',
+    pos: { x: 0.9228635348864215, y: 2.5, z: -23.09079166961145 },
+    id: 0,
+    text: '夺械反杀 · 电磁炮',
+    gear: 'rail',
+    hand: 'right',
+    victim: 3
+  }
+]
+Core and salvage contests: closest wins, ties replay and both seats can win
+Drive ramps, braking, classic response and buffered jump passed
+Priming, relay requirements, interception and starter equipment passed
+Edge grace, expired input, three mass bands, dash cost and reticle vs core selection passed
+Salvage, overtime, missiles, cover and independent random streams OK
+idle [ 0, 3 ] 107 [
+  [ 0, 0, 0 ],
+  [ 5, 0, 2 ],
+  [ 2, 0, 4 ],
+  [ 4, 1, 3 ],
+  [ 9, 0, 2 ],
+  [ 4, 2, 5 ]
+]
+auto [ 2, 3 ] 281 [
+  [ 11, 2, 4 ],
+  [ 22, 0, 7 ],
+  [ 15, 0, 16 ],
+  [ 14, 0, 5 ],
+  [ 29, 2, 1 ],
+  [ 17, 1, 8 ]
+]
+idle [ 0, 3 ] 129 [
+  [ 0, 0, 0 ],
+  [ 7, 0, 5 ],
+  [ 5, 0, 8 ],
+  [ 3, 1, 3 ],
+  [ 7, 1, 2 ],
+  [ 11, 1, 10 ]
+]
+auto [ 3, 2 ] 228 [
+  [ 10, 0, 9 ],
+  [ 21, 1, 6 ],
+  [ 12, 2, 5 ],
+  [ 9, 0, 5 ],
+  [ 22, 1, 5 ],
+  [ 9, 1, 9 ]
+]
+idle [ 0, 3 ] 108 [
+  [ 0, 0, 0 ],
+  [ 5, 0, 2 ],
+  [ 4, 0, 4 ],
+  [ 4, 1, 2 ],
+  [ 7, 1, 3 ],
+  [ 5, 1, 5 ]
+]
+auto [ 3, 1 ] 183 [
+  [ 7, 2, 8 ],
+  [ 17, 0, 3 ],
+  [ 10, 1, 9 ],
+  [ 7, 1, 8 ],
+  [ 13, 0, 3 ],
+  [ 8, 0, 9 ]
+]
+0 能源争夺 3/0 133 s 0 boss 220 kills 4,16,6,7,11,4
+0 钢铁歼灭 18/16 74 s 0 boss 0 kills 7,9,2,1,5,10
+0 移动阵线 60/20 116 s 0 boss 220 kills 8,16,4,4,9,6
+0 赏金回收 10/7 34 s 0 boss 220 kills 2,6,2,3,0,4
+0 巨像围猎 0/1 210 s 1 boss 313 kills 2,11,12,42,11,13
+1 能源争夺 3/0 37 s 0 boss 220 kills 1,5,4,1,1,1
+1 钢铁歼灭 17/18 63 s 1 boss 0 kills 5,11,1,7,7,4
+1 移动阵线 60/33 137 s 0 boss 220 kills 6,15,13,5,11,10
+1 赏金回收 10/9 41 s 0 boss 0 kills 5,4,3,4,5,1
+1 巨像围猎 1/0 80 s 0 boss 0 kills 1,7,6,20,4,2
+2 能源争夺 3/0 94 s 0 boss 220 kills 7,15,3,5,4,7
+2 钢铁歼灭 18/16 70 s 0 boss 220 kills 6,10,2,1,9,6
+2 移动阵线 60/19 117 s 0 boss 220 kills 10,13,7,7,6,7
+2 赏金回收 8/10 39 s 1 boss 0 kills 3,6,2,4,3,3
+2 巨像围猎 1/0 69 s 0 boss 0 kills 2,4,6,11,6,6
+3 能源争夺 3/2 66 s 0 boss 220 kills 4,6,3,2,5,2
+3 钢铁歼灭 17/18 67 s 1 boss 220 kills 7,5,5,2,6,10
+3 移动阵线 60/34 134 s 0 boss 0 kills 12,15,8,6,13,6
+3 赏金回收 6/10 34 s 1 boss 135 kills 1,3,4,1,6,3
+3 巨像围猎 1/0 67 s 0 boss 0 kills 2,3,5,17,4,0
+Launch, thermal vent, charge, denial, expiration, contest, rotation and timeout checks passed
+M-07 LOD 0 146324 base triangles excluding decals and particles
+M-07 LOD 1 45126 base triangles excluding decals and particles
+100 compatible loadouts deployed and respawned
+Enemy module capture, player loss, AI salvage, repeat capture without duplicate credit passed
+Shell geometry, paints, serial transfer, validation and legacy migration checks passed
+Network loadout: own recovery earns nothing, enemy capture credited once
+4 maps x 6 seats: perspective, score, sectors, pilot, salvage, input, interpolation and stale frames passed
+Dock priming, charge, carrier and dedicated core key replicated on both teams

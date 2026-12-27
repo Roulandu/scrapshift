@@ -1,0 +1,107 @@
+SCRAPSHIFT 6.0 combat preview - Chromium and loopback client checks
+All seats and questionnaire test cases automated. No human sample included.
+
+--- controls-F ---
+BJS - [22:14:07]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation low 1103
+quality 1 width 1600
+quality 2 width 1600
+All presets, garage modules, ADS x2, firing, pause/resume, blur, IndexedDB and offline requests checked
+errors []
+
+--- drive-compare-F ---
+BJS - [22:13:04]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation
+
+--- range-F ---
+target [ 3, 'right', 'M07/cowl/3/1/1' ]
+detached [ 'empty', true, true, true, true ]
+airborne [ 2.677800416946411, true ]
+salvaged [ 'rail', 'M07/rail/0/1/0', true, true, true ]
+WebGPU, heat enabled, frames refracted, heat after release [ false, true, 4, false ]
+20 reset cycles released unused painted meshes and retained active arms
+Wall occlusion, fade, recovery, shoulders and ADS passed {
+  near: [ 0.08409755077294612, -13.720245724884299, 0 ],
+  releasing: 0.1432642174396128,
+  right: 2.03,
+  left: -2.0262977592198483,
+  wide: 1.0700016708052684,
+  aim: 0.6366500027761387,
+  boom: 1,
+  visible: 1
+}
+
+--- input-export-F ---
+Synthetic standard pad dash, fire, disconnect, keyboard jump and offline export passed 4 18 [
+   5.2,  7.2, 10.5,
+  16.5,  7.7,  7.2,
+  17.6, 16.1
+]
+
+--- pointer-F ---
+Test-only capture/release installed before page scripts on two pages and reloads. No native pointer lock.
+Offline game: virtual capture, synthetic fire, recoil, pause and release OK
+
+--- salvage-F ---
+salvage { id: 4, gear: 'rail', source: -1, map: 0, mode: 0, match: 1 }
+3.0 migration, live pickup, reload, left/right transfer, next deployment and stale tab rejection all passed
+
+--- language-F ---
+Both languages, operation descriptions, settings, control guide, HUD, scoreboard and all workshop tabs passed
+
+--- training-F ---
+[ '工坊试射　/　固定靶　·　不计战绩与回收', '伤害 38　/　命中 6 / 14　/　拆除 1' ]
+Live test range: target disarm, moving aim, reset, B, Esc and isolation passed
+
+--- sortie-F ---
+phase 1
+phase 2
+phase 3
+phase 4
+phase 5
+phase 6
+01 / EMERGENCY START
+撤离成功
+
+R-13 已击毁。回到机库，在仓库中查看回收的电磁炮。
+
+行动用时
+15 s
+拆卸 / 夺械反杀
+2 / 1
+带战利品回工坊
+导出本局数据
+返回主菜单
+Recovered 电磁炮　#0001
+R-13 · 紧急启动
+右臂
+左臂
+
+--- debrief-F ---
+Clash result, death reasons, local JSON, restart, audio budget and cleanup [ 12, 18 ] 2 { active: 8, max: 89, played: 1037 }
+
+--- delivery-F ---
+50 render cycles, 450 persisted edits, JS heap after GC (MiB) [ 29, 29, 29, 30, 30 ]
+Immediate snapshot 31 57
+Committed snapshot 31 57 delay ms 0
+Static build, no external resources, persisted edits, fallback and export without storage passed
+
+--- preview-latest ---
+Filtered round distribution, seed details and timed replay passed
+Video playback passed [ 1280, 720 ]
+Video playback passed [ 1440, 810 ]
+Synthetic forms only. Offline export, duplicate, invalid and returning-player filters passed
+
+--- packaged-final ---
+Standalone server, health, game HTML and JS bundle passed
+Protocol 5 explicitly rejected
+Six automated WS seats, reciprocal damage and synchronized disarm 2.5 136 175.48
+Drop-in, AI takeover, room isolation, co-op capacity and host permissions OK
+
+--- take6 ---
+No input: AI began moving the idle pilot at 0.7
+Resuming control stopped the autopilot 0.9
+Reconnect recovered seat 3, expired token rejected after 18015 ms
+
+--- online6 ---
+seat retained after reload
+new host 3 AI reclaimed seat 0 [ -8.479, 0, -19.284 ]
+Independent browsers: link, seats, map sync, input, AI, reconnect, succession OK
