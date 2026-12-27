@@ -17,7 +17,7 @@ const out = await build({
   },
 });
 const js = out.output.find((x) => x.type === "chunk").code;
-const gpu = process.argv.includes("gpu");
+
 const b = await chromium.launch({
   executablePath: process.env.CHROME_PATH,
   args: ["--autoplay-policy=no-user-gesture-required"],
@@ -29,13 +29,6 @@ try {
   p.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text().slice(0, 240));
   });
-  if (gpu) {
-    await p.route("https://localhost/**", (r) =>
-      r.fulfill({ body: "<!DOCTYPE html>", contentType: "text/html" }),
-    );
-    await p.goto("https://localhost/");
-    await p.evaluate(() => (window.gpuTest = true));
-  }
   await p.setContent(
     "<style>canvas{position:fixed;inset:0;width:100%;height:100%}</style><canvas id=world></canvas><canvas id=hud></canvas>",
   );

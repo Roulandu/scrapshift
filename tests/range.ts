@@ -53,6 +53,26 @@ async function run() {
   }
   return {
     draw,
+    recycle() {
+      let max = 0;
+      const paintCallbacks = view.coats.refreshers.length;
+      const gun = view.rigs[0].node("gun1")!;
+      for (let n = 0; n < 20; n++) {
+        const fresh = view.piece("blade", 0, -1, 0);
+        const other = view.piece("shot", 4, -1, 0);
+        fresh.dispose();
+        other.dispose();
+        view.reset();
+        max = Math.max(max, view.coats.refreshers.length);
+      }
+      frame();
+      return [
+        gun.isDisposed(),
+        gun.getTotalVertices() > 0,
+        max <= paintCallbacks,
+        !view.templates.has("M07/blade/0/-1/0"),
+      ];
+    },
     cameraRoute() {
       view.reset();
       a.focused = false;

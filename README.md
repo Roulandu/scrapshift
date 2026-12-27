@@ -112,7 +112,7 @@ M-07「浪涌」采用宽肩、内嵌头盔与斜切胸甲，新增独立机械�
 - `node tests/controls.mjs` 检查全部画质档、车库预览、两种精瞄键、开火、失焦和存档。加参数 `gpu` 切换 WebGPU。
 - `node tests/performance.mjs` 和 `node tests/performance.mjs gpu` 依次测试两条渲染路径，各测 60 秒以上，记录保存到 `comparisons`。浏览器以 1920 × 1080 运行，并拦截外部 HTTP 请求。
 - `node tests/drive-compare.mjs` 复拍当前版本，旧版需将 5.0 单文件放到 `.qa/v5.html` 后加参数 `old`。
-- `npm run pace --silent -- 100` 复测 100 局。浏览器下用 `node tests/input-export.mjs` 验证手柄模拟与导出，`node tests/preview.mjs` 验证对照页和匿名表。
+- `npm run pace --silent -- 100` 复测 100 局。更新三组 JSON 后用 `node scripts/pace-view.mjs` 校验同组样本并生成离线分布图数据。浏览器下用 `node tests/input-export.mjs` 验证手柄模拟与导出，`node tests/preview.mjs` 验证对照页和匿名表。
 - `node tests/sortie.mjs` 用浏览器模拟键鼠通关并重新录制紧急启动，`node tests/dock-reel.mjs` 录制 90 秒 AI 对战。两者都会覆盖对应录像。
 - `node tests/fields.mjs all` 依次部署全部组合，附加 `gpu` 切换后端。无参数运行会拍摄精选地图画面和部署页。
 - `node tests/reel.mjs` 会在实际浏览器中操作车库和四个战场，并录制游戏画布和 Web Audio 输出。`node tests/gallery.mjs` 检查图集滑块、图片与视频。加环境变量 `SITE_URL` 可一起检查站点。

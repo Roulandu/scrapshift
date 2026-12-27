@@ -338,12 +338,16 @@ export class Kit {
   mesh(mat: Material, name = "plate") {
     const m = new Mesh(name, mat.getScene()),
       v = new VertexData();
-    v.positions = this.xyz;
-    v.indices = this.indices;
-    v.normals = this.n;
-    v.colors = this.rgb;
-    v.uvs = this.uv;
-    v.tangents = this.tan;
+    // Templates outlive a round. Retain compact GPU-width buffers, not growable JS arrays.
+    v.positions = Float32Array.from(this.xyz);
+    v.indices =
+      this.xyz.length / 3 > 65535
+        ? Uint32Array.from(this.indices)
+        : Uint16Array.from(this.indices);
+    v.normals = Float32Array.from(this.n);
+    v.colors = Float32Array.from(this.rgb);
+    v.uvs = Float32Array.from(this.uv);
+    v.tangents = Float32Array.from(this.tan);
     v.applyToMesh(m);
     m.material = mat;
     m.receiveShadows = true;

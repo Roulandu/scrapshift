@@ -23,6 +23,14 @@ export class Livery {
   current = factory();
   pool: Trophy[] = [];
   refreshers: Array<() => void> = [];
+  private meshRefreshers = new Map<Mesh, () => void>();
+  release(mesh: Mesh) {
+    const refresh = this.meshRefreshers.get(mesh);
+    if (!refresh) return;
+    this.meshRefreshers.delete(mesh);
+    const at = this.refreshers.indexOf(refresh);
+    if (at >= 0) this.refreshers.splice(at, 1);
+  }
   set(
     design: Design,
     items: Trophy[],
@@ -89,6 +97,7 @@ export class Livery {
       m.setVerticesData("color", color, true);
       m.setVerticesData("uv", uv, true);
     };
+    this.meshRefreshers.set(m, update);
     this.refreshers.push(update);
     update();
   }

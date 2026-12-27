@@ -16,6 +16,7 @@ const names = [
   "pointer-isolation",
   "delivery",
   "input-export",
+  "debrief",
   "preview",
   "training",
   "salvage",

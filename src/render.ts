@@ -413,6 +413,13 @@ export class View {
     for (const m of this.loot.values()) m.dispose();
     this.loot.clear();
     this.fx.reset();
+    // Retain live rigs and their shared geometry. Release unused loadout variants between sorties.
+    for (const [key, mesh] of this.templates) {
+      if (mesh.geometry?.meshes.length !== 1) continue;
+      this.coats.release(mesh);
+      this.templates.delete(key);
+      mesh.dispose();
+    }
     for (const r of this.rigs) {
       r.guard =
         r.walk =

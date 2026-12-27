@@ -30,7 +30,7 @@ try {
     await p.locator("[data-do=back]").click();
   }
   const usage = [];
-  const started=Date.now();
+  const started = Date.now();
   for (let i = 0; i < Number(process.env.ROUNDS || 50); i++) {
     await p.locator("[data-do=play]:visible").click();
     await p.waitForSelector("[data-do=resume]", { state: "hidden" });
@@ -40,12 +40,22 @@ try {
     await session.send("HeapProfiler.collectGarbage");
     const heap = await session.send("Runtime.getHeapUsage");
     const mb = Math.round(heap.usedSize / 1048576);
-    console.log("Match", i + 1, mb, "MiB JS heap after GC", Math.round((Date.now()-started)/1000),"s");
+    const backing = Math.round(heap.backingStorageSize / 1048576);
+    console.log(
+      "Match",
+      i + 1,
+      mb,
+      "MiB JS heap after GC",
+      backing,
+      "MiB backing storage",
+      Math.round((Date.now() - started) / 1000),
+      "s",
+    );
     usage.push(mb);
   }
   if (usage.length >= 10) assert.ok(usage.at(-1) < usage[9] + 15);
   assert.deepEqual(errors, []);
-  console.log("PASS",usage.length,"complete matches, no page exceptions");
+  console.log("PASS", usage.length, "complete matches, no page exceptions");
 } finally {
   await browser.close();
 }

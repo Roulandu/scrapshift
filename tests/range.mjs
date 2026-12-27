@@ -87,6 +87,10 @@ try {
     thrust,
   );
   assert.deepEqual(thrust, [gpu, true, 4, false]);
+  assert.deepEqual(await action("recycle"), [false, true, true, true]);
+  console.log(
+    "20 reset cycles released unused painted meshes and retained active arms",
+  );
   const camera = await action("cameraRoute");
   assert.ok(
     camera.near[0] < 0.24 && camera.near[1] > -14.2 && camera.near[2] < 1,

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import R from "@dimforge/rapier3d-compat";
-import { Match, idle, type Input } from "../src/match";
+import { Drive, handling, tuning } from "../src/drive";
+import { Match, idle, step, type Input } from "../src/match";
 import { p, selectField } from "../src/arena";
 await R.init();
 selectField(0);
@@ -100,4 +101,64 @@ console.log("Drive ramps, braking, classic response and buffered jump passed");
 }
 console.log(
   "Priming, relay requirements, interception and starter equipment passed",
+);
+
+{
+  const jump = { ...idle(), jump: true };
+  const d = new Drive();
+  assert.equal(d.jump(idle(), true, step), false);
+  for (let i = 0; i < 4; i++) d.jump(idle(), false, step);
+  assert.equal(d.jump(jump, false, step), true, "jump 83 ms past an edge");
+  assert.equal(d.jump(jump, false, step), false, "no fresh jump in midair");
+  for (let i = 0; i < 9; i++) d.jump(idle(), false, step);
+  assert.equal(d.jump(idle(), true, step), false, "expired buffered jump");
+  const c = new Drive();
+  c.jump(idle(), true, step);
+  for (let i = 0; i < 6; i++) c.jump(idle(), false, step);
+  assert.equal(c.jump(jump, false, step), false, "expired edge grace");
+}
+for (const type of ["light", "medium", "heavy"] as const) {
+  const g = new Match(166, 1),
+    m = g.player;
+  if (type === "light") m.kit.left = "blade";
+  if (type === "heavy") m.kit.legs = "tank";
+  assert.equal(handling(m), tuning[type]);
+  const move = { ...idle(), z: 1 };
+  const first = m.drive.move(m, move, step, 9).vz;
+  assert.ok(Math.abs(first - (step * 9) / tuning[type].start) < 1e-6);
+  for (let n = 0; n < 12; n++) m.drive.move(m, move, step, 9);
+  m.drive.move(m, { ...move, z: -1 }, step, 9);
+  assert.ok(m.drive.z > 0 && m.drive.z < 9);
+  g.updateMech(m, { ...move, dash: true });
+  assert.ok(Math.abs(m.speed - tuning[type].dash) < 1e-5);
+  assert.equal(m.energy, 100 - m.mass - tuning[type].cost);
+  g.dispose();
+}
+for (const action of ["right", "left", "core"]) {
+  const g = new Match(44, 0),
+    m = g.player;
+  g.unlock = 1;
+  m.pos = p();
+  g.drop("blade", p(-1.8, 0.2, 0), 4);
+  g.drop("rail", p(2, 0.2, 0), 3);
+  const aim = p(2, 0.2, 0);
+  assert.equal(g.nearby(m, 3.2, aim)?.gear, "rail");
+  g.tick({
+    ...idle(),
+    use: true,
+    aim,
+    alt: action === "left",
+    coreOnly: action === "core",
+  });
+  if (action === "core") {
+    assert.equal(g.carrier, m);
+    assert.equal(m.salvage, 0);
+  } else {
+    assert.equal(g.carrier, null);
+    assert.equal(m.kit[action === "left" ? "left" : "right"], "rail");
+  }
+  g.dispose();
+}
+console.log(
+  "Edge grace, expired input, three mass bands, dash cost and reticle vs core selection passed",
 );

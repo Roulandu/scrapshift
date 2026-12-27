@@ -33,6 +33,32 @@ try {
       shot,
     );
   }
+  for (const [k, count, short] of [
+    [0, 29, 26],
+    [1, 39, 18],
+    [2, 32, 0],
+    [-1, 100, 44],
+  ]) {
+    await p.locator('[data-set="' + k + '"]').click();
+    assert.equal(await p.locator("#dist button").count(), count);
+    assert.equal(await p.locator("#dist button.fast").count(), short);
+  }
+  await p.locator("#dist button").nth(10).click();
+  assert.match(await p.locator("#matchInfo").innerText(), /840/);
+  await p.locator("[data-at='25']").click();
+  await p.waitForFunction(
+    () => document.querySelector("video").currentTime >= 25,
+  );
+  await p
+    .locator("video")
+    .first()
+    .evaluate((v) => {
+      v.pause();
+      v.currentTime = 0;
+    });
+  console.log(
+    "Filtered round distribution, seed details and timed replay passed",
+  );
   assert.equal(await p.locator("video").count(), 2);
   for (const v of await p.locator("video").all()) {
     await v.evaluate((el) => {
@@ -82,6 +108,7 @@ try {
     data,
     { ...data, id: "other", again: "0" },
     { ...data, id: "repeat", fresh: "0" },
+    { ...data, id: "old", build: "previous" },
     {},
   ];
   await p.locator("summary").click();
@@ -97,7 +124,7 @@ try {
   );
   assert.match(
     await p.locator("#total").innerText(),
-    /首次玩家 2 人.*独立完成 100%[\s\S]*排除非首次或无效记录 2 份/,
+    /首次玩家 2 人.*独立完成 100%[\s\S]*排除非首次、其他版本或无效记录 3 份/,
   );
   assert.deepEqual(errors, []);
   console.log(
