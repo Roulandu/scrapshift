@@ -517,6 +517,14 @@ export class Fx {
       this.nextSmoke = t + 0.104;
       for (const m of g.bots) {
         if (m.dead) continue;
+        for(const k of ["right","left","back","legs"] as const){
+          const ratio=m.armor[k]/(k==="legs"?90:k==="back"?55:65);
+          if(ratio>.55||m.size>1)continue;
+          const at=offset(m.pos,m.yaw,k==="right"?1.02:k==="left"?-1.02:0,k==="legs"?.84:2.52,k==="back"?-.86:0);
+          if(ratio>0&&ratio<=.25)this.get("smoke",at,.58,.29,p(-.34,1.41,.1));
+          if(ratio>0&&Math.random()<.2)this.burst(at,2);
+          if(!ratio&&g.clock-m.lastHit<1.1&&Math.random()<.5)this.get("arc",at,.11,.32);
+        }
         if (m.hp < 72)
           this.get(
             "smoke",

@@ -224,8 +224,11 @@ export class Rig {
           warning.material = this.v.warning;
           this.parts.push(warning);
         }
-      } else if (a > 0 && ["empty", "shield"].includes(m.kit.left))
-        add("gun1", "pulse", body, 0.64, 2.21, 0.34);
+      } else {
+        const joint=add("socket"+a,"lock",body,.931*a,2.56,-.06,a);
+        joint.rotation.z=a*Math.PI/2;joint.scaling.setAll(1.65);
+        if(a>0&&["empty","shield"].includes(m.kit.left))add("gun1","pulse",body,.64,2.21,.34);
+      }
       if (m.kit.legs === "spring") {
         const hip = add("hip" + a, "hip", this.root, 0.537 * a, 1.58, 0, a);
         const shin = add("shin" + a, "shin", hip, 0, -0.55, 0, a);
@@ -387,7 +390,7 @@ export class Rig {
     const body = this.node("body")!,
       head = this.node("head")!;
     body.rotation.set(
-      this.lean +
+      this.lean - m.ramWindup*1.25+
         this.damp -
         this.hit * 0.044 -
         0.046 * Math.max(...this.recoil),
@@ -541,7 +544,7 @@ export class Rig {
         this.lean;
       arm.position.y =
         2.581 + (0.023 * phase - 0.049 * this.travel[j]) + 0.086 * this.stance;
-      arm.rotation.y = -s * (0.139 - 0.071 * this.stance) + this.yawLag * 0.22;
+      arm.rotation.y = -s * (0.139 - 0.071 * this.stance+(g==="blade"?m.charge[hand]*4:0)) + this.yawLag * 0.22;
       // Roll the elbow outward so the angled forearm clears the shoulder silhouette.
       const brace =
         !this.id && !this.v.garage && ["gat", "rail", "shot"].includes(g)

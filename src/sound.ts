@@ -170,6 +170,9 @@ export class Sound {
     const tone = (f: number, t: number, l: number, g: number) =>
       this.play(f, t, l, g * v, pan);
     switch (e.type) {
+      case "overload":tone(726,72,.5,.45);noise(7700,250,.23,.36);break;
+      case "windup":noise(310,3400,.11,.4);break;
+      case "counter":tone(303,1090,.21,.4);break;
       case "charge":
         tone(159, 1250, 0.38, 0.22);
         break;

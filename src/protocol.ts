@@ -121,6 +121,7 @@ export function snapshot(g: Match, round: number) {
       energy: num(b.energy),
       dead: num(b.dead),
       dash: num(b.dash),
+      guardLock:num(b.guardLock),ramWindup:num(b.ramWindup),spool:b.spool,
       immune: num(b.immune),
       lastHit: num(b.lastHit),
       f: +b.boost + 2 * +b.focused + 4 * +b.shield,

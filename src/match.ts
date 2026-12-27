@@ -100,6 +100,10 @@ export class Mech {
   dz = 0;
   boost = false;
   shield = false;
+  guardLock=0;
+  ramWindup=0;
+  salvo=0;
+  spool={right:0,left:0};
   cd = { right: 0, left: 0, skill: 0, ram: 0, dash: 0, use: 0, vent: 0 };
   charge = { right: 0, left: 0 };
   heat = { right: 0, left: 0 };
@@ -188,7 +192,7 @@ const guns = {
   rail: [84, 1.25, 0.0015, 120, 38, 1],
   pulse: [17, 0.28, 0.009, 58, 8, 1],
   blade: [86, 0.66, 0.01, 5, 10, 1],
-  pod: [64, 5, 0, 65, 0, 1],
+  pod: [43, 5, 0, 65, 0, 1],
 };
 const hitboxes: [
   Slot | "body",
@@ -460,12 +464,14 @@ export class Match {
       (d.issued !== undefined ? d.issued !== m.id : !d.registered);
     m.issued[k] = claim ? undefined : d.issued;
     m.registered[k] = this.controlled(m.id) || d.registered;
+    if(k==="back")m.salvo=0;
     m.kit[k] = d.gear;
     m.takenFrom[k]=d.owner;
     m.armor[k] = durability[k];
     m.salvage++;
     m.cd.use = 0.4;
     if (k === "left" || k === "right") {
+      m.spool[k]=0;
       m.heat[k] = 0;
       m.charge[k] = 0;
       m.cd[k] = 0;
@@ -555,6 +561,7 @@ export class Match {
     ) {
       b.energy = Math.max(0, b.energy - damage * 0.34);
       damage *= 0.22;
+      if(b.energy<1){b.guardLock=1.35;b.shield=false;this.emit("overload",b,"护盾过载");}
     }
     if (key !== "body" && b.kit[key] !== "empty") {
       b.armor[key] -= damage;
@@ -668,7 +675,7 @@ export class Match {
         )
           continue;
         if (clear(along(hit.end, dir, -0.05), b.eye))
-          this.hurt(b, owner, "body", 37);
+          this.hurt(b, owner, "body", 23);
       }
       this.events.push({
         type: "detonate",
@@ -681,27 +688,7 @@ export class Match {
       });
     }
   }
-  shoot(m: Mech, hand: "right" | "left" | "skill", aim: Point) {
-    let g = hand === "skill" ? ("pod" as Gear) : m.kit[hand];
-    if (
-      ["empty", "shield"].includes(g) &&
-      hand === "right" &&
-      ["empty", "shield"].includes(m.kit.left)
-    )
-      g = "pulse";
-    if (m.cd[hand] > 0 || !(g in guns)) return;
-    const [damage, delay, spread, range, heat, n] =
-      guns[g as keyof typeof guns];
-    m.cd[hand] = delay;
-    if (hand !== "skill") {
-      m.heat[hand] += heat;
-      if (m.heat[hand] >= 100) {
-        m.heat[hand] = 100;
-        m.cd[hand] = 2.1;
-        if (this.controlled(m.id))
-          this.emit("info", m, labels[hand] + "过热 · 冷却中");
-      }
-    }
+  barrel(m:Mech,hand:"right"|"left"|"skill",aim:Point){
     const joint = offset(
       m.pos,
       m.yaw,
@@ -714,6 +701,31 @@ export class Match {
     const origin =
       blocked < 1 ? along(m.eye, arm, Math.max(0, blocked - 0.015)) : joint;
     const dir = blocked < 1 ? unit(arm) : unit(delta(origin, aim));
+
+    return {origin,dir,blocked:blocked<1||wall(origin,dir)<Math.min(2.9,length(delta(origin,aim))-.04)};
+  }
+  shoot(m: Mech, hand: "right" | "left" | "skill", aim: Point) {
+    let g = hand === "skill" ? ("pod" as Gear) : m.kit[hand];
+    if (
+      ["empty", "shield"].includes(g) &&
+      hand === "right" &&
+      ["empty", "shield"].includes(m.kit.left)
+    )
+      g = "pulse";
+    if (m.cd[hand] > 0 || !(g in guns)) return;
+    const [damage, delay, spread, range, heat, n] =
+      guns[g as keyof typeof guns];
+    m.cd[hand] = g==="gat"&&hand!=="skill"?delay+.066*(1-m.spool[hand]):delay;
+    if (hand !== "skill") {
+      m.heat[hand] += heat;
+      if (m.heat[hand] >= 100) {
+        m.heat[hand] = 100;
+        m.cd[hand] = 2.1;
+        if (this.controlled(m.id))
+          this.emit("info", m, labels[hand] + "过热 · 冷却中");
+      }
+    }
+    const {origin,dir}=this.barrel(m,hand,aim);
     if (g === "pod") {
       this.missiles.push({ pos: origin, dir, owner: m, left: range });
       this.events.push({
@@ -791,7 +803,8 @@ export class Match {
     m.focused = !!i.focus;
 
     const jet = m.kit.back === "jet" && this.carrier !== m;
-    m.shield = !!(
+    m.guardLock=Math.max(0,m.guardLock-dt);
+    m.shield = !m.guardLock&&!!(
       ((i.left && m.kit.left === "shield") ||
         (i.right &&
           m.kit.right === "shield" &&
@@ -900,10 +913,12 @@ export class Match {
         0,
         m.heat[k] - dt * (m.cd[k] > 0.4 || !i[k] ? 53 : 12),
       );
-      if (m.kit[k] === "rail") {
+      m.spool[k]=clamp(m.spool[k]+dt*(i[k]&&m.kit[k]==="gat"&&m.cd[k]<.4?2.7:-2.1),0,1);
+      if (m.kit[k] === "rail"||m.kit[k]==="blade") {
         if (i[k] && !m.cd[k] && !m.charge[k]) {
-          m.charge[k] = 0.32;
-          this.emit("charge", m);
+          const blade=m.kit[k]==="blade";
+          m.charge[k] = blade?.105:.32;
+          this.emit(blade?"windup":"charge", m,undefined,{hand:k});
         }
         if (
           m.charge[k] > 0 &&
@@ -912,9 +927,16 @@ export class Match {
           this.shoot(m, k, aim);
       } else if (i[k]) this.shoot(m, k, aim);
     }
-    if (i.skill && m.kit.back === "pod") this.shoot(m, "skill", aim);
+    if(m.kit.back!=="pod")m.salvo=0;
+    if (i.skill && m.kit.back === "pod"&&!m.cd.skill) {
+      this.shoot(m,"skill",aim);m.salvo=.19;
+    }else if(m.salvo>0&&(m.salvo=Math.max(0,m.salvo-dt))===0){
+      const cd=m.cd.skill;m.cd.skill=0;this.shoot(m,"skill",aim);m.cd.skill=cd;
+    }
     if (i.ram && !m.cd.ram) {
-      m.cd.ram = 1.6;
+      m.cd.ram = 1.6;m.ramWindup=.09;this.emit("windup",m);
+    }
+    if(m.ramWindup>0&&(m.ramWindup=Math.max(0,m.ramWindup-dt))===0){
       this.emit("ram", m);
       for (const b of this.bots)
         if (
@@ -1259,6 +1281,7 @@ export class Match {
           mech.drive=new Drive();
           mech.pos = spawn.pos;
           mech.yaw = spawn.yaw;
+          mech.ramWindup=mech.salvo=mech.guardLock=0;
           mech.vy = mech.dash = mech.nextThink = 0;
           mech.hp = 220;
           mech.energy = 100;

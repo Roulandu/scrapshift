@@ -37,6 +37,7 @@ export class Hud {
   defended = false;
   hurtAngle = 0;
   hurtTime = -1;
+  reason="";
   confirm = "";
   confirmed = -1;
   news: { txt: string; t: number }[] = [];
@@ -53,6 +54,8 @@ export class Hud {
     this.c.scale(d, d);
   }
   event(e: Effect, time: number) {
+    if(e.type==="boom"&&!e.id)this.reason=e.text||"";
+    if(e.type==="overload"&&!e.id){this.notice=english?"Shield overloaded":"护盾过载";this.until=time+1.35}
     if (e.type === "hit" && !e.id && e.dir) {
       this.hurtTime = time;
       this.hurtAngle = Math.atan2(e.dir.x, e.dir.z);
@@ -276,6 +279,11 @@ export class Hud {
         );
     }
     const aim = v.aim(g);
+    if(!m.dead){
+      const obstruction=(["left","right"] as const).filter(k=>!["shield","empty","blade"].includes(m.kit[k])&&g.barrel(m,k,aim.end).blocked);
+      if(obstruction.length)text(obstruction.map(k=>labels[k]).join(" / ")+(english?" · BLOCKED":" · 枪口受阻"),x,y-54*z,14,gold);
+      if(m.hp<=65)text(english?"HULL CRITICAL":"机体危急",145*z,h-131*z,15,red);
+    }
     c.save();
     c.translate(x, y);
     c.scale(z, z);
@@ -614,7 +622,10 @@ export class Hud {
         "left",
       );
       const heat = j < 2 ? m.heat[s as "right" | "left"] : 0;
-      bar(a + 145 * z, b - 9 * z, 73 * z, m.armor[s] / durability[s], blue);
+      const condition=m.armor[s]/durability[s];
+      bar(a+145*z,b-9*z,73*z,condition,condition<=.25?red:condition<=.55?gold:blue);
+      const wait=k==="shield"?m.guardLock:s==="legs"?m.cd.dash:s==="back"?m.cd.skill:m.cd[s];
+      if(wait>.2)text(wait.toFixed(1),a+241*z,b,13,gold,"right",true);
       if (heat)
         rect(
           a + 145 * z,
@@ -641,7 +652,12 @@ export class Hud {
             : "";
     if(d&&g.canTake(m))hint+="　/　"+key("KeyV")+(english?" Core":" 夺核");
     if (hint) {
-      rect(x - 185 * z, h * 0.67, 370 * z, 40 * z);
+      const width=Math.min(w-18,Math.max(370,hint.length*16+60)*z);
+      rect(x - width/2, h*.67,width,40*z);
+      if(d){
+        const k=socket(d.gear);
+        text(labels[k]+"  "+names[m.kit[k]]+"  →  "+names[d.gear],x,h*.67-9*z,14,"white");
+      }
       text(hint, x, h * 0.67 + 27 * z, 16, gold);
     }
     if (w > 920 && v.zoom < 0.1 && now < 9)
@@ -654,6 +670,7 @@ export class Hud {
     if (m.dead) {
       rect(0, 0, w, h, "#00152b77");
       text("机甲损毁", x, y - 25 * z, 36);
+      text(this.reason,x,y+58*z,16,gold);
       text("重新部署　" + Math.ceil(m.dead), x, y + 22 * z, 22, gold);
     }
     if (tab) {
