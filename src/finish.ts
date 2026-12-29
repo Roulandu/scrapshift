@@ -53,50 +53,7 @@ function harborProbe(scene: Scene, img: HTMLImageElement) {
   else c.drawImage(img, 0, 0, 1024, 320);
   const data = c.getImageData(0, 0, 1024, 320).data,
     N = 128;
-  const faces = Array.from({ length: 6 }, (_, f) => {
-    const a = new Uint8Array(N * N * 4);
-    for (let i = 0; i < N * N; i++) {
-      const u = (2 * ((i % N) + 0.5)) / N - 1,
-        v = (2 * (Math.floor(i / N) + 0.5)) / N - 1;
-      const [x, y, z] = [
-        [1, -v, -u],
-        [-1, -v, u],
-        [u, 1, v],
-        [u, -1, -v],
-        [u, -v, 1],
-        [-u, -v, -1],
-      ][f];
-      const h = y / Math.hypot(x, y, z),
-        t = Math.atan2(x, z) + Math.PI;
-      const X = Math.floor(t * 326) % 1024,
-        Y = Math.max(0, Math.floor(318 - h * 341)),
-        j = 4 * (Y * 1024 + X);
-      const crane =
-        !field &&
-        ((Math.sin(2 * t) > 0.2 && Math.abs(0.34 - h) < 0.03) ||
-          (Math.sin(11 * t) > 0.978 && h < 0.36));
-      const low = h < 0.08 + 0.09 * Math.sin(Math.floor(t * 13));
-      const rgb =
-        h < -0.09
-          ? [95, 105, 113]
-          : crane
-            ? [194, 96, 42]
-            : low
-              ? [45, 55, 65]
-              : [data[j], data[j + 1], data[j + 2]];
-      // Narrow cool sky and warm hangar reflections on polished barrel edges.
-      if (
-        !field &&
-        (Math.abs(h - 0.58) < 0.065 || (Math.sin(8 * t) > 0.915 && h > -0.41))
-      ) {
-        rgb[0] = 248;
-        rgb[1] = 222;
-        rgb[2] = 190;
-      }
-      a.set([...rgb, 255], 4 * i);
-    }
-    return a;
-  });
+  const faces = cubeFaces(N, data);
   const cube = new RawCubeTexture(scene, faces, N, 5, 0, true, false, 3);
   cube.gammaSpace = true;
   cube.lodGenerationScale = 0.78;
@@ -235,4 +192,53 @@ export class Optics {
       this.pipe.depthOfFieldEnabled = on;
     }
   }
+}
+
+function cubeFaces(N: number, data: ImageDataArray) {
+  const faces = Array.from({ length: 6 }, (_, f) => {
+    const a = new Uint8Array(N * N * 4);
+    for (let i = 0; i < N * N; i++) {
+      const u = (2 * ((i % N) + 0.5)) / N - 1,
+        v = (2 * (Math.floor(i / N) + 0.5)) / N - 1;
+      const [x, y, z] = [
+        [1, -v, -u],
+        [-1, -v, u],
+        [u, 1, v],
+        [u, -1, -v],
+        [u, -v, 1],
+        [-u, -v, -1],
+      ][f];
+      const h = y / Math.hypot(x, y, z),
+        t = Math.atan2(x, z) + Math.PI;
+      const X = Math.floor(t * 326) % 1024,
+        Y = Math.max(0, Math.floor(318 - h * 341)),
+        j = 4 * (Y * 1024 + X);
+      const crane =
+        !field &&
+        ((Math.sin(2 * t) > 0.2 && Math.abs(0.34 - h) < 0.03) ||
+          (Math.sin(11 * t) > 0.978 && h < 0.36));
+      const low = h < 0.08 + 0.09 * Math.sin(Math.floor(t * 13));
+      const rgb =
+        h < -0.09
+          ? [95, 105, 113]
+          : crane
+            ? [194, 96, 42]
+            : low
+              ? [45, 55, 65]
+              : [data[j], data[j + 1], data[j + 2]];
+      // Narrow cool sky and warm hangar reflections on polished barrel edges.
+      if (
+        !field &&
+        (Math.abs(h - 0.58) < 0.065 || (Math.sin(8 * t) > 0.915 && h > -0.41))
+      ) {
+        rgb[0] = 248;
+        rgb[1] = 222;
+        rgb[2] = 190;
+      }
+      a.set([...rgb, 255], 4 * i);
+    }
+    return a;
+  });
+
+  return faces;
 }

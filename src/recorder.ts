@@ -55,32 +55,9 @@ export class Recorder {
   }
   log(e: Effect, t: number) {
     const a = this.stats;
-    if (e.type === "intercept" && !e.id) a.intercepts++;
-    if (!e.id && e.type === "crossfire") a.crossfires++;
-    if (!e.id && e.type === "evade") a.evades++;
-    if (e.type === "take" && e.part === "back" && e.source === 0)
-      a.forcedDrops++;
-    if (e.type === "boom") {
-      if (e.id === 0) a.deaths++;
-      else if (e.source === 0) a.kills++;
-    }
-    if (e.id === 0 && ["fire", "launch"].includes(e.type)) a.shots++;
-    if (e.type === "damage" && e.source === 0) {
-      a.hits++;
-      a.damage += e.amount || 0;
-      if (e.stolen) a.stolenDamage += e.amount || 0;
-      a.firstHit ||= t;
-    }
-    if (e.type === "break" && e.source === 0) {
-      a.breaks++;
-      a.firstBreak ||= t;
-    }
-    if (e.type === "break" && !e.id) a.lost++;
-    if (e.type === "swap" && e.gear && !e.id) {
-      a.swaps++;
-      if ((e.source ?? -1) >= 3) a.stolen++;
-    }
-    if (e.type === "counter" && !e.id) a.counters++;
+    this.movement(e, a);
+    this.accuracy(e, a, t);
+    this.equipment(e, a, t);
     if (
       (e.id === 0 || e.source === 0) &&
       [
@@ -125,5 +102,40 @@ export class Recorder {
     );
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2500);
+  }
+
+  private movement(e: Effect, a: Recorder["stats"]) {
+    if (e.type === "intercept" && !e.id) a.intercepts++;
+    if (!e.id && e.type === "crossfire") a.crossfires++;
+    if (!e.id && e.type === "evade") a.evades++;
+    if (e.type === "take" && e.part === "back" && e.source === 0)
+      a.forcedDrops++;
+    if (e.type === "boom") {
+      if (e.id === 0) a.deaths++;
+      else if (e.source === 0) a.kills++;
+    }
+  }
+
+  private accuracy(e: Effect, a: Recorder["stats"], t: number) {
+    if (e.id === 0 && ["fire", "launch"].includes(e.type)) a.shots++;
+    if (e.type === "damage" && e.source === 0) {
+      a.hits++;
+      a.damage += e.amount || 0;
+      if (e.stolen) a.stolenDamage += e.amount || 0;
+      a.firstHit ||= t;
+    }
+  }
+
+  private equipment(e: Effect, a: Recorder["stats"], t: number) {
+    if (e.type === "break" && e.source === 0) {
+      a.breaks++;
+      a.firstBreak ||= t;
+    }
+    if (e.type === "break" && !e.id) a.lost++;
+    if (e.type === "swap" && e.gear && !e.id) {
+      a.swaps++;
+      if ((e.source ?? -1) >= 3) a.stolen++;
+    }
+    if (e.type === "counter" && !e.id) a.counters++;
   }
 }

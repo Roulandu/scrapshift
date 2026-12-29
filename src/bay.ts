@@ -5,7 +5,6 @@ import { CreatePlane } from "@babylonjs/core/Meshes/Builders/planeBuilder";
 import { TransformNode } from "@babylonjs/core/Meshes/transformNode";
 import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
 import { DynamicTexture } from "@babylonjs/core/Materials/Textures/dynamicTexture";
-import { color } from "./dock";
 // Maintenance bay. Fixtures have their own unlit meshes, all steelwork shares one draw call.
 export function serviceBay(v: View) {
   const root = new TransformNode("drydock 07", v.scene),
@@ -26,6 +25,32 @@ export function serviceBay(v: View) {
   b(0, 4.25, 7.7, 36, 10, 0.5, ink);
   b(0, 8.58, 1, 31, 0.4, 26, ink);
   // Inset servicing pit and concentric rotating platform.
+  turntable(iron, alloy, ink, c, k, amber, orange, blue, cool);
+  bayLighting(b, iron, alloy, ink, white, blue, cool, amber, orange);
+  servicePlatforms(b, ink, alloy, iron, amber, orange, k, white, c);
+  for (const [kit, mat] of [
+    [k, v.mat],
+    [blue, v.glow(cool)],
+    [amber, v.glow(orange)],
+    [white, v.glow(0xeaf6ff)],
+  ] as const) {
+    kit.mesh(mat, "bay").parent = root;
+  }
+  sectorSign(v, root);
+  return root;
+}
+
+function turntable(
+  iron: number,
+  alloy: number,
+  ink: number,
+  c: Kit["cyl"],
+  k: Kit,
+  amber: Kit,
+  orange: number,
+  blue: Kit,
+  cool: number,
+) {
   for (const [r, y, tint] of [
     [3.94, -0.054, iron],
     [3.54, -0.049, alloy],
@@ -66,6 +91,19 @@ export function serviceBay(v: View) {
     }
     if (j % 8 === 0) c(2.711 * x, 0.014, 2.711 * z, 0.056, 0.022, ink, "y", 8);
   }
+}
+
+function bayLighting(
+  b: Kit["box"],
+  iron: number,
+  alloy: number,
+  ink: number,
+  white: Kit,
+  blue: Kit,
+  cool: number,
+  amber: Kit,
+  orange: number,
+) {
   for (let j = -4; j <= 4; j++) {
     const x = j * 3.4;
     b(x, 3.2, 7.18, 3.29, 6.51, 0.48, iron, 0.084);
@@ -92,6 +130,19 @@ export function serviceBay(v: View) {
       amber.box(x + d * 0.94, 0.627, 5.786, 0.121, 0.046, 0.053, orange);
     }
   }
+}
+
+function servicePlatforms(
+  b: Kit["box"],
+  ink: number,
+  alloy: number,
+  iron: number,
+  amber: Kit,
+  orange: number,
+  k: Kit,
+  white: Kit,
+  c: Kit["cyl"],
+) {
   for (const s of [-1, 1]) {
     const x = s * 4.524;
     for (const z of [1.4, 4.68]) {
@@ -140,14 +191,9 @@ export function serviceBay(v: View) {
         ink,
       );
   }
-  for (const [kit, mat] of [
-    [k, v.mat],
-    [blue, v.glow(cool)],
-    [amber, v.glow(orange)],
-    [white, v.glow(0xeaf6ff)],
-  ] as const) {
-    kit.mesh(mat, "bay").parent = root;
-  }
+}
+
+function sectorSign(v: View, root: TransformNode) {
   const sign = CreatePlane("sector", { width: 3.602, height: 1.79 }, v.scene);
   const tex = new DynamicTexture(
       "bay signage",
@@ -173,5 +219,4 @@ export function serviceBay(v: View) {
   sign.material = m;
   sign.position.set(3.36, 4.146, 6.144);
   sign.parent = root;
-  return root;
 }

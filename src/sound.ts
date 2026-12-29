@@ -73,29 +73,7 @@ export class Sound {
       this.wind = c.createGain();
       this.wind.gain.value = 0;
       this.wind.connect(this.master);
-      for (const [hz, rate] of [
-        [352, 0.122],
-        [1040, 0.069],
-        [109, 0.32],
-      ]) {
-        const src = c.createBufferSource(),
-          filter = c.createBiquadFilter(),
-          lfo = c.createOscillator(),
-          gain = c.createGain();
-        src.buffer = this.noise;
-        src.loop = true;
-        src.playbackRate.value = 0.7 + rate;
-        filter.type = "lowpass";
-        filter.frequency.value = hz;
-        gain.gain.value = hz * 0.68;
-        lfo.frequency.value = rate;
-        lfo.connect(gain);
-        gain.connect(filter.frequency);
-        src.connect(filter);
-        filter.connect(this.wind);
-        lfo.start();
-        src.start();
-      }
+      this.windSources(c);
       this.rotor = c.createOscillator();
       this.rotor.type = "sawtooth";
       this.spin = c.createGain();
@@ -141,22 +119,7 @@ export class Sound {
       s.connect(oc);
       oc.connect(this.bus!);
     } else s.connect(this.bus!);
-    const schedule = (
-      src: AudioScheduledSourceNode,
-      filter?: BiquadFilterNode,
-    ) => {
-      src.onended = () => {
-        src.onended = null;
-        src.disconnect();
-        filter?.disconnect();
-        a.disconnect();
-        s.disconnect();
-        oc?.disconnect();
-        this.voices--;
-      };
-      src.start(t);
-      src.stop(t + len);
-    };
+    const schedule = this.scheduler(a, s, oc, t, len);
     if (hiss) {
       const src = c.createBufferSource(),
         filter = c.createBiquadFilter();
@@ -201,6 +164,66 @@ export class Sound {
       return;
     }
     if (["trail", "damage", "pellet", "info", "spawn"].includes(e.type)) return;
+    const { noise, tone, v, pan } = this.spatialMix(e, m);
+    this.playEvent(e, noise, tone, v, pan);
+    this.lowpass = 18000;
+    this.voiceLimit = 96;
+  }
+
+  private windSources(c: AudioContext) {
+    for (const [hz, rate] of [
+      [352, 0.122],
+      [1040, 0.069],
+      [109, 0.32],
+    ]) {
+      const src = c.createBufferSource(),
+        filter = c.createBiquadFilter(),
+        lfo = c.createOscillator(),
+        gain = c.createGain();
+      src.buffer = this.noise!;
+      src.loop = true;
+      src.playbackRate.value = 0.7 + rate;
+      filter.type = "lowpass";
+      filter.frequency.value = hz;
+      gain.gain.value = hz * 0.68;
+      lfo.frequency.value = rate;
+      lfo.connect(gain);
+      gain.connect(filter.frequency);
+      src.connect(filter);
+      filter.connect(this.wind!);
+      lfo.start();
+      src.start();
+    }
+  }
+
+  private scheduler(
+    a: GainNode,
+    s: StereoPannerNode,
+    oc: BiquadFilterNode | undefined,
+    t: number,
+    len: number,
+  ) {
+    const schedule = (
+      src: AudioScheduledSourceNode,
+      filter?: BiquadFilterNode,
+    ) => {
+      src.onended = () => {
+        src.onended = null;
+        src.disconnect();
+        filter?.disconnect();
+        a.disconnect();
+        s.disconnect();
+        oc?.disconnect();
+        this.voices--;
+      };
+      src.start(t);
+      src.stop(t + len);
+    };
+
+    return schedule;
+  }
+
+  private spatialMix(e: Effect, m: Mech) {
     this.voiceLimit = [
       "boom",
       "break",
@@ -227,89 +250,87 @@ export class Sound {
       this.play(f, t, l, g * v, pan, true);
     const tone = (f: number, t: number, l: number, g: number) =>
       this.play(f, t, l, g * v, pan);
-    switch (e.type) {
-      case "intercept":
-        noise(2500, 160, 0.36, 0.55);
-        tone(115, 39, 0.32, 0.46);
-        break;
-      case "overload":
-        tone(726, 72, 0.5, 0.45);
-        noise(7700, 250, 0.23, 0.36);
-        break;
-      case "windup":
-        noise(310, 3400, 0.11, 0.4);
-        break;
-      case "counter":
-        tone(303, 1090, 0.21, 0.4);
-        break;
-      case "charge":
-        tone(159, 1250, 0.38, 0.22);
-        break;
-      case "launch":
-        noise(8080, 344, 0.64, 0.86);
-        tone(235, 45, 0.43, 0.48);
-        break;
-      case "detonate":
-        noise(5500, 63, 1.13, 1.05);
-        tone(118, 23, 0.82, 0.91);
-        break;
-      case "fire":
-        if (e.gear === "gat") {
-          if (!e.id && this.context) this.lastGat = this.context.currentTime;
-          this.play(2850, 620, 0.045, 0.16 * v, pan, true, 0.028);
-          tone(326, 149, 0.077, 0.24);
-          noise(11953, 690, 0.084, 0.44);
-          tone(67, 38, 0.12, 0.29);
-        }
-        if (e.gear === "shot") {
-          this.play(618, 115, 0.126, 0.33 * v, pan, true, 0.193);
-          this.play(1421, 380, 0.093, 0.267 * v, pan, true, 0.327);
-          this.play(207, 112, 0.075, 0.25 * v, pan, false, 0.34);
-          tone(104, 26, 0.54, 0.78);
-          noise(8800, 194, 0.47, 1.22);
-          tone(419, 164, 0.21, 0.16);
-        }
-        if (e.gear === "rail") {
-          this.play(86, 27, 0.54, 0.51 * v, pan, false, 0.052);
-          this.play(2570, 329, 0.35, 0.2 * v, pan, true, 0.142);
-          tone(157, 24, 0.68, 0.93);
-          tone(2360, 171, 0.31, 0.19);
-          noise(10800, 332, 0.56, 0.83);
-        }
-        if (e.gear === "blade") {
-          noise(413, 8600, 0.23, 0.57);
-          tone(407, 976, 0.16, 0.25);
-          break;
-        }
-        if (e.surface === "shield") {
-          tone(919, 195, 0.23, 0.29);
-        }
-        if (e.surface === "metal" || e.surface === "armor")
-          tone(2264, 1614, 0.16, 0.087);
-        if (e.surface === "sea") noise(945, 6399, 0.31, 0.24);
-        if (e.surface === "ground") noise(300, 83, 0.17, 0.24);
-        if (e.gear === "rail") tone(1150, 38, 0.48, 0.42);
-        else tone(160, 32, 0.19, 0.46);
-        noise(6700, 100, e.gear === "gat" ? 0.15 : 0.35, 0.7);
 
-        break;
-      case "boom":
-      case "break":
-        if (e.source === 0) {
-          this.play(1240, 1744, 0.074, 0.2);
-          this.play(
-            e.type === "boom" ? 1910 : 1650,
-            812,
-            0.135,
-            0.2,
-            0,
-            false,
-            0.069,
-          );
-        }
-        noise(2600, 55, 0.88, 1.25);
-        tone(106, 22, 0.65, 0.78);
-        break;
+    return { noise, tone, v, pan };
+  }
+
+  private weaponReport(
+    e: Effect,
+    v: number,
+    pan: number,
+    tone: (f: number, t: number, l: number, g: number) => void,
+    noise: (f: number, t: number, l: number, g: number) => void,
+  ) {
+    if (e.gear === "gat") {
+      if (!e.id && this.context) this.lastGat = this.context.currentTime;
+      this.play(2850, 620, 0.045, 0.16 * v, pan, true, 0.028);
+      tone(326, 149, 0.077, 0.24);
+      noise(11953, 690, 0.084, 0.44);
+      tone(67, 38, 0.12, 0.29);
+    }
+    if (e.gear === "shot") {
+      this.play(618, 115, 0.126, 0.33 * v, pan, true, 0.193);
+      this.play(1421, 380, 0.093, 0.267 * v, pan, true, 0.327);
+      this.play(207, 112, 0.075, 0.25 * v, pan, false, 0.34);
+      tone(104, 26, 0.54, 0.78);
+      noise(8800, 194, 0.47, 1.22);
+      tone(419, 164, 0.21, 0.16);
+    }
+    if (e.gear === "rail") {
+      this.play(86, 27, 0.54, 0.51 * v, pan, false, 0.052);
+      this.play(2570, 329, 0.35, 0.2 * v, pan, true, 0.142);
+      tone(157, 24, 0.68, 0.93);
+      tone(2360, 171, 0.31, 0.19);
+      noise(10800, 332, 0.56, 0.83);
+    }
+  }
+
+  private hitSound(
+    e: Effect,
+    tone: (f: number, t: number, l: number, g: number) => void,
+    noise: (f: number, t: number, l: number, g: number) => void,
+  ) {
+    if (e.surface === "shield") {
+      tone(919, 195, 0.23, 0.29);
+    }
+    if (e.surface === "metal" || e.surface === "armor")
+      tone(2264, 1614, 0.16, 0.087);
+    if (e.surface === "sea") noise(945, 6399, 0.31, 0.24);
+    if (e.surface === "ground") noise(300, 83, 0.17, 0.24);
+    if (e.gear === "rail") tone(1150, 38, 0.48, 0.42);
+    else tone(160, 32, 0.19, 0.46);
+    noise(6700, 100, e.gear === "gat" ? 0.15 : 0.35, 0.7);
+  }
+
+  private breakSound(
+    e: Effect,
+    noise: (f: number, t: number, l: number, g: number) => void,
+    tone: (f: number, t: number, l: number, g: number) => void,
+  ) {
+    if (e.source === 0) {
+      this.play(1240, 1744, 0.074, 0.2);
+      this.play(
+        e.type === "boom" ? 1910 : 1650,
+        812,
+        0.135,
+        0.2,
+        0,
+        false,
+        0.069,
+      );
+    }
+    noise(2600, 55, 0.88, 1.25);
+    tone(106, 22, 0.65, 0.78);
+  }
+
+  private movementSounds(
+    noise: (f: number, t: number, l: number, g: number) => void,
+    tone: (f: number, t: number, l: number, g: number) => void,
+    v: number,
+    pan: number,
+    e: Effect,
+  ) {
+    switch (e.type) {
       case "step":
         noise(700, 3064, 0.19, 0.12);
         tone(377, 207, 0.068, 0.08);
@@ -341,7 +362,57 @@ export class Sound {
       case "score":
         this.play(315, 950, 0.46, 0.29);
     }
-    this.lowpass = 18000;
-    this.voiceLimit = 96;
+  }
+
+  private playEvent(
+    e: Effect,
+    noise: (f: number, t: number, l: number, g: number) => void,
+    tone: (f: number, t: number, l: number, g: number) => void,
+    v: number,
+    pan: number,
+  ) {
+    switch (e.type) {
+      case "intercept":
+        noise(2500, 160, 0.36, 0.55);
+        tone(115, 39, 0.32, 0.46);
+        break;
+      case "overload":
+        tone(726, 72, 0.5, 0.45);
+        noise(7700, 250, 0.23, 0.36);
+        break;
+      case "windup":
+        noise(310, 3400, 0.11, 0.4);
+        break;
+      case "counter":
+        tone(303, 1090, 0.21, 0.4);
+        break;
+      case "charge":
+        tone(159, 1250, 0.38, 0.22);
+        break;
+      case "launch":
+        noise(8080, 344, 0.64, 0.86);
+        tone(235, 45, 0.43, 0.48);
+        break;
+      case "detonate":
+        noise(5500, 63, 1.13, 1.05);
+        tone(118, 23, 0.82, 0.91);
+        break;
+      case "fire":
+        this.weaponReport(e, v, pan, tone, noise);
+        if (e.gear === "blade") {
+          noise(413, 8600, 0.23, 0.57);
+          tone(407, 976, 0.16, 0.25);
+          break;
+        }
+        this.hitSound(e, tone, noise);
+
+        break;
+      case "boom":
+      case "break":
+        this.breakSound(e, noise, tone);
+        break;
+      default:
+        this.movementSounds(noise, tone, v, pan, e);
+    }
   }
 }

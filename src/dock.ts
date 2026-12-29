@@ -27,6 +27,103 @@ export function dock(
   let seed = 9;
   const rand = () =>
     (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+  const sky = dockSky(scene, photos);
+  const sea = CreateGround("ocean", { width: 350, height: 350 }, scene);
+  sea.position.y = -2.2;
+  const water = new StandardMaterial("water", scene);
+  water.diffuseColor = color(0x097caa);
+  water.specularColor = color(0x9bffff);
+  sea.material = water;
+  const deck = dockPlatform(scene, rand, photos);
+  const k = new Kit(),
+    b = k.box.bind(k);
+  b(0, -1.6, 0, 64, 3.16, 88, dark);
+  containers(b);
+  dockRails(b);
+  k.industrial = true;
+  const solids = k.mesh(mat, "containers");
+  const distant = harborBackdrop(rand, mat);
+  const mirror = new MirrorTexture("reflections", 384, scene, false);
+  mirror.mirrorPlane = new MirrorPlane(0, -1, 0, -2.2);
+  mirror.renderList = [sky, distant, solids];
+  mirror.level = 0.76;
+  mirror.refreshRate = 4;
+  water.reflectionTexture = mirror;
+  const rings = [];
+  for (const z of [-35, 0, 35]) {
+    const r = CreateTorus(
+      "zone",
+      { diameter: z ? 8.8 : 6, thickness: 0.18, tessellation: 64 },
+      scene,
+    );
+    const m = new StandardMaterial("zone", scene);
+    m.emissiveColor = color(z === 0 ? yellow : z < 0 ? 0x18dfff : 0xff3838);
+    m.disableLighting = true;
+    r.position.set(0, 0.12, z);
+    r.material = m;
+    rings.push(r);
+  }
+  const details = port(scene, mat, water, rand);
+  return { details, solids, mirror, water, rings, deck, sky, sea, distant };
+}
+
+function blastMarkings(
+  kind: string,
+  b: Kit["box"],
+  x: number,
+  z: number,
+  s: number,
+  w: number,
+  h: number,
+  d: number,
+) {
+  if (kind === "blast") {
+    for (const u of [-1, 1]) {
+      b(x + u * 3.9, 2.3, z + s * 1.72, 0.73, 4.5, 0.39, steel);
+      b(x + u * 3.9, 3.42, z + s * 1.94, 0.42, 1.62, 0.09, orange);
+      b(x + u * 2.65, 3.74, z + s * 1.74, 1.43, 0.16, 0.14, 0xffdc88);
+      for (let j = 0; j < 3; j++)
+        for (const v of [-1, 1])
+          b(
+            x + u * (0.88 + j * 0.81),
+            1.93 + v * 0.29,
+            z + s * 1.76,
+            0.72,
+            0.15,
+            0.09,
+            yellow,
+            0.02,
+            0,
+            -v * u * 0.76,
+          );
+    }
+    b(x, 0.48, z + s * 1.71, w, 0.38, 0.25, orange);
+    return;
+  }
+  if (kind === "hangar" || kind === "deck") {
+    b(x, h - 0.75, z + (s * d) / 2, w + 0.3, 1, 0.28, dark);
+    b(x, h - 0.65, z + s * (d / 2 + 0.17), w, 0.22, 0.1, orange);
+    b(x + (s * w) / 2, h - 0.75, z, 0.27, 1, d, dark);
+    b(x + s * (w / 2 + 0.15), h - 0.65, z, 0.1, 0.23, d, 0x59cced);
+  }
+}
+
+function containerColor(kind: string) {
+  const col =
+    kind === "blast"
+      ? dark
+      : kind === "rust"
+        ? 0xd74a1b
+        : kind === "blue"
+          ? 0x196199
+          : kind === "case"
+            ? 0xd48a24
+            : 0xc5d4d6;
+
+  return col;
+}
+
+function dockSky(scene: Scene, photos: HTMLImageElement[]) {
   const sky = CreateSphere(
     "sky",
     { diameter: 420, segments: 32, sideOrientation: 1 },
@@ -52,23 +149,11 @@ export function dock(
   sky.material = skyMat;
   sky.infiniteDistance = true;
   sky.applyFog = false;
-  const sea = CreateGround("ocean", { width: 350, height: 350 }, scene);
-  sea.position.y = -2.2;
-  const water = new StandardMaterial("water", scene);
-  water.diffuseColor = color(0x097caa);
-  water.specularColor = color(0x9bffff);
-  sea.material = water;
-  const deck = CreateGround("dock", { width: 64, height: 88 }, scene),
-    deckMat = new PBRMaterial("slab", scene);
-  const tex = new DynamicTexture(
-    "paint",
-    { width: 1536, height: 2112 },
-    scene,
-    true,
-  );
-  const a = tex.getContext() as CanvasRenderingContext2D;
-  a.fillStyle = "#8194a1";
-  a.fillRect(0, 0, 1536, 2112);
+
+  return sky;
+}
+
+function paintDeck(a: CanvasRenderingContext2D, rand: () => number) {
   for (let i = 0; i < 16; i++)
     for (let j = 0; j < 22; j++) {
       a.fillStyle = "hsl(207 12% " + (58 + rand() * 7) + "%)";
@@ -116,6 +201,25 @@ export function dock(
     }
     a.restore();
   }
+}
+
+function dockPlatform(
+  scene: Scene,
+  rand: () => number,
+  photos: HTMLImageElement[],
+) {
+  const deck = CreateGround("dock", { width: 64, height: 88 }, scene),
+    deckMat = new PBRMaterial("slab", scene);
+  const tex = new DynamicTexture(
+    "paint",
+    { width: 1536, height: 2112 },
+    scene,
+    true,
+  );
+  const a = tex.getContext() as CanvasRenderingContext2D;
+  a.fillStyle = "#8194a1";
+  a.fillRect(0, 0, 1536, 2112);
+  paintDeck(a, rand);
   const wetness = new DynamicTexture(
     "dock relief",
     { width: 768, height: 1056 },
@@ -146,122 +250,89 @@ export function dock(
   deckMat.maxSimultaneousLights = 5;
   deck.material = deckMat;
   deck.receiveShadows = true;
-  const k = new Kit(),
-    b = k.box.bind(k),
-    c = k.cyl.bind(k),
-    line = k.beam.bind(k);
-  b(0, -1.6, 0, 64, 3.16, 88, dark);
+
+  return deck;
+}
+
+function containerFrame(
+  h: number,
+  b: Kit["box"],
+  x: number,
+  z: number,
+  s: number,
+  d: number,
+  w: number,
+  col: number,
+) {
+  for (const y of [0.15, h - 0.15]) {
+    b(x, y, z + (s * d) / 2, w, 0.22, 0.14, steel);
+    b(x + (s * w) / 2, y, z, 0.14, 0.22, d, steel);
+  }
+  for (let i = 0; i < w - 0.3; i += 0.52)
+    b(x - w / 2 + 0.29 + i, h / 2, z + (s * d) / 2, 0.18, h - 0.5, 0.09, col);
+  for (let i = 0; i < d - 0.3; i += 0.52)
+    b(x + (s * w) / 2, h / 2, z - d / 2 + 0.29 + i, 0.09, h - 0.5, 0.18, col);
+  for (const q of [-1, 1]) {
+    b(
+      x + q * (w / 2 - 0.12),
+      h / 2,
+      z + s * (d / 2 - 0.05),
+      0.21,
+      h,
+      0.29,
+      dark,
+    );
+    b(
+      x + q * (w / 2 - 0.12),
+      h - 0.39,
+      z + (s * d) / 2,
+      0.24,
+      0.45,
+      0.29,
+      yellow,
+    );
+  }
+}
+
+function containerMarkings(
+  b: Kit["box"],
+  x: number,
+  w: number,
+  h: number,
+  z: number,
+  s: number,
+  d: number,
+) {
+  b(x - w * 0.26, h * 0.7, z + s * (d / 2 + 0.06), w * 0.24, 0.54, 0.04, white);
+  for (let i = 0; i < 3; i++)
+    b(
+      x - w * 0.26 + (i - 1) * 0.19,
+      h * 0.7,
+      z + s * (d / 2 + 0.09),
+      0.1,
+      0.38,
+      0.04,
+      dark,
+      0,
+      0,
+      -0.32,
+    );
+}
+
+function containers(b: Kit["box"]) {
   for (const item of arena) {
     const { x, z, w, h, d, kind } = item;
-    const col =
-      kind === "blast"
-        ? dark
-        : kind === "rust"
-          ? 0xd74a1b
-          : kind === "blue"
-            ? 0x196199
-            : kind === "case"
-              ? 0xd48a24
-              : 0xc5d4d6;
+    const col = containerColor(kind);
     b(x, h / 2, z, w, h, d, col, 0.11);
     for (const s of [-1, 1]) {
-      for (const y of [0.15, h - 0.15]) {
-        b(x, y, z + (s * d) / 2, w, 0.22, 0.14, steel);
-        b(x + (s * w) / 2, y, z, 0.14, 0.22, d, steel);
-      }
-      for (let i = 0; i < w - 0.3; i += 0.52)
-        b(
-          x - w / 2 + 0.29 + i,
-          h / 2,
-          z + (s * d) / 2,
-          0.18,
-          h - 0.5,
-          0.09,
-          col,
-        );
-      for (let i = 0; i < d - 0.3; i += 0.52)
-        b(
-          x + (s * w) / 2,
-          h / 2,
-          z - d / 2 + 0.29 + i,
-          0.09,
-          h - 0.5,
-          0.18,
-          col,
-        );
-      for (const q of [-1, 1]) {
-        b(
-          x + q * (w / 2 - 0.12),
-          h / 2,
-          z + s * (d / 2 - 0.05),
-          0.21,
-          h,
-          0.29,
-          dark,
-        );
-        b(
-          x + q * (w / 2 - 0.12),
-          h - 0.39,
-          z + (s * d) / 2,
-          0.24,
-          0.45,
-          0.29,
-          yellow,
-        );
-      }
-      b(
-        x - w * 0.26,
-        h * 0.7,
-        z + s * (d / 2 + 0.06),
-        w * 0.24,
-        0.54,
-        0.04,
-        white,
-      );
-      for (let i = 0; i < 3; i++)
-        b(
-          x - w * 0.26 + (i - 1) * 0.19,
-          h * 0.7,
-          z + s * (d / 2 + 0.09),
-          0.1,
-          0.38,
-          0.04,
-          dark,
-          0,
-          0,
-          -0.32,
-        );
-      if (kind === "blast") {
-        for (const u of [-1, 1]) {
-          b(x + u * 3.9, 2.3, z + s * 1.72, 0.73, 4.5, 0.39, steel);
-          b(x + u * 3.9, 3.42, z + s * 1.94, 0.42, 1.62, 0.09, orange);
-          b(x + u * 2.65, 3.74, z + s * 1.74, 1.43, 0.16, 0.14, 0xffdc88);
-          for (let j = 0; j < 3; j++)
-            for (const v of [-1, 1])
-              b(
-                x + u * (0.88 + j * 0.81),
-                1.93 + v * 0.29,
-                z + s * 1.76,
-                0.72,
-                0.15,
-                0.09,
-                yellow,
-                0.02,
-                0,
-                -v * u * 0.76,
-              );
-        }
-        b(x, 0.48, z + s * 1.71, w, 0.38, 0.25, orange);
-        continue;
-      }
-      if (kind === "hangar" || kind === "deck") {
-        b(x, h - 0.75, z + (s * d) / 2, w + 0.3, 1, 0.28, dark);
-        b(x, h - 0.65, z + s * (d / 2 + 0.17), w, 0.22, 0.1, orange);
-        b(x + (s * w) / 2, h - 0.75, z, 0.27, 1, d, dark);
-        b(x + s * (w / 2 + 0.15), h - 0.65, z, 0.1, 0.23, d, 0x59cced);
-      }
+      containerFrame(h, b, x, z, s, d, w, col);
+      containerMarkings(b, x, w, h, z, s, d);
+      blastMarkings(kind, b, x, z, s, w, h, d);
     }
   }
+}
+
+function dockRails(b: Kit["box"]) {
   for (const s of [-1, 1]) {
     for (let i = -42; i < 44; i += 4) {
       b(
@@ -306,11 +377,9 @@ export function dock(
     }
     for (let j = -4; j <= 4; j++) b(x, y, z + j, w - 0.9, 0.03, 0.045, white);
   }
-  k.industrial = true;
-  const solids = k.mesh(mat, "containers");
-  const bg = new Kit(),
-    box = bg.box.bind(bg),
-    beam = bg.beam.bind(bg);
+}
+
+function craneBuilder(beam: Kit["beam"], box: Kit["box"]) {
   function crane(x: number, z: number, dir: number, h: number) {
     for (const i of [-1, 1]) {
       const end = x + dir * 24;
@@ -343,6 +412,15 @@ export function dock(
     box(x - dir * 8, h - 2, z, 7, 4, 5, white);
     box(x - dir * 8, h - 1, z, 7.1, 0.75, 5.15, dark);
   }
+
+  return crane;
+}
+
+function harborBackdrop(rand: () => number, mat: PBRMaterial) {
+  const bg = new Kit(),
+    box = bg.box.bind(bg),
+    beam = bg.beam.bind(bg);
+  const crane = craneBuilder(beam, box);
   crane(-37, 16, 1, 24);
   crane(39, -18, -1, 28);
   crane(26, 58, -1, 21);
@@ -370,26 +448,6 @@ export function dock(
   }
   bg.industrial = true;
   const distant = bg.mesh(mat, "harbor");
-  const mirror = new MirrorTexture("reflections", 384, scene, false);
-  mirror.mirrorPlane = new MirrorPlane(0, -1, 0, -2.2);
-  mirror.renderList = [sky, distant, solids];
-  mirror.level = 0.76;
-  mirror.refreshRate = 4;
-  water.reflectionTexture = mirror;
-  const rings = [];
-  for (const z of [-35, 0, 35]) {
-    const r = CreateTorus(
-      "zone",
-      { diameter: z ? 8.8 : 6, thickness: 0.18, tessellation: 64 },
-      scene,
-    );
-    const m = new StandardMaterial("zone", scene);
-    m.emissiveColor = color(z === 0 ? yellow : z < 0 ? 0x18dfff : 0xff3838);
-    m.disableLighting = true;
-    r.position.set(0, 0.12, z);
-    r.material = m;
-    rings.push(r);
-  }
-  const details = port(scene, mat, water, rand);
-  return { details, solids, mirror, water, rings, deck, sky, sea, distant };
+
+  return distant;
 }

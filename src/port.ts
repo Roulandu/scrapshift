@@ -1,3 +1,4 @@
+import { seaFoam, waveTexture, abrasions } from "./port-water";
 import "@babylonjs/core/Meshes/instancedMesh";
 import { Vector3 as V } from "@babylonjs/core/Maths/math.vector";
 
@@ -5,65 +6,26 @@ import { CreateGround } from "@babylonjs/core/Meshes/Builders/groundBuilder";
 import { CreatePlane } from "@babylonjs/core/Meshes/Builders/planeBuilder";
 import { DynamicTexture } from "@babylonjs/core/Materials/Textures/dynamicTexture";
 import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
-import { FresnelParameters } from "@babylonjs/core/Materials/fresnelParameters";
 import type { Material } from "@babylonjs/core/Materials/material";
 import type { Scene } from "@babylonjs/core/scene";
 import { Kit } from "./model";
 import { arena } from "./arena";
 import { lettering } from "./finish";
 import { distance, p, type Point } from "./arena";
+import type { Mesh } from "@babylonjs/core/Meshes/mesh";
+import type { InstancedMesh } from "@babylonjs/core/Meshes/instancedMesh";
 const dark = 0x253748,
   black = 0x14202d,
   light = 0xdce3df,
   metal = 0x99aabd,
   orange = 0xfc5b15,
-  steel = 0x516577,
-  gold = 0xfbb32b;
+  steel = 0x516577;
 export function scuffs(
   a: CanvasRenderingContext2D,
   rand: () => number,
   wet: CanvasRenderingContext2D,
 ) {
-  for (const x of [247, 491, 1050, 1311]) {
-    a.fillStyle = "#344553";
-    a.fillRect(x, 0, 12, 2112);
-    for (let i = 0; i < 2112; i += 5) {
-      a.fillStyle = "#98a5ab";
-      a.fillRect(x, i, 12, 1.6);
-    }
-  }
-  for (let j = 0; j < 34; j++) {
-    a.save();
-    a.translate(rand() * 1536, rand() * 2112);
-    a.rotate((rand() - 0.5) * 1.9);
-    for (const t of [-1, 1]) {
-      a.fillStyle = "#0c172b22";
-      a.fillRect(t * 41, 0, 14, 206);
-      for (let i = 0; i < 40; i++) {
-        a.fillStyle = "#13222f20";
-        a.fillRect(t * 41, i * 5, 14, 1.5);
-      }
-    }
-    a.restore();
-  }
-  for (let i = 0; i < 58; i++) {
-    const x = rand() * 1536,
-      y = rand() * 2112;
-    a.beginPath();
-    wet.beginPath();
-    for (let k = 0; k < 36; k++) {
-      const ang = (k * Math.PI) / 18,
-        r = 0.6 + rand() * 0.42,
-        u = x + Math.cos(ang) * r * 63,
-        v = y + Math.sin(ang) * r * 28;
-      a.lineTo(u, v);
-      wet.lineTo(u, v);
-    }
-    wet.fillStyle = i % 2 ? "#ff565a" : "#ff1939";
-    wet.fill();
-    a.fillStyle = i % 2 ? "#0d172a38" : "#4b768251";
-    a.fill();
-  }
+  abrasions(a, rand, wet);
   for (const r of arena) {
     const x = (r.x + 32) * 24,
       y = (44 - r.z) * 24;
@@ -101,16 +63,46 @@ export function scuffs(
     a.restore();
   }
 }
+type CargoFace = Pick<
+  (typeof arena)[number],
+  "x" | "z" | "w" | "h" | "d" | "kind"
+> & {
+  a: number;
+  zf: number;
+  side: number;
+  i: number;
+  b: Kit["box"];
+  c: Kit["cyl"];
+  extras: Mesh[];
+  warning: Material;
+  markers: Material[];
+  boxLabel: ReturnType<typeof labelFactory>;
+};
 export function port(
   scene: Scene,
   mat: Material,
   water: StandardMaterial,
   rand: () => number,
 ) {
-  const warning = lettering(scene, "stripe", true);
-  const markers = ["C-07", "A-21", "B-05", "D-19"].map((x) =>
-    lettering(scene, x),
-  );
+  const zones = cargoZones(scene, mat);
+  const bg = new Kit();
+  bg.industrial = true;
+  const b = bg.box.bind(bg),
+    c = bg.cyl.bind(bg),
+    beam = bg.beam.bind(bg);
+  const hooks: import("@babylonjs/core/Meshes/mesh").Mesh[] = [];
+  craneHooks(b, c, mat, hooks);
+
+  shipyard(b, beam, c, rand);
+  const flags = signalFlags(c, scene);
+  const wash = seaFoam(scene, rand);
+  const skyline = bg.mesh(mat, "shipyard detail");
+  const waves = waveTexture(scene, rand, water);
+  const birds = gulls(mat);
+  return portAnimation({ skyline, wash, flags, waves, zones, hooks, birds });
+}
+
+function labelFactory(scene: Scene) {
   const boxLabel = (
     mat: Material,
     x: number,
@@ -126,174 +118,233 @@ export function port(
     q.position.set(x, y, z);
     return q;
   };
+
+  return boxLabel;
+}
+
+function cargoDoors(face: CargoFace) {
+  const { x, w, h, a, zf, kind, b, c } = face;
+  for (const u of [-1, 1]) {
+    b(
+      x + u * w * 0.222,
+      h * 0.5,
+      zf,
+      w * 0.421,
+      h - 0.51,
+      0.12,
+      kind === "blue" ? 0x215886 : kind === "rust" ? 0xca5223 : 0xbfcaca,
+      0.05,
+    );
+    for (const q of [-1, 1]) {
+      const col = x + u * w * (q > 0 ? 0.36 : 0.09);
+      c(col, h / 2, zf + a * 0.12, 0.047, h - 0.45, metal, "y", 8);
+      for (let j = 0; j < 4; j++)
+        b(
+          col,
+          0.33 + (j * (h - 0.66)) / 3,
+          zf + a * 0.14,
+          0.163,
+          0.095,
+          0.107,
+          dark,
+        );
+      b(col + u * 0.114, h * 0.38, zf + a * 0.19, 0.315, 0.066, 0.064, metal);
+    }
+    for (let j = 0; j < 4; j++)
+      b(
+        x + u * w * 0.427,
+        0.51 + (j * (h - 1.02)) / 3,
+        zf + a * 0.102,
+        0.34,
+        0.125,
+        0.081,
+        steel,
+      );
+  }
+}
+
+function freightDetails(face: CargoFace) {
+  const { x, zf, w, d, side, h, z, a, b, extras, boxLabel, warning } = face;
+  cargoLabels(face);
+  for (const u of [-1, 1]) {
+    extras.push(
+      boxLabel(
+        warning,
+        x + w * 0.398 * u,
+        h * 0.14,
+        zf + a * 0.104,
+        0.607,
+        0.172,
+        a < 0 ? 0 : Math.PI,
+      ),
+    );
+    for (let j = 0; j < 4; j++)
+      b(
+        side,
+        h * 0.68 - j * 0.094,
+        z + u * d * 0.335,
+        0.043,
+        0.031,
+        d * 0.115,
+        light,
+      );
+  }
+}
+
+function hangarDetails(face: CargoFace) {
+  const { x, z, w, h, d, a, zf, side, i, b, c, extras, markers, boxLabel } =
+    face;
+  for (let j = 0; j < w - 1; j += 0.85) {
+    b(x - w * 0.5 + 0.643 + j, h - 1.61, zf, 0.744, 0.61, 0.13, black);
+    b(
+      x - w * 0.5 + 0.643 + j,
+      h - 1.55,
+      zf + a * 0.085,
+      0.661,
+      0.411,
+      0.086,
+      0x508194,
+    );
+  }
+  for (const t of [-1, 1])
+    c(
+      x + w * 0.321 + t * 0.351,
+      (h - 0.33) / 2,
+      zf + 0.211 * a,
+      0.042,
+      h - 0.18,
+      orange,
+      "y",
+    );
+  for (let j = 0; j < h - 0.21; j += 0.338)
+    b(x + w * 0.321, j, zf + 0.207 * a, 0.711, 0.04, 0.044, metal);
+  for (let j = 0; j < 3; j++)
+    c(
+      side + a * 0.108,
+      0.55 + j * 0.245,
+      z,
+      0.107,
+      d - 0.3,
+      j === 2 ? orange : steel,
+    );
+  b(x - w * 0.242, 1.22, zf, 0.631, 1.31, 0.35, 0xbd3424, 0.066);
+  b(x - w * 0.242, 1.44, zf + a * 0.189, 0.406, 0.282, 0.045, light);
+  for (let j = 0; j < 11; j++)
+    b(x, 1.46 - j * 0.105, zf, 0.92, 0.054, 0.23, dark);
+  extras.push(
+    boxLabel(
+      markers[i % 4],
+      x - w * 0.14,
+      h - 0.73,
+      zf + a * 0.26,
+      1.612,
+      0.52,
+      a < 0 ? 0 : Math.PI,
+    ),
+  );
+}
+
+function cargoZones(scene: Scene, mat: Material) {
+  const warning = lettering(scene, "stripe", true);
+  const markers = ["C-07", "A-21", "B-05", "D-19"].map((x) =>
+    lettering(scene, x),
+  );
+  const boxLabel = labelFactory(scene);
   const zones = arena.map(({ x, z, w, d, h, kind }, i) => {
     const k = new Kit(),
       b = k.box.bind(k),
       c = k.cyl.bind(k),
-      extras = [];
+      extras: Mesh[] = [];
     k.industrial = true;
     const shop = kind === "hangar" || kind === "deck";
     for (const a of [-1, 1]) {
       const zf = z + a * (d / 2 + 0.122),
         side = x + a * (w / 2 + 0.104);
+      const face = {
+        x,
+        z,
+        w,
+        h,
+        d,
+        a,
+        zf,
+        side,
+        i,
+        kind,
+        b,
+        c,
+        extras,
+        warning,
+        markers,
+        boxLabel,
+      };
       if (!shop) {
-        if (w <= d) {
-          for (const u of [-1, 1]) {
-            b(
-              x + u * w * 0.222,
-              h * 0.5,
-              zf,
-              w * 0.421,
-              h - 0.51,
-              0.12,
-              kind === "blue"
-                ? 0x215886
-                : kind === "rust"
-                  ? 0xca5223
-                  : 0xbfcaca,
-              0.05,
-            );
-            for (const q of [-1, 1]) {
-              const col = x + u * w * (q > 0 ? 0.36 : 0.09);
-              c(col, h / 2, zf + a * 0.12, 0.047, h - 0.45, metal, "y", 8);
-              for (let j = 0; j < 4; j++)
-                b(
-                  col,
-                  0.33 + (j * (h - 0.66)) / 3,
-                  zf + a * 0.14,
-                  0.163,
-                  0.095,
-                  0.107,
-                  dark,
-                );
-              b(
-                col + u * 0.114,
-                h * 0.38,
-                zf + a * 0.19,
-                0.315,
-                0.066,
-                0.064,
-                metal,
-              );
-            }
-            for (let j = 0; j < 4; j++)
-              b(
-                x + u * w * 0.427,
-                0.51 + (j * (h - 1.02)) / 3,
-                zf + a * 0.102,
-                0.34,
-                0.125,
-                0.081,
-                steel,
-              );
-          }
-          extras.push(
-            boxLabel(
-              markers[i % 4],
-              x - w * 0.224,
-              h * 0.758,
-              zf + a * 0.075,
-              w * 0.192,
-              0.391,
-              a < 0 ? 0 : Math.PI,
-            ),
-          );
-        } else {
-          extras.push(
-            boxLabel(
-              markers[i % 4],
-              x + w * 0.17,
-              h * 0.63,
-              zf,
-              w * 0.23,
-              0.7,
-              a < 0 ? 0 : Math.PI,
-            ),
-          );
-        }
-        for (const u of [-1, 1]) {
-          extras.push(
-            boxLabel(
-              warning,
-              x + w * 0.398 * u,
-              h * 0.14,
-              zf + a * 0.104,
-              0.607,
-              0.172,
-              a < 0 ? 0 : Math.PI,
-            ),
-          );
-          for (let j = 0; j < 4; j++)
-            b(
-              side,
-              h * 0.68 - j * 0.094,
-              z + u * d * 0.335,
-              0.043,
-              0.031,
-              d * 0.115,
-              light,
-            );
-        }
+        freightDetails(face);
       } else {
-        for (let j = 0; j < w - 1; j += 0.85) {
-          b(x - w * 0.5 + 0.643 + j, h - 1.61, zf, 0.744, 0.61, 0.13, black);
-          b(
-            x - w * 0.5 + 0.643 + j,
-            h - 1.55,
-            zf + a * 0.085,
-            0.661,
-            0.411,
-            0.086,
-            0x508194,
-          );
-        }
-        for (const t of [-1, 1])
-          c(
-            x + w * 0.321 + t * 0.351,
-            (h - 0.33) / 2,
-            zf + 0.211 * a,
-            0.042,
-            h - 0.18,
-            orange,
-            "y",
-          );
-        for (let j = 0; j < h - 0.21; j += 0.338)
-          b(x + w * 0.321, j, zf + 0.207 * a, 0.711, 0.04, 0.044, metal);
-        for (let j = 0; j < 3; j++)
-          c(
-            side + a * 0.108,
-            0.55 + j * 0.245,
-            z,
-            0.107,
-            d - 0.3,
-            j === 2 ? orange : steel,
-          );
-        b(x - w * 0.242, 1.22, zf, 0.631, 1.31, 0.35, 0xbd3424, 0.066);
-        b(x - w * 0.242, 1.44, zf + a * 0.189, 0.406, 0.282, 0.045, light);
-        for (let j = 0; j < 11; j++)
-          b(x, 1.46 - j * 0.105, zf, 0.92, 0.054, 0.23, dark);
-        extras.push(
-          boxLabel(
-            markers[i % 4],
-            x - w * 0.14,
-            h - 0.73,
-            zf + a * 0.26,
-            1.612,
-            0.52,
-            a < 0 ? 0 : Math.PI,
-          ),
-        );
+        hangarDetails(face);
       }
     }
     const mesh = k.mesh(mat, "cargo hardware");
     return { pos: p(x, 0, z), mesh, extras };
   });
-  const bg = new Kit();
-  bg.industrial = true;
-  const b = bg.box.bind(bg),
-    c = bg.cyl.bind(bg),
-    beam = bg.beam.bind(bg);
-  const hooks: import("@babylonjs/core/Meshes/mesh").Mesh[] = [];
+
+  return zones;
+}
+
+function craneFrame({
+  b,
+  x,
+  dir,
+  h,
+  z,
+  c,
+  u,
+}: {
+  b: Kit["box"];
+  x: number;
+  dir: number;
+  h: number;
+  z: number;
+  c: Kit["cyl"];
+  u: number;
+}) {
+  for (const t of [-1, 1]) {
+    b(x + dir * 6, h + 3.42, z + t * 1.5, 36, 0.068, 0.064, steel);
+    for (let j = -12; j <= 24; j += 1.8)
+      b(x + dir * j, h + 3, z + t * 1.5, 0.057, 0.79, 0.057, steel);
+    for (let j = 0; j < 14; j++)
+      b(
+        x - dir * 11 + j * 0.45 * dir,
+        h - 1,
+        z + t * 2.59,
+        0.39,
+        0.622,
+        0.17,
+        black,
+      );
+    for (let j = 0; j < 4; j++)
+      c(
+        u,
+        h + 0.82 + j * 0.02,
+        z + t * (0.46 + j * 0.25),
+        0.926,
+        0.186,
+        steel,
+        "z",
+        16,
+      );
+    b(x - dir * 7, h + 3, z + t * 1.74, 3, 1.3, 0.37, light);
+    b(x - dir * 7, h + 3, z + t * 1.97, 2.6, 0.62, 0.088, black);
+    c(x + dir * (t * 1.8), h / 2, z + t * 1.61, 0.151, h, steel, "y");
+  }
+}
+
+function craneHooks(
+  b: Kit["box"],
+  c: Kit["cyl"],
+  mat: Material,
+  hooks: Mesh[],
+) {
   for (const [x, z, dir, h] of [
     [-37, 16, 1, 24],
     [39, -18, -1, 28],
@@ -301,35 +352,7 @@ export function port(
     [-26, -59, 1, 21],
   ]) {
     const u = x + dir * 20;
-    for (const t of [-1, 1]) {
-      b(x + dir * 6, h + 3.42, z + t * 1.5, 36, 0.068, 0.064, steel);
-      for (let j = -12; j <= 24; j += 1.8)
-        b(x + dir * j, h + 3, z + t * 1.5, 0.057, 0.79, 0.057, steel);
-      for (let j = 0; j < 14; j++)
-        b(
-          x - dir * 11 + j * 0.45 * dir,
-          h - 1,
-          z + t * 2.59,
-          0.39,
-          0.622,
-          0.17,
-          black,
-        );
-      for (let j = 0; j < 4; j++)
-        c(
-          u,
-          h + 0.82 + j * 0.02,
-          z + t * (0.46 + j * 0.25),
-          0.926,
-          0.186,
-          steel,
-          "z",
-          16,
-        );
-      b(x - dir * 7, h + 3, z + t * 1.74, 3, 1.3, 0.37, light);
-      b(x - dir * 7, h + 3, z + t * 1.97, 2.6, 0.62, 0.088, black);
-      c(x + dir * (t * 1.8), h / 2, z + t * 1.61, 0.151, h, steel, "y");
-    }
+    craneFrame({ b, x, dir, h, z, c, u });
     const k = new Kit();
     for (let t of [-1, 1]) k.cyl(0, -4.84, t * 0.72, 0.053, 9.7, black, "y");
     k.box(0, -9.64, 0, 1.31, 1.397, 2.2, orange, 0.19);
@@ -349,7 +372,33 @@ export function port(
     hook.position.set(u, h, z);
     hooks.push(hook);
   }
+}
 
+function harborLights(b: Kit["box"], t: number, beam: Kit["beam"]) {
+  for (let j = 0; j < 4; j++) {
+    const y = 15.31 + j * 1.95;
+    b(-22 * t, y, t * 77, 9 - j * 1.91, 0.174, 1.299, steel);
+    beam(
+      new V(-22 * t, y + 3, 77 * t),
+      new V((-29 + j * 1.4) * t, y - 0.4, t * 77),
+      0.043,
+      black,
+    );
+    beam(
+      new V(-22 * t, y + 3, 77 * t),
+      new V((-15 - j * 1.4) * t, y - 0.4, t * 77),
+      0.043,
+      black,
+    );
+  }
+}
+
+function shipyard(
+  b: Kit["box"],
+  beam: Kit["beam"],
+  c: Kit["cyl"],
+  rand: () => number,
+) {
   for (const t of [-1, 1]) {
     for (let j = 0; j < 43; j++) {
       b((-38 + j * 1.226) * t, 2.41, t * 70.45, 0.8, 0.492, 0.154, black);
@@ -357,22 +406,7 @@ export function port(
     }
     for (let j = 0; j < 12; j++)
       b((-27 + j * 0.91) * t, 14.21, t * 72.92, 0.711, 0.698, 0.26, black);
-    for (let j = 0; j < 4; j++) {
-      const y = 15.31 + j * 1.95;
-      b(-22 * t, y, t * 77, 9 - j * 1.91, 0.174, 1.299, steel);
-      beam(
-        new V(-22 * t, y + 3, 77 * t),
-        new V((-29 + j * 1.4) * t, y - 0.4, t * 77),
-        0.043,
-        black,
-      );
-      beam(
-        new V(-22 * t, y + 3, 77 * t),
-        new V((-15 - j * 1.4) * t, y - 0.4, t * 77),
-        0.043,
-        black,
-      );
-    }
+    harborLights(b, t, beam);
     c(-21 * t, 23.5, t * 77, 0.102, 7, black, "y");
     c(-16 * t, 10, 76 * t, 1.51, 7, orange, "y");
     c(-16 * t, 13.7, 76 * t, 1.57, 1.38, dark, "y");
@@ -404,6 +438,9 @@ export function port(
         0.09,
       );
   }
+}
+
+function signalFlags(c: Kit["cyl"], scene: Scene) {
   const flags: {
     flag: ReturnType<typeof CreateGround>;
     points: Float32Array | number[];
@@ -450,58 +487,11 @@ export function port(
     flag.material = m;
     flags.push({ flag, points: flag.getVerticesData("position")! });
   }
-  const wash = new DynamicTexture("surf", 512, scene, true);
-  const w = wash.getContext() as CanvasRenderingContext2D;
-  for (let j = 0; j < 16000; j++) {
-    const v = rand(),
-      y = 256 + (rand() - 0.5) * 426 * v;
-    w.fillStyle = "rgba(193,246,255," + 0.24 * (1 - v) + ")";
-    w.fillRect(rand() * 512, y, rand() * 12, rand() * 7);
-  }
-  wash.hasAlpha = true;
-  wash.uScale = 10;
-  wash.update();
-  const foam = new StandardMaterial("shore foam", scene);
-  foam.diffuseTexture = wash;
-  foam.useAlphaFromDiffuseTexture = true;
-  foam.disableDepthWrite = true;
-  for (const sign of [-1, 1])
-    for (const side of [true, false]) {
-      const strip = CreateGround(
-        "sea spray",
-        { width: side ? 88 : 64, height: 4.1 },
-        scene,
-      );
-      strip.position.set(side ? sign * 32.4 : 0, -2.14, side ? 0 : 44.4 * sign);
-      strip.rotation.y = side ? Math.PI / 2 : 0;
-      strip.material = foam;
-    }
-  const skyline = bg.mesh(mat, "shipyard detail");
-  const waves = new DynamicTexture("swell", 256, scene, true),
-    ctx = waves.getContext() as CanvasRenderingContext2D;
-  const data = ctx.createImageData(256, 256);
-  for (let i = 0; i < 65536; i++) {
-    const x = ((i % 256) * Math.PI) / 128,
-      y = (Math.floor(i / 256) * Math.PI) / 128;
-    data.data.set(
-      [
-        128 + 24 * Math.sin(6 * x + Math.sin(21 * y)) + rand() * 9,
-        128 + 42 * Math.cos(13 * y + 2 * Math.sin(5 * x)) + rand() * 15,
-        245,
-        255,
-      ],
-      i * 4,
-    );
-  }
-  ctx.putImageData(data, 0, 0);
-  waves.update();
-  waves.uScale = waves.vScale = 26;
-  waves.level = 0.81;
-  water.bumpTexture = waves;
-  const fresnel = (water.reflectionFresnelParameters = new FresnelParameters());
-  fresnel.bias = 0.28;
-  fresnel.power = 3;
-  water.specularPower = 128;
+
+  return flags;
+}
+
+function gulls(mat: Material) {
   const birdKit = new Kit();
   for (const s of [-1, 1]) {
     birdKit.beam(new V(0, 0, 0), new V(0.53 * s, 0.14, 0.14), 0.038, black);
@@ -517,6 +507,27 @@ export function port(
   const birds = Array.from({ length: 11 }, (_, i) =>
     master.createInstance("gull" + i),
   );
+
+  return birds;
+}
+
+function portAnimation({
+  skyline,
+  wash,
+  flags,
+  waves,
+  zones,
+  hooks,
+  birds,
+}: {
+  skyline: Mesh;
+  wash: DynamicTexture;
+  flags: ReturnType<typeof signalFlags>;
+  waves: DynamicTexture;
+  zones: ReturnType<typeof cargoZones>;
+  hooks: Mesh[];
+  birds: InstancedMesh[];
+}) {
   return {
     skyline,
     update(time: number, pos: Point, quality: number) {
@@ -553,4 +564,33 @@ export function port(
       });
     },
   };
+}
+function cargoLabels(face: CargoFace) {
+  const { x, w, d, h, a, zf, i, extras, markers, boxLabel } = face;
+  if (w <= d) {
+    cargoDoors(face);
+    extras.push(
+      boxLabel(
+        markers[i % 4],
+        x - w * 0.224,
+        h * 0.758,
+        zf + a * 0.075,
+        w * 0.192,
+        0.391,
+        a < 0 ? 0 : Math.PI,
+      ),
+    );
+  } else {
+    extras.push(
+      boxLabel(
+        markers[i % 4],
+        x + w * 0.17,
+        h * 0.63,
+        zf,
+        w * 0.23,
+        0.7,
+        a < 0 ? 0 : Math.PI,
+      ),
+    );
+  }
 }

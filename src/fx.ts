@@ -1,13 +1,18 @@
+import type { Mech } from "./match";
+import {
+  noise,
+  evadeTrail,
+  explosion,
+  muzzleOrigin,
+  fireFlash,
+  tracer,
+} from "./fx-events";
 import { field, pads } from "./arena";
 import { Mesh } from "@babylonjs/core/Meshes/mesh";
 import { CreatePlane } from "@babylonjs/core/Meshes/Builders/planeBuilder";
 import { CreateCylinder } from "@babylonjs/core/Meshes/Builders/cylinderBuilder";
 import { CreateSphere } from "@babylonjs/core/Meshes/Builders/sphereBuilder";
-import {
-  Vector3 as V,
-  Quaternion,
-  Matrix,
-} from "@babylonjs/core/Maths/math.vector";
+import { Vector3 as V, Quaternion } from "@babylonjs/core/Maths/math.vector";
 import { PointLight } from "@babylonjs/core/Lights/pointLight";
 import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
 import { DynamicTexture } from "@babylonjs/core/Materials/Textures/dynamicTexture";
@@ -20,7 +25,6 @@ import {
   offset,
   clamp,
   floor,
-  clear,
   type Point,
 } from "./arena";
 import type { View } from "./render";
@@ -36,7 +40,6 @@ type Particle = {
   size: number;
   attached?: Mesh;
 };
-const noise = () => Math.random() * 2 - 1;
 export class Fx {
   pool: Particle[] = [];
   materials = new Map<string, StandardMaterial>();
@@ -67,23 +70,7 @@ export class Fx {
       a.fillRect(0, 0, 128, 128);
     };
     if (kind === "smoke" || kind === "steam" || kind === "dust") {
-      for (let j = 0; j < 46; j++) {
-        const d = Math.random() * 36,
-          ang = Math.random() * 6.28;
-        cloud(
-          64 + Math.cos(ang) * d,
-          64 + Math.sin(ang) * d,
-          11 + Math.random() * 18,
-          [
-            kind === "smoke"
-              ? "#56616f53"
-              : kind === "dust"
-                ? "#ccbda64d"
-                : "#f1fbff58",
-            "#c7cfd100",
-          ],
-        );
-      }
+      this.smokeSprite(cloud, kind);
     } else if (kind === "scorch") {
       cloud(64, 64, 58, ["#050910ff", "#070f19ff", "#9962359f", "#07090b00"]);
       a.strokeStyle = "#24190bbb";
@@ -103,23 +90,7 @@ export class Fx {
         "#ffffff00",
       ]);
     } else {
-      const blue = kind === "arc" || kind === "flare";
-      cloud(64, 64, 63, [
-        "#ffffffff",
-        blue ? "#79ebfffe" : "#fff394fd",
-        blue ? "#139eff9a" : "#ff780082",
-        "#ef531000",
-      ]);
-      a.translate(64, 64);
-      for (let j = 0; j < 11; j++) {
-        a.rotate(2.29);
-        a.beginPath();
-        a.moveTo(-2, -3);
-        a.lineTo(5, 0);
-        a.lineTo(0, 30 + Math.random() * 29);
-        a.fillStyle = blue ? "#c8ffffaa" : "#ffdd91b3";
-        a.fill();
-      }
+      this.flareSprite(kind, cloud, a);
     }
     t.hasAlpha = true;
     t.update();
@@ -155,45 +126,7 @@ export class Fx {
           )[kind]
       )
         return;
-      const scene = this.v.scene;
-      let mesh: Mesh;
-      const template = this.templates.get(kind);
-      if (template) mesh = template.clone(kind, null, true);
-      else {
-        if (kind === "shell") {
-          const k = new Kit();
-          k.cyl(0, 0, 0, 0.19, 1, 0xe8af4e, "y", 12);
-          k.cyl(0, -0.46, 0, 0.221, 0.07, 0xffda7b, "y");
-          k.cyl(0, 0.51, 0, 0.14, 0.024, 0x253748, "y");
-          mesh = k.mesh(this.v.mat);
-        } else if (
-          kind === "spark" ||
-          kind === "beam" ||
-          kind === "slug" ||
-          kind === "missile"
-        ) {
-          mesh = CreateCylinder(
-            kind,
-            { diameter: 1, height: 1, tessellation: 6 },
-            scene,
-          );
-          mesh.material = this.v.glow(
-            kind === "beam" ? 0x6aefff : kind === "slug" ? 0xffcf66 : 0xffab39,
-          );
-        } else if (kind === "chip") {
-          mesh = CreateSphere("scrap", { diameter: 1, segments: 2 }, scene);
-          mesh.material = this.v.glow(0x495764);
-        } else {
-          mesh = CreatePlane(kind, { size: 1 }, scene);
-          mesh.material = this.sprite(kind);
-          if (!["scorch", "ripple"].includes(kind))
-            mesh.billboardMode = Mesh.BILLBOARDMODE_ALL;
-        }
-        mesh.isPickable = false;
-        mesh.setEnabled(false);
-        this.templates.set(kind, mesh);
-        mesh = mesh.clone(kind, null, true);
-      }
+      const mesh = this.particleMesh(kind);
       a = { mesh, life, max: life, vel, kind, size };
       this.pool.push(a);
     }
@@ -266,26 +199,7 @@ export class Fx {
       blue = e.gear === "rail" || e.gear === "blade",
       rig = this.v.rigs[e.id];
     if (e.type === "evade" && e.dir) {
-      const d = e.dir;
-      for (const sign of [-1, 1]) {
-        const q = p(
-          o.x + d.z * sign * 0.82,
-          o.y - 1.37,
-          o.z - d.x * sign * 0.82,
-        );
-        this.get("wave", q, 0.23, 0.83);
-        this.get("smoke", q, 0.46, 0.6, p(-d.x * 3, 0.8, -d.z * 3));
-        for (let k = 0; k < 4; k++) {
-          const at = along(q, p(0, 1, 0), k * 0.36);
-          this.line(
-            at,
-            along(at, d, -1.1 - Math.random() * 0.9),
-            0.042,
-            "beam",
-            0.12,
-          );
-        }
-      }
+      evadeTrail(this, e, o);
       return;
     }
     if (e.type === "trail" && end) {
@@ -295,67 +209,7 @@ export class Fx {
       return;
     }
     if (e.type === "boom" || e.type === "detonate" || e.type === "break") {
-      const big = e.type !== "break";
-      this.burst(o, big ? 34 : 14);
-      if (!big) {
-        for (let j = 0; j < 6; j++) {
-          const q = along(o, p(noise(), noise(), noise()), 0.45);
-          this.line(o, q, 0.029, "beam", 0.107);
-        }
-      }
-      this.lamp(o, big ? 88 : 26, big ? 0.31 : 0.12);
-      this.get("wave", o, 0.32, big ? 1.89 : 0.92);
-      this.get("fire", o, 0.22, big ? 3.74 : 1.77);
-      for (let j = 0; j < (big ? 9 : 3); j++) {
-        this.get(
-          "smoke",
-          o,
-          1.36,
-          0.88,
-          p(noise() * 2, Math.random() * 4, noise() * 2),
-        );
-        this.get(
-          "fire",
-          o,
-          0.23 + Math.random() * 0.16,
-          1.29,
-          p(noise() * 4, Math.random() * 5, noise() * 4),
-        );
-      }
-      if (e.type === "boom")
-        for (const name of [
-          "body",
-          "head",
-          "right",
-          "left",
-          "shin1",
-          "shin-1",
-          "back",
-        ]) {
-          const src = rig.node(name);
-          if (
-            !src ||
-            this.pool.filter((a) => a.kind === "wreck" && a.life > 0).length >
-              18
-          )
-            continue;
-          const mesh = src.clone("wreck", null, true);
-          mesh.parent = null;
-          mesh.setEnabled(true);
-          mesh.position.copyFrom(src.getAbsolutePosition());
-          mesh.setPivotMatrix(
-            Matrix.Translation(0, name === "body" ? -2.4 : 0, 0),
-          );
-          if (name === "body") mesh.position.y += 2.4;
-          this.pool.push({
-            mesh,
-            kind: "wreck",
-            life: 1.8,
-            max: 1.8,
-            size: 1,
-            vel: p(noise() * 7, 6 + Math.random() * 7, noise() * 7),
-          });
-        }
+      explosion(this, e, o, rig);
     }
     if (e.type === "charge" || e.type === "swap" || e.type === "vent") {
       this.get(e.type === "vent" ? "steam" : "arc", o, 0.22, 0.62, p(0, 2, 0));
@@ -363,102 +217,137 @@ export class Fx {
     }
     if (!end) return;
     const side = e.hand === "left" ? -1 : 1;
-    if (
-      (e.type === "fire" || e.type === "pellet") &&
-      e.gear !== "blade" &&
-      length(delta(o, end)) > 0.52
+    o = muzzleOrigin(e, o, end, rig, side);
+    fireFlash(this, e, blue, o, rig);
+    tracer(this, e, o, rig, end, blue);
+    this.surfaceHit(e, end, blue);
+  }
+  reset() {
+    for (const f of this.pool) {
+      f.life = 0;
+      f.mesh.setEnabled(false);
+      f.mesh.parent = null;
+      if (f.kind === "wreck") f.mesh.dispose();
+    }
+    this.pool = this.pool.filter((f) => f.kind !== "wreck");
+    this.ttl = [0, 0];
+  }
+  tick(g: Match, dt: number, preview: boolean) {
+    const t = this.v.time;
+    this.heatJets(g, t, preview);
+    this.exhaust(preview, t, g);
+    this.smokeTrails(preview, t, g);
+    this.driftingDust(t, preview, g);
+    for (let j = 0; j < 2; j++) {
+      this.ttl[j] = Math.max(0, this.ttl[j] - dt);
+      this.lights[j].intensity = this.ttl[j] * this.from[j];
+    }
+    this.advanceParticles(dt);
+    this.pool = this.pool.filter((f) => f.kind !== "wreck" || f.life > 0);
+  }
+
+  private damagePoint(m: Mech, k: "right" | "left" | "back" | "legs") {
+    const at = offset(
+      m.pos,
+      m.yaw,
+      k === "right" ? 1.02 : k === "left" ? -1.02 : 0,
+      k === "legs" ? 0.84 : 2.52,
+      k === "back" ? -0.86 : 0,
+    );
+
+    return at;
+  }
+
+  private smokeSprite(
+    cloud: (x: number, y: number, r: number, stops: string[]) => void,
+    kind: "smoke" | "steam" | "dust",
+  ) {
+    for (let j = 0; j < 46; j++) {
+      const d = Math.random() * 36,
+        ang = Math.random() * 6.28;
+      cloud(
+        64 + Math.cos(ang) * d,
+        64 + Math.sin(ang) * d,
+        11 + Math.random() * 18,
+        [
+          kind === "smoke"
+            ? "#56616f53"
+            : kind === "dust"
+              ? "#ccbda64d"
+              : "#f1fbff58",
+          "#c7cfd100",
+        ],
+      );
+    }
+  }
+
+  private flareSprite(
+    kind: string,
+    cloud: (x: number, y: number, r: number, stops: string[]) => void,
+    a: CanvasRenderingContext2D,
+  ) {
+    const blue = kind === "arc" || kind === "flare";
+    cloud(64, 64, 63, [
+      "#ffffffff",
+      blue ? "#79ebfffe" : "#fff394fd",
+      blue ? "#139eff9a" : "#ff780082",
+      "#ef531000",
+    ]);
+    a.translate(64, 64);
+    for (let j = 0; j < 11; j++) {
+      a.rotate(2.29);
+      a.beginPath();
+      a.moveTo(-2, -3);
+      a.lineTo(5, 0);
+      a.lineTo(0, 30 + Math.random() * 29);
+      a.fillStyle = blue ? "#c8ffffaa" : "#ffdd91b3";
+      a.fill();
+    }
+  }
+
+  private particleMesh(kind: string) {
+    const scene = this.v.scene;
+    let mesh: Mesh;
+    const template = this.templates.get(kind);
+    if (template) return template.clone(kind, null, true);
+    if (kind === "shell") {
+      const k = new Kit();
+      k.cyl(0, 0, 0, 0.19, 1, 0xe8af4e, "y", 12);
+      k.cyl(0, -0.46, 0, 0.221, 0.07, 0xffda7b, "y");
+      k.cyl(0, 0.51, 0, 0.14, 0.024, 0x253748, "y");
+      mesh = k.mesh(this.v.mat);
+    } else if (
+      kind === "spark" ||
+      kind === "beam" ||
+      kind === "slug" ||
+      kind === "missile"
     ) {
-      const tip = rig.socket(side, "tip", e.gear || "");
-      if (tip && length(delta(o, tip)) < 0.89 && clear(o, tip))
-        o = p(tip.x, tip.y, tip.z);
-    }
-    if (e.type === "fire") {
-      const scale = e.gear === "shot" ? 1.73 : blue ? 1.47 : 1.16;
-      const muzzle = { ...o };
-      if (e.gear === "gat" && e.dir) {
-        const phase = (Math.round(this.v.time * 12) * Math.PI) / 3;
-        muzzle.x += Math.sin(phase) * 0.17 * e.dir.z;
-        muzzle.z -= Math.sin(phase) * 0.17 * e.dir.x;
-        muzzle.y += Math.cos(phase) * 0.17;
-      }
-      this.get(blue ? "arc" : "fire", muzzle, 0.074, scale);
-      this.lamp(o, scale * 41, 0.093, blue);
-      if (e.dir && e.gear !== "blade") {
-        const d = e.dir;
-        for (const a of [-1, 1]) {
-          const tip = along(muzzle, d, 0.38 * scale);
-          tip.x += a * d.z * 0.48 * scale;
-          tip.z -= a * d.x * 0.48 * scale;
-          if (clear(muzzle, tip))
-            this.get(blue ? "arc" : "fire", tip, 0.057, scale * 0.61);
-        }
-      }
-      if (!blue) {
-        const dir = e.dir || p(0, 0, 1),
-          sign = e.hand === "left" ? -1 : 1;
-        this.get(
-          "shell",
-          rig.socket(sign, "case", e.gear || "") ?? along(o, dir, -0.87),
-          0.91,
-          0.238,
-          p(
-            dir.z * sign * 5 - dir.x * 1.9,
-            3.4 + Math.random(),
-            -dir.x * sign * 5 - dir.z * 1.9,
-          ),
-        );
-        this.get("smoke", o, 0.34, 0.261, p(noise(), 1.8, noise()));
-      } else this.get("wave", o, 0.16, 0.837);
-    }
-    if (e.gear === "blade") {
-      for (let j = -3; j < 4; j++)
-        this.get(
-          "arc",
-          offset(
-            o,
-            rig.root.rotation.y,
-            j * 0.37,
-            j * 0.21,
-            1.46 - 0.09 * j * j,
-          ),
-          0.113,
-          0.71,
-        );
+      mesh = CreateCylinder(
+        kind,
+        { diameter: 1, height: 1, tessellation: 6 },
+        scene,
+      );
+      mesh.material = this.v.glow(
+        kind === "beam" ? 0x6aefff : kind === "slug" ? 0xffcf66 : 0xffab39,
+      );
+    } else if (kind === "chip") {
+      mesh = CreateSphere("scrap", { diameter: 1, segments: 2 }, scene);
+      mesh.material = this.v.glow(0x495764);
     } else {
-      this.line(
-        o,
-        end,
-        blue ? 0.066 : 0.025,
-        blue ? "beam" : "slug",
-        blue ? 0.134 : 0.042,
-      );
-      if (blue) {
-        let prev = o;
-        const d = delta(o, end);
-        for (let i = 1; i <= 9; i++) {
-          const q = along(o, d, i / 9);
-          q.y += noise() * 0.12;
-          this.line(prev, q, 0.02, "beam", 0.18);
-          prev = q;
-        }
-      }
+      mesh = CreatePlane(kind, { size: 1 }, scene);
+      mesh.material = this.sprite(kind);
+      if (!["scorch", "ripple"].includes(kind))
+        mesh.billboardMode = Mesh.BILLBOARDMODE_ALL;
     }
-    if (e.surface === "air") return;
-    if (e.surface === "shield") {
-      this.get("wave", end, 0.268, 0.76);
-      this.get("arc", end, 0.12, 0.59);
-      return;
-    }
-    if (e.surface === "sea") this.get("ripple", end, 0.646, 1.1);
-    const solid = e.surface === "ground" || e.surface === "sea";
-    if (solid)
-      this.get(
-        e.surface === "sea" ? "steam" : "dust",
-        end,
-        0.58,
-        0.698,
-        p(noise() * 0.7, 2 + Math.random(), noise() * 0.7),
-      );
+    mesh.isPickable = false;
+    mesh.setEnabled(false);
+    this.templates.set(kind, mesh);
+    mesh = mesh.clone(kind, null, true);
+
+    return mesh;
+  }
+
+  private impactDebris(e: Effect, end: Point, solid: boolean, blue: boolean) {
     if (e.surface !== "sea") {
       if (e.hit && e.gear === "rail") {
         this.get("arc", end, 0.104, 0.83);
@@ -484,18 +373,28 @@ export class Fx {
       }
     }
   }
-  reset() {
-    for (const f of this.pool) {
-      f.life = 0;
-      f.mesh.setEnabled(false);
-      f.mesh.parent = null;
-      if (f.kind === "wreck") f.mesh.dispose();
+
+  private surfaceHit(e: Effect, end: Point, blue: boolean) {
+    if (e.surface === "air") return;
+    if (e.surface === "shield") {
+      this.get("wave", end, 0.268, 0.76);
+      this.get("arc", end, 0.12, 0.59);
+      return;
     }
-    this.pool = this.pool.filter((f) => f.kind !== "wreck");
-    this.ttl = [0, 0];
+    if (e.surface === "sea") this.get("ripple", end, 0.646, 1.1);
+    const solid = e.surface === "ground" || e.surface === "sea";
+    if (solid)
+      this.get(
+        e.surface === "sea" ? "steam" : "dust",
+        end,
+        0.58,
+        0.698,
+        p(noise() * 0.7, 2 + Math.random(), noise() * 0.7),
+      );
+    this.impactDebris(e, end, solid, blue);
   }
-  tick(g: Match, dt: number, preview: boolean) {
-    const t = this.v.time;
+
+  private heatJets(g: Match, t: number, preview: boolean) {
     if (field === 2 && g.heat >= 8.25 && t > this.nextDust && !preview) {
       for (const pos of pads) {
         for (let j = 0; j < 5; j++)
@@ -509,6 +408,9 @@ export class Fx {
         this.burst(pos, 6);
       }
     }
+  }
+
+  private exhaust(preview: boolean, t: number, g: Match) {
     if (!preview && t > this.nextExhaust) {
       this.nextExhaust = t + (this.v.effectsLevel ? 0.024 : 0.071);
       const m = g.player;
@@ -540,27 +442,27 @@ export class Fx {
         }
       }
     }
+  }
+
+  private armorSmoke(m: Mech, g: Match) {
+    for (const k of ["right", "left", "back", "legs"] as const) {
+      const ratio = m.armor[k] / (k === "legs" ? 90 : k === "back" ? 55 : 65);
+      if (ratio > 0.55 || m.size > 1) continue;
+      const at = this.damagePoint(m, k);
+      if (ratio > 0 && ratio <= 0.25)
+        this.get("smoke", at, 0.58, 0.29, p(-0.34, 1.41, 0.1));
+      if (ratio > 0 && Math.random() < 0.2) this.burst(at, 2);
+      if (!ratio && g.clock - m.lastHit < 1.1 && Math.random() < 0.5)
+        this.get("arc", at, 0.11, 0.32);
+    }
+  }
+
+  private smokeTrails(preview: boolean, t: number, g: Match) {
     if (!preview && t > this.nextSmoke) {
       this.nextSmoke = t + 0.104;
       for (const m of g.bots) {
         if (m.dead) continue;
-        for (const k of ["right", "left", "back", "legs"] as const) {
-          const ratio =
-            m.armor[k] / (k === "legs" ? 90 : k === "back" ? 55 : 65);
-          if (ratio > 0.55 || m.size > 1) continue;
-          const at = offset(
-            m.pos,
-            m.yaw,
-            k === "right" ? 1.02 : k === "left" ? -1.02 : 0,
-            k === "legs" ? 0.84 : 2.52,
-            k === "back" ? -0.86 : 0,
-          );
-          if (ratio > 0 && ratio <= 0.25)
-            this.get("smoke", at, 0.58, 0.29, p(-0.34, 1.41, 0.1));
-          if (ratio > 0 && Math.random() < 0.2) this.burst(at, 2);
-          if (!ratio && g.clock - m.lastHit < 1.1 && Math.random() < 0.5)
-            this.get("arc", at, 0.11, 0.32);
-        }
+        this.armorSmoke(m, g);
         if (m.hp < 72)
           this.get(
             "smoke",
@@ -594,6 +496,9 @@ export class Fx {
           }
       }
     }
+  }
+
+  private driftingDust(t: number, preview: boolean, g: Match) {
     if (t > this.nextDust && this.v.effectsLevel) {
       this.nextDust = t + 0.27;
       if (!preview)
@@ -610,10 +515,36 @@ export class Fx {
       if (!field)
         this.get("steam", p(-11, 5.39, 27), 2.53, 1.2, p(-0.56, 1.2, 0));
     }
-    for (let j = 0; j < 2; j++) {
-      this.ttl[j] = Math.max(0, this.ttl[j] - dt);
-      this.lights[j].intensity = this.ttl[j] * this.from[j];
+  }
+
+  private particleMotion(
+    kind: string,
+    vel: Point,
+    dt: number,
+    mesh: Mesh,
+    size: number,
+    age: number,
+  ) {
+    if (["shell", "spark", "chip", "wreck"].includes(kind)) {
+      vel.y -= 22 * dt;
+      const ground =
+        floor(mesh.position.x, mesh.position.z, 0, mesh.position.y) + 0.05;
+      if (mesh.position.y < ground && vel.y < 0) {
+        vel.y *= -0.31;
+        mesh.position.y = ground;
+        vel.x *= 0.76;
+        vel.z *= 0.76;
+      }
+      mesh.rotation.x += dt * 8;
+      mesh.rotation.z += dt * 13;
+    } else if (mesh.billboardMode || kind === "ripple") {
+      mesh.scaling.setAll(
+        size * (1 + age * (kind === "wave" || kind === "ripple" ? 3.4 : 1.22)),
+      );
     }
+  }
+
+  private advanceParticles(dt: number) {
     for (const f of this.pool) {
       if (f.life <= 0) continue;
       const { mesh, kind, vel, size } = f;
@@ -633,25 +564,7 @@ export class Fx {
       );
       if (kind === "scorch") continue;
       mesh.position.addInPlaceFromFloats(vel.x * dt, vel.y * dt, vel.z * dt);
-      if (["shell", "spark", "chip", "wreck"].includes(kind)) {
-        vel.y -= 22 * dt;
-        const ground =
-          floor(mesh.position.x, mesh.position.z, 0, mesh.position.y) + 0.05;
-        if (mesh.position.y < ground && vel.y < 0) {
-          vel.y *= -0.31;
-          mesh.position.y = ground;
-          vel.x *= 0.76;
-          vel.z *= 0.76;
-        }
-        mesh.rotation.x += dt * 8;
-        mesh.rotation.z += dt * 13;
-      } else if (mesh.billboardMode || kind === "ripple") {
-        mesh.scaling.setAll(
-          size *
-            (1 + age * (kind === "wave" || kind === "ripple" ? 3.4 : 1.22)),
-        );
-      }
+      this.particleMotion(kind, vel, dt, mesh, size, age);
     }
-    this.pool = this.pool.filter((f) => f.kind !== "wreck" || f.life > 0);
   }
 }
