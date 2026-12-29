@@ -37,7 +37,7 @@ type Item = {
   hit?: boolean;
   hitOwner?: boolean;
 };
-export function observeRecovery(g: Match) {
+function recoveryState(g: Match) {
   const stats = { shot: empty(), gat: empty(), rail: empty(), blade: empty() };
   const exceptions: {
     at: number;
@@ -50,8 +50,7 @@ export function observeRecovery(g: Match) {
   const loose = new Map<number, Item>(),
     arms = new Map<string, Item>();
   const lastEvade = g.bots.map(() => -10);
-  let removed: Item | undefined,
-    ticks = 0;
+  const pickup: { removed?: Item } = {};
   const drop = g.drop.bind(g),
     remove = g.remove.bind(g),
     emit = g.emit.bind(g);
@@ -69,6 +68,31 @@ export function observeRecovery(g: Match) {
       item.counts.reachedAfterEvade++;
     }
   }
+
+  return {
+    g,
+    stats,
+    exceptions,
+    loose,
+    arms,
+    lastEvade,
+    pickup,
+    drop,
+    remove,
+    emit,
+    markReach,
+  };
+}
+type Recovery = ReturnType<typeof recoveryState>;
+function trackDrops({
+  g,
+  drop,
+  remove,
+  loose,
+  stats,
+  pickup,
+  markReach,
+}: Recovery) {
   g.drop = (gear, ...args) => {
     drop(gear, ...args);
     if (!weapon(gear)) return;
@@ -79,13 +103,13 @@ export function observeRecovery(g: Match) {
     loose.set(d.id, { counts, drop: d, broken: false });
   };
   g.remove = (d) => {
-    removed = loose.get(d.id);
+    pickup.removed = loose.get(d.id);
     loose.delete(d.id);
     remove(d);
   };
   const use = g.use.bind(g);
   g.use = (m, alt, choice) => {
-    removed = undefined;
+    pickup.removed = undefined;
     if (
       choice &&
       loose.has(choice.id) &&
@@ -99,8 +123,36 @@ export function observeRecovery(g: Match) {
       }
     }
     use(m, alt, choice);
-    removed = undefined;
+    pickup.removed = undefined;
   };
+}
+function trackSwap(
+  { g, arms, markReach, pickup }: Recovery,
+  slot: string,
+  m: Match["player"],
+  extra: Parameters<Match["emit"]>[3],
+) {
+  const { removed } = pickup;
+  if (extra?.gear) {
+    arms.delete(slot);
+    if (
+      removed &&
+      removed.drop.owner === extra.source &&
+      removed.drop.gear === extra.gear &&
+      g.bots[removed.drop.owner].team !== m.team
+    ) {
+      const item = removed;
+      markReach(item, m.id);
+      item.installed = true;
+      item.counts.installed++;
+      if (item.broken) item.counts.fromBreak++;
+      if (!g.bots[item.drop.owner].dead) item.counts.aliveOnInstall++;
+      arms.set(slot, item);
+    }
+  }
+}
+function trackEquipment(state: Recovery) {
+  const { g, arms, lastEvade, loose, exceptions, emit } = state;
   g.emit = (type, m, text, extra) => {
     const slot = m.id + "/" + extra?.hand;
     if (type === "evade") lastEvade[m.id] = g.clock;
@@ -117,23 +169,7 @@ export function observeRecovery(g: Match) {
       arms.delete(m.id + "/left");
       arms.delete(m.id + "/right");
     }
-    if (type === "swap" && extra?.gear) {
-      arms.delete(slot);
-      if (
-        removed &&
-        removed.drop.owner === extra.source &&
-        removed.drop.gear === extra.gear &&
-        g.bots[removed.drop.owner].team !== m.team
-      ) {
-        const item = removed;
-        markReach(item, m.id);
-        item.installed = true;
-        item.counts.installed++;
-        if (item.broken) item.counts.fromBreak++;
-        if (!g.bots[item.drop.owner].dead) item.counts.aliveOnInstall++;
-        arms.set(slot, item);
-      }
-    }
+    if (type === "swap") trackSwap(state, slot, m, extra);
     if (type === "counter") {
       const item = arms.get(slot);
       if (!item || item.drop.owner !== extra?.victim) {
@@ -155,6 +191,8 @@ export function observeRecovery(g: Match) {
     }
     emit(type, m, text, extra);
   };
+}
+function trackShots({ g, arms }: Recovery) {
   // Resolve hits at the muzzle event, before a later pilot can shoot this arm off.
   const shoot = g.shoot.bind(g);
   g.shoot = (m, k, aim) => {
@@ -184,6 +222,14 @@ export function observeRecovery(g: Match) {
       }
     }
   };
+}
+export function observeRecovery(g: Match) {
+  const state = recoveryState(g);
+  const { loose, markReach, stats, exceptions } = state;
+  let ticks = 0;
+  trackDrops(state);
+  trackEquipment(state);
+  trackShots(state);
   return {
     read() {
       if (++ticks % 6) return;

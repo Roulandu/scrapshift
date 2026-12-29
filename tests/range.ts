@@ -5,7 +5,7 @@ import { p, delta, unit, length } from "../src/arena";
 import { create } from "../src/render";
 import { Hud } from "../src/hud";
 
-async function run() {
+async function createRange() {
   await R.init();
   const game = new Match(837),
     a = game.player,
@@ -21,8 +21,7 @@ async function run() {
   view.settings(2);
   const hud = new Hud(document.querySelector("#hud")!);
   const seen: string[] = [];
-  let moving = false,
-    rotating = false;
+  const motion = { moving: false, rotating: false };
   const frame = (input?: Input) => {
     if (input) game.tick(input);
     for (const e of game.events) {
@@ -33,8 +32,8 @@ async function run() {
     game.events.length = 0;
     const d = game.drops.find((d) => d.owner === 3 && d.gear === "rail");
     if (d) {
-      moving ||= length(d.body.linvel()) > 2;
-      rotating ||= length(d.body.angvel()) > 1;
+      motion.moving ||= length(d.body.linvel()) > 2;
+      motion.rotating ||= length(d.body.angvel()) > 1;
     }
     view.draw(game, step, 0);
     hud.draw(game, view, false);
@@ -51,8 +50,11 @@ async function run() {
     aim();
     frame({ ...idle(), focus: true });
   }
+  return { draw, game, view, a, b, frame, aim, seen, motion, hud };
+}
+type RangeContext = Awaited<ReturnType<typeof createRange>>;
+function recycleChecks({ view, frame }: RangeContext) {
   return {
-    draw,
     recycle() {
       let max = 0;
       const paintCallbacks = view.coats.refreshers.length;
@@ -73,6 +75,10 @@ async function run() {
         !view.templates.has("M07/blade/0/-1/0"),
       ];
     },
+  };
+}
+function cameraRouteChecks({ view, a, frame, aim }: RangeContext) {
+  return {
     cameraRoute() {
       view.reset();
       a.focused = false;
@@ -105,6 +111,10 @@ async function run() {
         visible: view.rigs[0].parts[0].visibility,
       };
     },
+  };
+}
+function maneuversChecks({ game, view, a, b, hud, draw }: RangeContext) {
+  return {
     thrust() {
       const engine = view.engine;
       let draws = 0;
@@ -137,6 +147,10 @@ async function run() {
       draw(6);
       return [!!game.interceptPoint(a), game.interceptsLeft(0)];
     },
+  };
+}
+function impactChecks({ view, a, b, hud }: RangeContext) {
+  return {
     impactCheck() {
       const hit = {
         type: "hit",
@@ -183,6 +197,10 @@ async function run() {
         hud.defended && hud.hit > 4,
       ];
     },
+  };
+}
+function shoulderChecks({ game, view, a, frame, aim, draw }: RangeContext) {
+  return {
     anchor() {
       const initial = view.aim(game).end;
       let error = 0;
@@ -221,6 +239,18 @@ async function run() {
         r.flex.every((x) => Math.abs(x) < 0.001),
       ];
     },
+  };
+}
+function railgunChecks({
+  game,
+  view,
+  b,
+  frame,
+  aim,
+  seen,
+  motion,
+}: RangeContext) {
+  return {
     acquire() {
       const hit = aim();
       frame({ ...idle(), focus: true, aim: hit.end });
@@ -239,8 +269,8 @@ async function run() {
       return [
         b.kit.right,
         game.drops.some((d) => d.owner === 3 && d.gear === "rail"),
-        moving,
-        rotating,
+        motion.moving,
+        motion.rotating,
         seen.includes("break/rail"),
       ];
     },
@@ -249,6 +279,10 @@ async function run() {
       const drop = game.drops.find((d) => d.owner === 3 && d.gear === "rail")!;
       return [drop.pos.y, view.loot.has(drop.id)];
     },
+  };
+}
+function collectChecks({ game, view, a, b, frame, aim, seen }: RangeContext) {
+  return {
     collect() {
       for (let i = 0; i < 190 && a.kit.right !== "rail"; i++) {
         const drop = game.drops.find((d) => d.owner === 3 && d.gear === "rail");
@@ -273,6 +307,19 @@ async function run() {
         seen.includes("fire/rail"),
       ];
     },
+  };
+}
+async function run() {
+  const range = await createRange();
+  return {
+    draw: range.draw,
+    ...recycleChecks(range),
+    ...cameraRouteChecks(range),
+    ...maneuversChecks(range),
+    ...impactChecks(range),
+    ...shoulderChecks(range),
+    ...railgunChecks(range),
+    ...collectChecks(range),
   };
 }
 Object.assign(window, { range: run() });

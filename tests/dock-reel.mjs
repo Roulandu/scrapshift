@@ -4,24 +4,12 @@ const results =
   process.env.DRIVE_RESULTS ||
   (duel ? "comparisons/return/" : "comparisons/rally/");
 import { writeFileSync, appendFileSync, renameSync, statSync } from "node:fs";
-import { build } from "vite";
+import { bundleScene } from "./bundle-scene.mjs";
 import { chromium } from "./headless.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 mkdirSync("comparisons", { recursive: true });
-const out = await build({
-  logLevel: "error",
-  build: {
-    write: false,
-    assetsInlineLimit: 5000000,
-    modulePreload: false,
-    rolldownOptions: {
-      input: "tests/dock-reel.ts",
-      output: { codeSplitting: false },
-    },
-  },
-});
-const js = out.output.find((x) => x.type === "chunk").code;
+const js = await bundleScene("tests/dock-reel.ts");
 
 const b = await chromium.launch({
   executablePath: process.env.CHROME_PATH,

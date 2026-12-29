@@ -1,21 +1,9 @@
-import { build } from "vite";
+import { bundleScene } from "./bundle-scene.mjs";
 import { chromium } from "./headless.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 mkdirSync("comparisons", { recursive: true });
-const out = await build({
-  logLevel: "error",
-  build: {
-    write: false,
-    assetsInlineLimit: 5000000,
-    modulePreload: false,
-    rolldownOptions: {
-      input: "tests/range.ts",
-      output: { codeSplitting: false },
-    },
-  },
-});
-const js = out.output.find((x) => x.type === "chunk").code;
+const js = await bundleScene("tests/range.ts");
 const gpu = process.argv.includes("gpu");
 const b = await chromium.launch({
   executablePath: process.env.CHROME_PATH,

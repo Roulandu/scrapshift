@@ -82,7 +82,7 @@ try {
   await p.waitForSelector("#overlay.garage");
   await p.waitForTimeout(1230);
   await snap("forge");
-  await p.locator("#world").dispatchEvent("wheel", {deltaY: -610});
+  await p.locator("#world").dispatchEvent("wheel", { deltaY: -610 });
   await p.waitForTimeout(230);
   await snap("closeup");
   await click("back");

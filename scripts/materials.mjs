@@ -33,7 +33,7 @@ for (let k = 0; k < 8; k++)
         avg = [147, 76, 167, 124][tile];
       const noise = grey - avg,
         edge = Math.min(x, y, s - 1 - x, s - 1 - y);
-      const scratch = randEdge(x, y)*19 + random()*6;
+      const scratch = randEdge(x, y) * 19 + random() * 6;
       const worn =
         (k === 0 || k === 2) &&
         (edge < scratch + 1 || (noise < -45 && random() > 0.04));
@@ -57,9 +57,17 @@ for (let k = 0; k < 8; k++)
           ? 0
           : noise * (k === 3 ? 1.4 : k === 4 ? 0.26 : 0.48) + (worn ? -26 : 0);
       if (k === 7) emit.fill(255, u, u + 3);
-      if(k===0){
-       const score=Math.sin(12.5*x+Math.floor(y/23)*.2+.07*y)
-       if((Math.abs(score)>.996&&noise< -7)||(edge<41&&noise< -29)){albedo.fill(82,u,u+3);orm[u+2]=221;orm[u+1]=76;samples[i]-=22}
+      if (k === 0) {
+        const score = Math.sin(12.5 * x + Math.floor(y / 23) * 0.2 + 0.07 * y);
+        if (
+          (Math.abs(score) > 0.996 && noise < -7) ||
+          (edge < 41 && noise < -29)
+        ) {
+          albedo.fill(82, u, u + 3);
+          orm[u + 2] = 221;
+          orm[u + 1] = 76;
+          samples[i] -= 22;
+        }
       }
     }
 function randEdge(x, y) {
