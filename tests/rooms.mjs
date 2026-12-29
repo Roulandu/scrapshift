@@ -1,5 +1,12 @@
+import { tsImport } from "tsx/esm/api";
 import assert from "node:assert/strict";
 import { connect, until, sleep, sockets } from "./room-client.mjs";
+const { verifyFirstJoin } = await tsImport(
+  "./protocol-join.ts",
+  import.meta.url,
+);
+await verifyFirstJoin();
+
 let timer;
 try {
   assert.equal(

@@ -1,11 +1,11 @@
 {
   "id": "CHG-20261229-005",
-  "input": "afe6f70f9a0377dccdb61ce1ca05c56a2b615bbc208c286821f3195d8819b5d3",
+  "input": "da05596978af4d6febc4058804277237e57a9d2c29e8c8b1aa3337febaf01fa8",
   "command": "node --test --test-reporter=spec governance/policy.test.mjs",
   "cwd": ".",
   "node": "v24.18.0",
   "code": 0,
-  "output": "✔ 汇总要求精确候选、基线、批次和全部有效用例 (1.0652ms)\n✔ 关键交接、实际依赖和例外不能互相替代 (0.8389ms)\n✔ 红阶段只承认预登记断言失败 (0.3089ms)\n✔ 依赖图选择消费方，丢失归属时退回全量 (0.9304ms)\n✔ 中文编号及提交记录 (1.036ms)\n✔ 按被测输入核对暂存证据，CI 和常规交接可待执行 (0.3868ms)\n✔ 存量债务、恶化和消除分别计算 (0.1953ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 111.6066",
+  "output": "✔ 汇总要求精确候选、基线、批次和全部有效用例 (1.011ms)\n✔ 关键交接、实际依赖和例外不能互相替代 (0.8319ms)\n✔ 红阶段只承认预登记断言失败 (0.3483ms)\n✔ 依赖图选择消费方，丢失归属时退回全量 (0.8068ms)\n✔ 中文编号及提交记录 (1.0134ms)\n✔ 按被测输入核对暂存证据，CI 和常规交接可待执行 (0.3852ms)\n✔ 存量债务、恶化和消除分别计算 (0.1834ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 106.043",
   "count": 7,
   "skipped": 0
 }

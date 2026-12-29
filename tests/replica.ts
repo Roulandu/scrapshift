@@ -1,4 +1,3 @@
-import { verifyFirstJoin } from "./protocol-join";
 import assert from "node:assert/strict";
 import R from "@dimforge/rapier3d-compat";
 import { Match, idle } from "../src/match";
@@ -12,7 +11,6 @@ import {
 } from "../src/protocol";
 
 await R.init();
-await verifyFirstJoin();
 for (const bad of [
   [],
   [1, 1, 0, 1, 1, 1],
