@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "sha": "f484920c3567080394e28ae49a715beaad49db5a",
+    "base": "e2ba9239ac798d4f697b27af3da903167f712440",
+    "run": "52531393377",
+    "attempt": "1"
+  },
+  "stage": "candidate",
+  "status": "fail",
+  "failures": [
+    "pointer-isolation",
+    "delivery",
+    "language",
+    "online"
+  ],
+  "pending": [],
+  "exceptions": [],
+  "raw": [
+    {
+      "name": "policy",
+      "code": 0,
+      "count": 7,
+      "skipped": 0,
+      "digest": "dbb65dbbfe746b73569eb7b40c0b9e16b1c64726d620c4d8ce6ebc4e11f0eb0e"
+    },
+    {
+      "name": "integration",
+      "code": 0,
+      "count": 5,
+      "skipped": 0,
+      "digest": "685cf772c734ee5139e8decaa353d0914d7b339fd84b2745a74b482b6d49b611"
+    },
+    {
+      "name": "audit",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "3f5728b626b0827bdb7bea5cb9b9b42ae4a5248b0d924cfb42e733d2622ae6ef"
+    },
+    {
+      "name": "release",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "5ba788c373aa11a1a27d53b7230e145545ecd62f467d9c51931a348c5ef4b97b"
+    },
+    {
+      "name": "crossfire",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "d43656403f63eef8f07b117e903d0e885bd15c0ff610cc9c0c10aad9f52cc51e"
+    },
+    {
+      "name": "last-run",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "326fdbc3e5bb7fe56d992bbbfc43267fca6f49e2512fd586e52f829019013b8e"
+    },
+    {
+      "name": "rally-checks",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "5f796d9a7b3bd1be6b41342d7b3c71678b30dde923dcd71e129fa1dffbf6f800"
+    },
+    {
+      "name": "induction",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "dfdbea8ad01f4a08d74591c4856142267df06a179200b99a1b51793d41600f26"
+    },
+    {
+      "name": "drive",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "394c7f53bb84244482e5d1f6e15327ed75bddf51a85a74d5a146bdb4b4c5f3e6"
+    },
+    {
+      "name": "simulation",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "1f9018a0ae068ba0193f72ab05d41faff2f3874cd57c9c90f2a4503d0396670b"
+    },
+    {
+      "name": "operations",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "edc7e24146975032707cd95daf2e400c345170e50381db220af82e6f9bd16228"
+    },
+    {
+      "name": "geometry",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "692d9996d47adf845f0d8a82dc793600e837326402e05800bc2354c0ee21855b"
+    },
+    {
+      "name": "workshop",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "bf2976e9d04fce51fd233ae05f5e1f1ccda3f35351fbdf5e5d4ec9d3ca01a5e3"
+    },
+    {
+      "name": "replica",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "1598b5460458f6b11d0e240b41d21e173901e69d02d43eaad9b5937b349bb7e5"
+    },
+    {
+      "name": "pointer-isolation",
+      "code": 1,
+      "count": 0,
+      "skipped": 0,
+      "digest": "a5898593122a55e1c4e342e6dbd1745641ef5cdd1e436a3d93daf70b42b622d3"
+    },
+    {
+      "name": "delivery",
+      "code": 1,
+      "count": 0,
+      "skipped": 0,
+      "digest": "5691aa6547a740577c84b1f48b4ea7730adf3e2125bb4756f34cb955cbbe2ef4"
+    },
+    {
+      "name": "language",
+      "code": 1,
+      "count": 0,
+      "skipped": 0,
+      "digest": "7b28a90f2dd94d55ada02d4f9a6cf3985049a67c5d9899f044e3df5939990664"
+    },
+    {
+      "name": "gallery",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "6e8c1552830f5ef519652d0be017e3eab9254d5e2ee15b32a44b793800e44eba"
+    },
+    {
+      "name": "rooms",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "f09866151950059d09fe19efa7e6f91881442fdf7fd93652368728c2c7a8939e"
+    },
+    {
+      "name": "takeover",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "95e52d825ae4828097151dcfeea9bd207bf71f94ea39a5a064757a3baa885871"
+    },
+    {
+      "name": "online",
+      "code": 1,
+      "count": 0,
+      "skipped": 0,
+      "digest": "66c6ca3d9ccc1b1755a48607709f52bbf741e989034fa28d2e3c7adfce413795"
+    }
+  ],
+  "url": "https://github.com/Roulandu/scrapshift/actions/runs/52531393377"
+}

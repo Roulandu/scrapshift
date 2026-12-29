@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "sha": "127c2d3dbb997084a91ab584a90af0d78178c872",
+    "base": "e2ba9239ac798d4f697b27af3da903167f712440",
+    "run": "52533509173",
+    "attempt": "1"
+  },
+  "stage": "candidate",
+  "status": "pass",
+  "failures": [],
+  "pending": [],
+  "exceptions": [],
+  "raw": [
+    {
+      "name": "policy",
+      "code": 0,
+      "count": 7,
+      "skipped": 0,
+      "digest": "023577ae1741a8a1d7b37fd85d3d88105a6aa0ec82269dfa6f3ca27a9022d12a"
+    },
+    {
+      "name": "integration",
+      "code": 0,
+      "count": 5,
+      "skipped": 0,
+      "digest": "c8b6b0df52703b62b5571c09cb430308091eba6e3953de04320872cb6916a0ea"
+    },
+    {
+      "name": "audit",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "c2e1950ffd6eb4321b9f6d8e9cca039d21ccaeec7fca326eca7a61f5de1a30f2"
+    },
+    {
+      "name": "release",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "70ebba0bbd7d82cdd1162ffa05d2462da3155cdde4c7f6f1e0bf2318ccad18b1"
+    },
+    {
+      "name": "crossfire",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "ac643cea471128ccee788445fef6f67d23664cfadda0bf7134b55199e0fc2b84"
+    },
+    {
+      "name": "last-run",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "aa3045143773d3e05adb46995dc5f4a3979b0d78feeb04935911e3654fce702a"
+    },
+    {
+      "name": "rally-checks",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "80cb5566587e3b7393161c3277787e4bc14452c718ef1a0e8ac8fbbc4e6cd9d5"
+    },
+    {
+      "name": "induction",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "9f4989f8832ea11fd31b5dc17e137e2424bf22368a050f11c176623ca0631f8d"
+    },
+    {
+      "name": "drive",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "a559f8ebf190ccb367e9ea14ba0ef65b50caebc2d040ae122b9412a2a8745132"
+    },
+    {
+      "name": "simulation",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "65ddc6d158abf39426123fdb3877be878fe48465ec22abfc48a171e65e64fc28"
+    },
+    {
+      "name": "operations",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "dc28fbd228a6fbc7c7a79eb2dcca21281ecfb1998705cf2b8e926fa423fa171f"
+    },
+    {
+      "name": "geometry",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "20cf984da8569238b04c87ec1db1772ef2d4a8e3db9dc2b784dffd8307030e9a"
+    },
+    {
+      "name": "workshop",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "5df7e3552656df61daaeefb634ca22aa986b46599fb6278407b0ec0147113893"
+    },
+    {
+      "name": "replica",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "2041c3755f6babd14455e116c0525b0931b91920022f049f8ca4b68ddf913f31"
+    },
+    {
+      "name": "pointer-isolation",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "255dc28d3acdb82745b774e0d6ccde1b15d5c0cede277633fd0bc77f80ad2a35"
+    },
+    {
+      "name": "delivery",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "faa19f55ba4e1001f1010c133ce7e21e704b394a8ffb718a2777584a0e0f22e0"
+    },
+    {
+      "name": "language",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "81ac4105a625ef20098069d4249a640ceda406954e6dd23637d22e546dce0679"
+    },
+    {
+      "name": "gallery",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "5167366fbf04583e49a62a8644de6fae20da5aafc4a0e13b9502657d2c013481"
+    },
+    {
+      "name": "rooms",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "9f1782a898a5713669a4c43668d5a75a5435161bbccf34060b8d19f2c2aebdb8"
+    },
+    {
+      "name": "takeover",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "72ec40cf5690d4d008fdddd4419b78a7a090213214d1e2fb7de076ff5f0560df"
+    },
+    {
+      "name": "online",
+      "code": 0,
+      "count": 1,
+      "skipped": 0,
+      "digest": "035a7d1d8793b7c25afd2ae86575e2e101ef2423acb9d371de974f6ee6cd2ce6"
+    }
+  ],
+  "url": "https://github.com/Roulandu/scrapshift/actions/runs/52533509173"
+}

@@ -1,0 +1,183 @@
+> scrapshift@6.0.0-preview.4 test:release
+> node scripts/verify.mjs
+
+
+▶ pointer-isolation
+Test-only capture/release installed before page scripts on two pages and reloads. No native pointer lock.
+Offline game: virtual capture, synthetic fire, recoil, pause and release OK
+
+▶ delivery
+50 render cycles, 450 persisted edits, JS heap after GC (MiB) [ 29, 30, 30, 30, 30 ]
+Immediate snapshot 34 57
+Committed snapshot 34 57 delay ms 0
+Static build, no external resources, persisted edits, fallback and export without storage passed
+
+▶ input-export
+Synthetic standard pad dash, fire, disconnect, keyboard jump and offline export passed 4 17 [
+     6, 14.1, 19.3,
+  14.1,  6.6,  5.8,
+   7.4, 13.1
+]
+
+▶ debrief
+Clash result, death reasons, local JSON, restart, audio budget and cleanup [ 15, 18 ] 1 { active: 8, max: 91, played: 661 }
+
+▶ preview
+Filtered round distribution, seed details and timed replay passed
+Video playback passed [ 1280, 720 ]
+Video playback passed [ 1440, 810 ]
+Synthetic forms only. Offline export, duplicate, invalid and returning-player filters passed
+
+▶ training
+[ '工坊试射　/　固定靶　·　不计战绩与回收', '伤害 38　/　命中 6 / 14　/　拆除 1' ]
+Live test range: target disarm, moving aim, reset, B, Esc and isolation passed
+
+▶ salvage
+salvage { id: 4, gear: 'rail', source: -1, map: 0, mode: 0, match: 1 }
+3.0 migration, live pickup, reload, left/right transfer, next deployment and stale tab rejection all passed
+
+▶ language
+Both languages, operation descriptions, settings, control guide, HUD, scoreboard and all workshop tabs passed
+
+▶ workbench
+BJS - [21:26:58]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation
+BJS - [21:27:06]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation
+Previews, loadouts, paint, dual rail, reset, undo, export, invalid import rejection, restore, persistence, launch and return OK
+
+▶ range
+target [ 3, 'right', 'M07/cowl/3/1/1', 1 ]
+ADS pivot deviation, target, part, shoulder [ 4.440892098500626e-15, 3, 'right', -1 ]
+detached [ 'empty', true, true, true, true ]
+airborne [ 2.677800416946411, true ]
+salvaged [ 'rail', 'M07/rail/0/1/0', true, true, true ]
+WebGPU, heat enabled, frames refracted, heat after release [ false, true, 4, false ]
+20 reset cycles released unused painted meshes and retained active arms
+Wall occlusion, fade, recovery, shoulders and ADS passed {
+  near: [ 0.08409755077294612, -13.720245724884299, 0 ],
+  releasing: 0.1432642174396128,
+  right: 2.03,
+  left: -2.0262977592198483,
+  wide: 1.0700016708052684,
+  aim: 0.6366500027761387,
+  boom: 1,
+  visible: 1
+}
+Local hit hold, directional impact, immunity, shield confirmation, intercept preview passed
+
+▶ controls
+BJS - [21:27:23]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation low 1103
+quality 1 width 1600
+quality 2 width 1600
+All presets, garage modules, ADS x2, firing, pause/resume, blur, IndexedDB and offline requests checked
+errors []
+
+▶ fields all
+BJS - [21:27:34]: Babylon.js v9.40.0 - WebGL2 - Parallel shader compilation
+0 0 deployed 潮汐拆船厂　/　3 V 3 · 能源争夺　›
+0 1 deployed 潮汐拆船厂　/　3 V 3 · 钢铁歼灭　›
+0 2 deployed 潮汐拆船厂　/　3 V 3 · 移动阵线　›
+0 3 deployed 潮汐拆船厂　/　3 V 3 · 赏金回收　›
+0 4 deployed 潮汐拆船厂　/　3 人围猎 · 巨像围猎　›
+1 0 deployed 白夜观测站　/　3 V 3 · 能源争夺　›
+1 1 deployed 白夜观测站　/　3 V 3 · 钢铁歼灭　›
+1 2 deployed 白夜观测站　/　3 V 3 · 移动阵线　›
+1 3 deployed 白夜观测站　/　3 V 3 · 赏金回收　›
+1 4 deployed 白夜观测站　/　3 人围猎 · 巨像围猎　›
+2 0 deployed 烬海熔炉　/　3 V 3 · 能源争夺　›
+2 1 deployed 烬海熔炉　/　3 V 3 · 钢铁歼灭　›
+2 2 deployed 烬海熔炉　/　3 V 3 · 移动阵线　›
+2 3 deployed 烬海熔炉　/　3 V 3 · 赏金回收　›
+2 4 deployed 烬海熔炉　/　3 人围猎 · 巨像围猎　›
+3 0 deployed 霓虹天际线　/　3 V 3 · 能源争夺　›
+3 1 deployed 霓虹天际线　/　3 V 3 · 钢铁歼灭　›
+3 2 deployed 霓虹天际线　/　3 V 3 · 移动阵线　›
+3 3 deployed 霓虹天际线　/　3 V 3 · 赏金回收　›
+3 4 deployed 霓虹天际线　/　3 人围猎 · 巨像围猎　›
+all passed
+
+▶ browser
+ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 (0x00002484) Direct3D11 vs_5_0 ps_5_0, D3D11)
+average fps (5s) 121.7
+MATCH REPORT
+战斗失利
+
+潮汐拆船厂　/　能源争夺
+
+0　:　3
+击毁
+0
+被击毁
+0
+安装模块
+0
+拆除 / 夺装 / 反杀
+0 · 0 · 0
+送回
+0
+
+本局入库 0 件
+
+导出本局数据
+前往机甲工坊
+主菜单
+更换战场
+再来一局
+errors []
+
+▶ restart
+Match 1 41 MiB JS heap after GC 89 MiB backing storage 14 s
+Match 2 43 MiB JS heap after GC 89 MiB backing storage 22 s
+Match 3 44 MiB JS heap after GC 91 MiB backing storage 32 s
+Match 4 44 MiB JS heap after GC 91 MiB backing storage 42 s
+Match 5 44 MiB JS heap after GC 87 MiB backing storage 52 s
+Match 6 43 MiB JS heap after GC 81 MiB backing storage 59 s
+Match 7 44 MiB JS heap after GC 91 MiB backing storage 66 s
+Match 8 44 MiB JS heap after GC 89 MiB backing storage 76 s
+Match 9 44 MiB JS heap after GC 88 MiB backing storage 85 s
+Match 10 45 MiB JS heap after GC 90 MiB backing storage 94 s
+Match 11 45 MiB JS heap after GC 87 MiB backing storage 100 s
+Match 12 44 MiB JS heap after GC 86 MiB backing storage 108 s
+Match 13 45 MiB JS heap after GC 94 MiB backing storage 121 s
+Match 14 45 MiB JS heap after GC 87 MiB backing storage 127 s
+Match 15 45 MiB JS heap after GC 89 MiB backing storage 134 s
+Match 16 45 MiB JS heap after GC 92 MiB backing storage 142 s
+Match 17 45 MiB JS heap after GC 85 MiB backing storage 147 s
+Match 18 45 MiB JS heap after GC 90 MiB backing storage 154 s
+Match 19 45 MiB JS heap after GC 91 MiB backing storage 162 s
+Match 20 45 MiB JS heap after GC 91 MiB backing storage 173 s
+Match 21 45 MiB JS heap after GC 93 MiB backing storage 185 s
+Match 22 45 MiB JS heap after GC 85 MiB backing storage 190 s
+Match 23 45 MiB JS heap after GC 82 MiB backing storage 195 s
+Match 24 45 MiB JS heap after GC 86 MiB backing storage 200 s
+Match 25 46 MiB JS heap after GC 88 MiB backing storage 205 s
+Match 26 46 MiB JS heap after GC 82 MiB backing storage 210 s
+Match 27 46 MiB JS heap after GC 89 MiB backing storage 215 s
+Match 28 46 MiB JS heap after GC 86 MiB backing storage 220 s
+Match 29 46 MiB JS heap after GC 82 MiB backing storage 227 s
+Match 30 46 MiB JS heap after GC 89 MiB backing storage 233 s
+Match 31 46 MiB JS heap after GC 91 MiB backing storage 242 s
+Match 32 46 MiB JS heap after GC 88 MiB backing storage 249 s
+Match 33 46 MiB JS heap after GC 83 MiB backing storage 254 s
+Match 34 46 MiB JS heap after GC 91 MiB backing storage 263 s
+Match 35 47 MiB JS heap after GC 93 MiB backing storage 269 s
+Match 36 47 MiB JS heap after GC 91 MiB backing storage 275 s
+Match 37 47 MiB JS heap after GC 89 MiB backing storage 282 s
+Match 38 47 MiB JS heap after GC 89 MiB backing storage 287 s
+Match 39 47 MiB JS heap after GC 85 MiB backing storage 292 s
+Match 40 46 MiB JS heap after GC 91 MiB backing storage 300 s
+Match 41 46 MiB JS heap after GC 88 MiB backing storage 306 s
+Match 42 46 MiB JS heap after GC 90 MiB backing storage 312 s
+Match 43 47 MiB JS heap after GC 90 MiB backing storage 321 s
+Match 44 46 MiB JS heap after GC 86 MiB backing storage 325 s
+Match 45 46 MiB JS heap after GC 90 MiB backing storage 331 s
+Match 46 47 MiB JS heap after GC 79 MiB backing storage 337 s
+Match 47 47 MiB JS heap after GC 81 MiB backing storage 342 s
+Match 48 47 MiB JS heap after GC 89 MiB backing storage 348 s
+Match 49 47 MiB JS heap after GC 85 MiB backing storage 352 s
+Match 50 47 MiB JS heap after GC 91 MiB backing storage 363 s
+PASS 50 complete matches, no page exceptions
+
+▶ gallery
+All four baselines and both scenes decoded
+repo:/comparisons/index.html 30 images decoded, slider OK
+video length 21.408609
