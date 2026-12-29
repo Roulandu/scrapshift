@@ -39,6 +39,33 @@ function installVirtualPointer() {
   );
 }
 
+// Keep the desktop layout and the HUD at their normal size. The software
+// runner draws fewer WebGL pixels, using the game's own low quality setting.
+export const software = process.env.SCRAPSHIFT_SOFTWARE === "1";
+export async function configureGraphics(page) {
+  if (!software) return;
+  await page.waitForSelector("#home:not([inert])");
+  await page.locator('#home [data-do="settings"]').first().click();
+  await page.selectOption('select[data-key="quality"]', "0");
+  await page.locator('#overlay [data-do="back"]').first().click();
+  await page.waitForSelector("#home:not([inert])");
+}
+function scaleWorld() {
+  document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+      const canvas = document.querySelector("canvas#world");
+      if (!canvas) return;
+      Object.assign(canvas.style, {
+        width: "20%",
+        height: "20%",
+        transform: "scale(5)",
+        transformOrigin: "top left",
+      });
+    },
+    { once: true },
+  );
+}
 export const chromium = {
   async launch(options = {}) {
     const browser = await engine.launch({
@@ -49,6 +76,10 @@ export const chromium = {
     async function newContext(opts) {
       const ctx = await browser.newContext(opts);
       await ctx.addInitScript(installVirtualPointer);
+      if (software) {
+        await ctx.addInitScript(scaleWorld);
+        ctx.setDefaultTimeout(60000);
+      }
       // Never navigate to the game unless the protected API can be installed.
       const check = await ctx.newPage();
       try {

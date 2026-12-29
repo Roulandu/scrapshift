@@ -1,4 +1,4 @@
-import { chromium } from "./headless.mjs";
+import { configureGraphics, software, chromium } from "./headless.mjs";
 import { preview } from "vite";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
@@ -32,8 +32,9 @@ try {
       .locator('[data-do="' + k + '"]:visible')
       .first()
       .click();
-  p.setDefaultTimeout(14000);
+  p.setDefaultTimeout(software ? 60000 : 14000);
   await p.goto(url);
+  await configureGraphics(p);
   await click("garage");
   await p.waitForSelector("#overlay.garage");
   await p.waitForTimeout(1200);
@@ -159,6 +160,7 @@ try {
       });
   });
   await noStorage.goto(url);
+  await configureGraphics(noStorage);
   await noStorage.waitForSelector("#storage-warning:visible");
   await noStorage.locator("[data-do=garage]").click();
   await noStorage.waitForSelector("#overlay.garage");

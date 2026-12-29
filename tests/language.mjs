@@ -1,4 +1,4 @@
-import { chromium } from "./headless.mjs";
+import { configureGraphics, software, chromium } from "./headless.mjs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
@@ -10,7 +10,7 @@ try {
     errors.push(e.message);
     console.log(e.message);
   });
-  p.setDefaultTimeout(11000);
+  p.setDefaultTimeout(software ? 60000 : 11000);
   const click = (id) =>
     p
       .locator('[data-do="' + id + '"]:visible')
@@ -31,6 +31,7 @@ try {
     };
   });
   await p.goto(pathToFileURL(resolve("SCRAPSHIFT.html")).href);
+  await configureGraphics(p);
   await click("language");
   await p.waitForSelector("html[lang=en] #home:not([inert])");
   await p.waitForTimeout(490);

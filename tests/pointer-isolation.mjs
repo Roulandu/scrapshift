@@ -1,6 +1,6 @@
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-import { chromium, trigger } from "./headless.mjs";
+import { configureGraphics, software, chromium, trigger } from "./headless.mjs";
 import { readdirSync, readFileSync } from "node:fs";
 for (const t of readdirSync("tests").filter(
   (t) =>
@@ -65,6 +65,7 @@ try {
     };
   });
   await game.goto(pathToFileURL("SCRAPSHIFT.html").href);
+  if (software) await configureGraphics(game);
   await game.waitForSelector("#home:not([inert])");
   await game.evaluate(() => {
     if (!window.__scrapshiftVirtualPointer?.()) throw Error("Unprotected game");

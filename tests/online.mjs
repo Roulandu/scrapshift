@@ -1,4 +1,4 @@
-import { chromium, trigger } from "./headless.mjs";
+import { configureGraphics, software, chromium, trigger } from "./headless.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 mkdirSync("comparisons", { recursive: true });
@@ -23,7 +23,7 @@ async function open(url) {
   });
   browsers.push(b);
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-  p.setDefaultTimeout(18000);
+  p.setDefaultTimeout(software ? 60000 : 18000);
   const frames = [],
     events = [],
     rooms = [],
@@ -52,6 +52,10 @@ async function open(url) {
       if (v.type === "error") console.log("server", v);
     }),
   );
+  if (software) {
+    await p.goto(new URL("/", url).href);
+    await configureGraphics(p);
+  }
   await p.goto(url);
   await p.waitForSelector("#home:not([inert])");
   return {

@@ -27,7 +27,9 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium --no-shell
       - name: 复核基线、运行测试并保存原始结果
         run: npm run check:ci
+        # GitHub hosted Linux runners use software WebGL.
         env:
+          SCRAPSHIFT_SOFTWARE: "1"
           GITHUB_TOKEN: ${{ github.token }}
       - name: 保存当前批次证据
         if: always()
