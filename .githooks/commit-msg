@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+node governance/check.mjs message "$1"

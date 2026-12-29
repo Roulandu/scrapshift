@@ -1,0 +1,28 @@
+SCRAPSHIFT 6.0 Preview | http://127.0.0.1:15264 | http://[LAN]:15264
+{ ok: true, protocol: 9, rooms: 0 }
+Protocols 5, 6, 7 and 8 explicitly rejected
+Six automated WS seats, reciprocal damage and synchronized disarm 2.5 136 175.48
+Drop-in, AI takeover, room isolation, co-op capacity and host permissions OK
+No input: AI began moving the idle pilot at 0.7
+Resuming control stopped the autopilot 0.95
+Reconnect recovered seat 3, expired token rejected after 18025 ms
+created 4N24DG 127.0.0.1:15264
+pointer [ 'world', 'world' ]
+both firing 61.79999999999991 61.79999999999991
+active 2 [
+  [ 0, 0, -24.602 ],
+  [ 4.127, 0, -25.43 ],
+  [ -3.66, 0, -21.711 ],
+  [ 0, 0, 24.602 ],
+  [ -4.127, 0, 25.43 ],
+  [ 3.943, 0, 22.018 ]
+] [
+  0, 3, 0, 3, 0, 3, 0, 3,
+  0, 3, 0, 3, 0, 3, 0, 3,
+  0, 3, 0, 3, 0, 3, 0, 3,
+  0
+]
+seat retained after reload
+new host 3 AI reclaimed seat 0 [ -8.961, 0, -19.197 ]
+result, rematch and second deployment passed
+Independent browsers: link, seats, map sync, input, AI, reconnect, succession OK

@@ -17,7 +17,17 @@
     "test:release": "node scripts/verify.mjs",
     "test:browser": "node tests/browser.mjs",
     "format": "prettier --write src tests index.html",
-    "offline": "node scripts/offline.mjs"
+    "offline": "node scripts/offline.mjs",
+    "check": "node governance/check.mjs quick",
+    "check:staged": "node governance/check.mjs staged",
+    "check:impact": "node governance/check.mjs impact",
+    "check:ci": "node governance/check.mjs ci",
+    "check:full": "node governance/check.mjs full",
+    "check:delivery": "node governance/check.mjs delivery",
+    "check:record": "node governance/check.mjs record",
+    "hooks:install": "node governance/check.mjs install",
+    "hooks:doctor": "node governance/check.mjs doctor",
+    "docs:sync": "node governance/documents.mjs generate"
   },
   "keywords": [],
   "author": "",
@@ -37,9 +47,11 @@
     "esbuild": "^0.28.2",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
+    "rolldown": "1.6.0",
     "sharp": "^0.35.6",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "yaml": "2.9.1"
   }
 }

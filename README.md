@@ -1,5 +1,7 @@
 # 拆机狂潮 · SCRAPSHIFT 6.0 战斗预览四
 
+[工程规范与验收](00-项目文档/00-文档导航.md)
+
 [English quick start](README.en.md) · [急闪录像与 350 局对照](comparisons/guard/index.html) · [预览三](comparisons/return/index.html) · [预览二](comparisons/rally/index.html) · [预览一](comparisons/drive/index.html) · [开发路线与待办](DEVELOPMENT.md) · [匿名试玩表](PLAYTEST.html) · [测试报告](TEST-RESULTS.md)
 
 双击项目根目录中的 `SCRAPSHIFT.html` 即可在电脑浏览器里离线游玩，推荐使用启用硬件加速的 Chrome 或 Edge。若内嵌浏览器无法锁定鼠标，请用独立浏览器打开。[初版与 5.0 同机位对照](comparisons/index.html?from=before) 可切换各历史版本。主菜单是原创生成插画，车库和对局使用程序化 3D 模型。

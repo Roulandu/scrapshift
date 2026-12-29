@@ -1,0 +1,174 @@
+{
+  "arena": {
+    "purpose": "物理与场景",
+    "files": ["src/arena.ts", "src/operations.ts"],
+    "entry": ["src/arena.ts", "src/operations.ts"],
+    "depends": [],
+    "tests": ["geometry", "operations"],
+    "platform": "core",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md",
+    "consumers": ["battle", "protocol"]
+  },
+  "battle": {
+    "purpose": "战斗模拟",
+    "files": ["src/match.ts", "src/drive.ts"],
+    "entry": ["src/match.ts", "src/drive.ts"],
+    "depends": ["arena"],
+    "tests": ["crossfire", "drive", "simulation", "operations", "rally-checks"],
+    "platform": "core",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md",
+    "consumers": ["protocol", "server", "render", "app"]
+  },
+  "input": {
+    "purpose": "输入映射",
+    "files": ["src/bindings.ts", "src/intent.ts"],
+    "entry": ["src/bindings.ts", "src/intent.ts"],
+    "depends": ["battle", "arena"],
+    "tests": ["drive", "rally-checks", "pointer-isolation"],
+    "platform": "browser",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md"
+  },
+  "workshop": {
+    "purpose": "机甲工坊",
+    "files": ["src/workshop.ts"],
+    "entry": ["src/workshop.ts"],
+    "depends": ["input", "arena", "battle"],
+    "tests": ["workshop"],
+    "platform": "core",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md",
+    "consumers": ["save", "client", "server"]
+  },
+  "save": {
+    "purpose": "本地存档",
+    "files": ["src/vault.ts"],
+    "entry": ["src/vault.ts"],
+    "depends": ["workshop"],
+    "tests": ["workshop", "delivery"],
+    "platform": "browser",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md"
+  },
+  "protocol": {
+    "purpose": "联机协议",
+    "files": ["src/protocol.ts"],
+    "entry": ["src/protocol.ts"],
+    "depends": ["arena", "battle"],
+    "tests": ["replica"],
+    "platform": "core",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md",
+    "consumers": ["client", "server"]
+  },
+  "client": {
+    "purpose": "联机客户端",
+    "files": ["src/online.ts", "src/online.css"],
+    "entry": ["src/online.ts"],
+    "depends": ["protocol", "workshop", "arena", "battle", "ui"],
+    "tests": ["replica", "online"],
+    "platform": "browser",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md"
+  },
+  "server": {
+    "purpose": "房间服务器",
+    "files": ["server/main.ts", "server/rooms.ts"],
+    "entry": ["server/main.ts"],
+    "depends": ["arena", "battle", "workshop", "protocol"],
+    "tests": ["rooms", "takeover", "online"],
+    "platform": "node",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md"
+  },
+  "render": {
+    "purpose": "模型与渲染",
+    "files": [
+      "src/render.ts",
+      "src/armor.ts",
+      "src/bay.ts",
+      "src/chassis.ts",
+      "src/dock.ts",
+      "src/exhaust.ts",
+      "src/finish.ts",
+      "src/forge.ts",
+      "src/foundry.ts",
+      "src/frontier.ts",
+      "src/fx.ts",
+      "src/livery.ts",
+      "src/model.ts",
+      "src/port.ts",
+      "src/rig.ts"
+    ],
+    "entry": ["src/render.ts", "src/model.ts", "src/armor.ts"],
+    "depends": ["arena", "battle", "workshop"],
+    "tests": ["geometry", "language"],
+    "platform": "browser",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md"
+  },
+  "ui": {
+    "purpose": "界面与语言",
+    "files": ["src/language.ts"],
+    "entry": ["src/language.ts"],
+    "depends": [],
+    "tests": ["language"],
+    "platform": "browser",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md"
+  },
+  "flow": {
+    "purpose": "训练与决胜局",
+    "files": ["src/induction.ts", "src/last-run.ts", "src/training.ts"],
+    "entry": ["src/induction.ts", "src/last-run.ts", "src/training.ts"],
+    "depends": ["arena", "battle", "input"],
+    "tests": ["induction", "last-run"],
+    "platform": "core",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md"
+  },
+  "app": {
+    "purpose": "游戏入口与交互",
+    "files": [
+      "src/main.ts",
+      "src/hud.ts",
+      "src/recorder.ts",
+      "src/workbench.ts",
+      "src/sound.ts",
+      "src/style.css",
+      "src/bench.css"
+    ],
+    "entry": ["src/main.ts"],
+    "depends": [
+      "ui",
+      "input",
+      "client",
+      "save",
+      "workshop",
+      "render",
+      "battle",
+      "arena",
+      "flow"
+    ],
+    "tests": ["language", "delivery", "pointer-isolation"],
+    "platform": "browser",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md"
+  },
+  "build": {
+    "purpose": "构建与打包",
+    "files": ["scripts/*"],
+    "entry": [
+      "scripts/offline.mjs",
+      "scripts/verify.mjs",
+      "scripts/package-preview.ps1"
+    ],
+    "depends": ["battle", "arena", "workshop"],
+    "tests": ["delivery", "language", "gallery"],
+    "platform": "node",
+    "owner": "Roulandu",
+    "doc": "00-项目文档/02-架构设计/02-模块边界与依赖规则.md"
+  }
+}

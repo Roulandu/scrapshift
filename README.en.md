@@ -1,5 +1,7 @@
 # SCRAPSHIFT 6.0 combat preview 4
 
+[Engineering and verification guide (Chinese)](00-项目文档/00-文档导航.md)
+
 Open **SCRAPSHIFT.html** in a desktop browser with hardware acceleration, then use **EN** in the upper right. The single file contains the engine, artwork, fonts, sound logic, physics, and third-party notices. No account or network connection is required. Use a desktop browser window if an embedded view restricts mouse capture.
 
 [Crossfire drill](comparisons/guard/crossfire.webm) · [Paired results](comparisons/guard/index.html) · [Last Delivery](comparisons/return/last-run.webm) · [First sortie](comparisons/return/first-sortie.webm) · [Paired matches](comparisons/return/index.html) · [Performance data](comparisons/guard/webgl-performance.json)

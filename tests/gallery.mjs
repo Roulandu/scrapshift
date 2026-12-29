@@ -23,13 +23,24 @@ try {
     assert.ok(
       (await p.locator("#old").getAttribute("src")).endsWith("v4-garage.jpg"),
     );
-    for(const key of ["before","v2","v3","v4"]){
-      await p.selectOption("#base",key);
-      for(const scene of ["garage","combat"]){
-        await p.locator("button[data-scene="+scene+"]").click();
-        await p.evaluate(()=>Promise.all([document.querySelector("#old").decode(),document.querySelector("#new").decode()]));
-        assert.equal(await p.locator("#old").getAttribute("src"),key+"-"+scene+".jpg");
-        assert.equal(await p.locator("#new").getAttribute("src"),"after-"+scene+".jpg");
+    for (const key of ["before", "v2", "v3", "v4"]) {
+      await p.selectOption("#base", key);
+      for (const scene of ["garage", "combat"]) {
+        await p.locator("button[data-scene=" + scene + "]").click();
+        await p.evaluate(() =>
+          Promise.all([
+            document.querySelector("#old").decode(),
+            document.querySelector("#new").decode(),
+          ]),
+        );
+        assert.equal(
+          await p.locator("#old").getAttribute("src"),
+          key + "-" + scene + ".jpg",
+        );
+        assert.equal(
+          await p.locator("#new").getAttribute("src"),
+          "after-" + scene + ".jpg",
+        );
       }
     }
     console.log("All four baselines and both scenes decoded");
@@ -41,6 +52,31 @@ try {
       await p.locator("img").count(),
       "images decoded, slider OK",
     );
+  }
+  // Chromium isolates file: origins. Read the same decoded local video as
+  // a page-owned Blob for canvas export, without disabling origin checks.
+  if (p.url().startsWith("file:")) {
+    const video = p.locator("video").first();
+    assert.equal(await video.getAttribute("src"), "action.webm");
+    await p.waitForFunction(
+      () => document.querySelector("video").readyState >= 1,
+    );
+    const upload = await p.evaluateHandle(() => {
+      const input = document.createElement("input");
+      input.type = "file";
+      return input;
+    });
+    await upload.asElement().setInputFiles(resolve("comparisons/action.webm"));
+    await upload.evaluate(async (input) => {
+      const player = document.querySelector("video");
+      player.src = URL.createObjectURL(input.files[0]);
+      await new Promise((resolve, reject) => {
+        player.onloadedmetadata = resolve;
+        player.onerror = () =>
+          reject(Error("Local video could not be decoded"));
+      });
+    });
+    await upload.dispose();
   }
   const sheet = await p.evaluate(async () => {
     const v = document.querySelector("video");

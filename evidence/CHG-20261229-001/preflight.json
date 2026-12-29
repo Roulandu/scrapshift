@@ -1,0 +1,11 @@
+{
+  "id": "CHG-20261229-001",
+  "input": "209a94de5b7e66611323e11e36b07147e083353baf267df197a3d84d710852fc",
+  "command": "node --test --test-reporter=spec governance/policy.test.mjs",
+  "cwd": ".",
+  "node": "v24.18.0",
+  "code": 0,
+  "output": "✔ 汇总要求精确候选、基线、批次和全部有效用例 (1.1012ms)\n✔ 关键交接、实际依赖和例外不能互相替代 (0.878ms)\n✔ 红阶段只承认预登记断言失败 (0.3759ms)\n✔ 依赖图选择消费方，丢失归属时退回全量 (0.9569ms)\n✔ 中文编号及提交记录 (1.1613ms)\n✔ 按被测输入核对暂存证据，CI 和常规交接可待执行 (0.3998ms)\n✔ 存量债务、恶化和消除分别计算 (0.2077ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 126.1841",
+  "count": 7,
+  "skipped": 0
+}

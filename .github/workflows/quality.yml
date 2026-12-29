@@ -1,0 +1,71 @@
+name: 工程验收
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+env:
+  PUSH_BEFORE: ${{ github.event.before }}
+  CHECK_FULL: ${{ startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' }}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx --no-install playwright install --with-deps chromium --no-shell
+      - name: 复核基线、运行测试并保存原始结果
+        run: npm run check:ci
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: 保存当前批次证据
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: .qa/governance/
+          if-no-files-found: error
+          retention-days: 90
+  delivery:
+    name: scrapshift-delivery
+    needs: [verify]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: .qa/governance/
+      - name: 按精确版本验收
+        run: npm run check:delivery
+        env:
+          VERIFY_RESULT: ${{ needs.verify.result }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: decision-${{ github.sha }}-${{ github.run_attempt }}
+          path: .qa/governance/decision.json
+          if-no-files-found: error
+          retention-days: 90

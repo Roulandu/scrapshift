@@ -1,0 +1,164 @@
+✖ 汇总要求精确候选、基线、批次和全部有效用例 (1.714ms)
+✖ 关键交接、实际依赖和例外不能互相替代 (0.283ms)
+✖ 红阶段只承认预登记断言失败 (5.7716ms)
+✖ 依赖图选择消费方，丢失归属时退回全量 (1.081ms)
+✖ 中文编号及提交记录 (0.3064ms)
+✖ 按被测输入核对暂存证据，CI 和常规交接可待执行 (0.4928ms)
+✖ 存量债务、恶化和消除分别计算 (0.2619ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 124.4307
+
+✖ failing tests:
+
+test at governance\policy.test.mjs:8:1
+✖ 汇总要求精确候选、基线、批次和全部有效用例 (1.714ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'pass' !== 'fail'
+
+      at TestContext.<anonymous> (repo:/governance/policy.test.mjs:10:139)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.start (node:internal/test_runner/test:1191:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pass',
+    expected: 'fail',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at governance\policy.test.mjs:14:1
+✖ 关键交接、实际依赖和例外不能互相替代 (0.283ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'pass' !== 'pending'
+
+      at TestContext.<anonymous> (repo:/governance/policy.test.mjs:15:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pass',
+    expected: 'pending',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at governance\policy.test.mjs:23:1
+✖ 红阶段只承认预登记断言失败 (5.7716ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(!validRed({...red,...patch},"0 !== 1.15"))
+
+      at TestContext.<anonymous> (repo:/governance/policy.test.mjs:26:118)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at governance\policy.test.mjs:28:1
+✖ 依赖图选择消费方，丢失归属时退回全量 (1.081ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      'core',
+  -   'view'
+    ]
+
+      at TestContext.<anonymous> (repo:/governance/policy.test.mjs:31:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'core' ],
+    expected: [ 'core', 'view' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at governance\policy.test.mjs:35:1
+✖ 中文编号及提交记录 (0.3064ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (repo:/governance/policy.test.mjs:37:67)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at governance\policy.test.mjs:40:1
+✖ 按被测输入核对暂存证据，CI 和常规交接可待执行 (0.4928ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (repo:/governance/policy.test.mjs:43:90)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at governance\policy.test.mjs:45:1
+✖ 存量债务、恶化和消除分别计算 (0.2619ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + undefined
+  - [
+  -   'b'
+  - ]
+
+      at TestContext.<anonymous> (repo:/governance/policy.test.mjs:46:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'b' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
