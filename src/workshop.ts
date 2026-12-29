@@ -169,66 +169,9 @@ export function restore(data: unknown, legacy: Gear[] = []) {
   shop.match = raw.match;
   shop.active = raw.active;
   for (const t of raw.parts) {
-    check(
-      t.id === shop.parts.length + 1 &&
-        parts.includes(t.gear) &&
-        count(t.match) &&
-        t.match <= shop.match &&
-        [-2, -1, 1, 2, 3, 4, 5].includes(t.source) &&
-        count(t.map) &&
-        !!fields[t.map] &&
-        count(t.mode) &&
-        !!rules[t.mode],
-    );
-    shop.parts.push({
-      ...(t.sortie === true ? { sortie: true as const } : {}),
-      gear: t.gear,
-      id: t.id,
-      map: t.map,
-      mode: t.mode,
-      source: t.source,
-      ...(typeof t.pilot === "string" && /^[\p{L}\p{N}_-]{1,12}$/u.test(t.pilot)
-        ? { pilot: t.pilot }
-        : {}),
-      match: t.match,
-    });
+    restoreTrophy(check, t, shop);
   }
-  for (const [i, d] of raw.designs.entries()) {
-    const draft = shop.designs[i];
-    for (const key of ["helmet", "shoulder", "number"] as const) {
-      if (d[key] === undefined) continue;
-      check(count(d[key]) && d[key] <= (key === "number" ? 99 : 2));
-      draft[key] = d[key];
-    }
-    for (const k of ["main", "trim", "light"] as const) {
-      const v = d.paint[k];
-      check(typeof v === "string" && /^#[\da-f]{6}$/i.test(v));
-      draft.paint[k] = v;
-    }
-    check(typeof d.paint.clean === "boolean");
-    draft.paint.clean = d.paint.clean;
-    const used = new Set<number>();
-    for (const s of slots) {
-      const serial = d.serial[s],
-        gear = d.kit[s];
-      if (serial != null) {
-        check(
-          count(serial) &&
-            !used.has(serial) &&
-            shop.parts[serial - 1]?.gear === gear,
-        );
-        used.add(serial);
-      }
-      check(
-        fit(
-          draft,
-          s,
-          gear,
-          serial == null ? undefined : shop.parts[serial - 1],
-        ),
-      );
-    }
-  }
+  restoreDesigns(raw, shop, check, fit);
   return shop;
 }
 export function profile() {
@@ -334,3 +277,77 @@ export const description: Record<string, string> = {
   tank: "低重心 · 散布降低 30%",
 };
 export const summary = (t: Trophy) => "#" + digits(t.id) + " " + names[t.gear];
+
+function restoreTrophy(
+  check: (ok: unknown) => asserts ok,
+  t: Trophy,
+  shop: Shop,
+) {
+  check(
+    t.id === shop.parts.length + 1 &&
+      parts.includes(t.gear) &&
+      count(t.match) &&
+      t.match <= shop.match &&
+      [-2, -1, 1, 2, 3, 4, 5].includes(t.source) &&
+      count(t.map) &&
+      !!fields[t.map] &&
+      count(t.mode) &&
+      !!rules[t.mode],
+  );
+  shop.parts.push({
+    ...(t.sortie === true ? { sortie: true as const } : {}),
+    gear: t.gear,
+    id: t.id,
+    map: t.map,
+    mode: t.mode,
+    source: t.source,
+    ...(typeof t.pilot === "string" && /^[\p{L}\p{N}_-]{1,12}$/u.test(t.pilot)
+      ? { pilot: t.pilot }
+      : {}),
+    match: t.match,
+  });
+}
+
+function restoreDesigns(
+  raw: Shop,
+  shop: Shop,
+  check: (ok: unknown) => asserts ok,
+  fit: (d: Design, s: Slot, g: Gear, t?: Trophy) => boolean,
+) {
+  for (const [i, d] of raw.designs.entries()) {
+    const draft = shop.designs[i];
+    for (const key of ["helmet", "shoulder", "number"] as const) {
+      if (d[key] === undefined) continue;
+      check(count(d[key]) && d[key] <= (key === "number" ? 99 : 2));
+      draft[key] = d[key];
+    }
+    for (const k of ["main", "trim", "light"] as const) {
+      const v = d.paint[k];
+      check(typeof v === "string" && /^#[\da-f]{6}$/i.test(v));
+      draft.paint[k] = v;
+    }
+    check(typeof d.paint.clean === "boolean");
+    draft.paint.clean = d.paint.clean;
+    const used = new Set<number>();
+    for (const s of slots) {
+      const serial = d.serial[s],
+        gear = d.kit[s];
+      if (serial != null) {
+        check(
+          count(serial) &&
+            !used.has(serial) &&
+            shop.parts[serial - 1]?.gear === gear,
+        );
+        used.add(serial);
+      }
+      check(
+        fit(
+          draft,
+          s,
+          gear,
+          serial == null ? undefined : shop.parts[serial - 1],
+        ),
+      );
+    }
+  }
+}

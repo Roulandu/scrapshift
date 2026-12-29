@@ -95,15 +95,23 @@ export class Training extends Match {
     if (!this.crossfire && this.boss.dead > 1.6) this.boss.dead = 1.6;
     if (!this.crossfire && !this.boss.dead && this.boss.immune > 0)
       this.target();
+    this.recordShots(first);
+  }
+
+  private crossfireResult(e: Match["events"][number]) {
+    if (this.crossfire) {
+      if (e.type === "evade" && !e.id) this.escaped = true;
+      if (e.id >= 3 && e.type === "fire" && e.gear === "rail") {
+        this.volley++;
+        if (e.hit) this.impacts++;
+      }
+    }
+  }
+
+  private recordShots(first: number) {
     for (let j = first; j < this.events.length; j++) {
       const e = this.events[j];
-      if (this.crossfire) {
-        if (e.type === "evade" && !e.id) this.escaped = true;
-        if (e.id >= 3 && e.type === "fire" && e.gear === "rail") {
-          this.volley++;
-          if (e.hit) this.impacts++;
-        }
-      }
+      this.crossfireResult(e);
       if (
         !e.id &&
         (e.type === "fire" || e.type === "pellet" || e.type === "detonate")

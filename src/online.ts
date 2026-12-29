@@ -1,5 +1,6 @@
+import { say, button, messages } from "./room-labels";
 import "./online.css";
-import { english, tr } from "./language";
+import { tr } from "./language";
 import { fields, rules } from "./operations";
 import { type Match, type Input, idle } from "./match";
 import { type Design } from "./workshop";
@@ -11,40 +12,6 @@ import {
   type Frame,
   cpu,
 } from "./protocol";
-const say = (zh: string, en: string) => (english ? en : zh);
-const button = (id: string, label: string, main = false) =>
-  '<button data-net="' +
-  id +
-  '" class="' +
-  (main ? "primary" : "secondary") +
-  '">' +
-  label +
-  "</button>";
-const messages: Record<string, [string, string]> = {
-  missing: ["房间不存在或已关闭", "Room not found or closed"],
-  full: [
-    "房间已满，等待其他玩家离开后再试",
-    "Room full. Try again after someone leaves.",
-  ],
-  expired: [
-    "重连保留时间已过，请重新加入",
-    "Seat expired. Join the room again.",
-  ],
-  duplicate: ["已有同名驾驶员，请更换昵称", "Callsign in use. Choose another."],
-  name: ["请输入有效昵称", "Enter a valid callsign"],
-  busy: ["服务器已满，请稍后再试", "Server full. Try again later."],
-  coop: [
-    "围猎限三人合作，请先移至第一队",
-    "Move all pilots to Alpha for co-op.",
-  ],
-  occupied: ["该席位已有驾驶员", "Seat already occupied"],
-  version: ["客户端需要更新，请刷新", "Update required. Reload the page."],
-  offline: [
-    "无法连接房间服务。请确认主机已启动，并检查网络。",
-    "Room service unreachable. Check your network and the host.",
-  ],
-  host: ["只有房主能操作", "Only the host can do that"],
-};
 const get = (s: string) => document.querySelector(s) as HTMLElement;
 const input = (s: string) => document.querySelector(s) as HTMLInputElement;
 const read = (key: string) => {
@@ -247,67 +214,8 @@ export class Online {
     if (!r) return;
     const host = this.seat === r.host,
       coop = r.mode === 4;
-    const list = (id: string, values: { name: string }[], v: number) =>
-      '<select id="' +
-      id +
-      '" aria-label="' +
-      id +
-      '" ' +
-      (host ? "" : "disabled") +
-      ">" +
-      values
-        .map(
-          (f, i) =>
-            '<option value="' +
-            i +
-            '" ' +
-            (i === v ? "selected" : "") +
-            ">" +
-            tr(f.name) +
-            "</option>",
-        )
-        .join("") +
-      "</select>";
-    const team = (offset: number) =>
-      "<section><b>" +
-      (offset ? (coop ? say("巨像守军", "BOSS SQUAD") : "BRAVO") : "ALPHA") +
-      "</b>" +
-      [offset, offset + 1, offset + 2]
-        .map((j) => {
-          const p = r.seats[j],
-            mine = j === this.seat,
-            enabled = !p && (!coop || j < 3) && r.phase === "lobby";
-          const status = p
-            ? p.live
-              ? mine
-                ? say("你", "YOU")
-                : say("真人", "LIVE")
-              : say("重连中", "AWAY")
-            : "AI";
-          const label = p
-            ? p.name
-            : coop && j === 3
-              ? tr("焚城者")
-              : tr(cpu[j]);
-          return (
-            '<button class="pilot ' +
-            (mine ? "mine" : "") +
-            '" ' +
-            (enabled ? 'data-net="seat-' + j + '"' : "disabled") +
-            "><i>0" +
-            (j + 1) +
-            "</i><strong>" +
-            label +
-            (j === r.host ? " ★" : "") +
-            "</strong><em>" +
-            status +
-            "</em>" +
-            (enabled ? "<span>" + say("入座", "Take seat") + "</span>" : "") +
-            "</button>"
-          );
-        })
-        .join("") +
-      "</section>";
+    const list = this.roomSelectors(host);
+    const team = this.teamPanel(coop, r);
     const isEnd = r.phase === "result";
     const count = r.seats.filter((p) => p?.live).length;
     get("#network").hidden = true;
@@ -398,117 +306,9 @@ export class Online {
     const limit = setTimeout(() => {
       if (ticket === this.seq && this.pending) ws.close();
     }, 6000);
-    ws.onopen = () => {
-      if (ticket !== this.seq) return;
-      const d = this.hooks.design(),
-        s = this.hooks.settings();
-      this.send({
-        type: "join",
-        version: protocolVersion,
-        create,
-        id: this.id,
-        token: resume ? this.token : "",
-        map: s.field,
-        mode: s.mode,
-        pilot: {
-          name: this.name,
-          kit: d.kit,
-          helmet: d.helmet,
-          shoulder: d.shoulder,
-        },
-      });
-      this.lastPing = performance.now();
-    };
-    ws.onmessage = (e) => {
-      if (ticket !== this.seq) return;
-      const m = JSON.parse(e.data);
-      if (m.type === "error") {
-        if (this.pending) {
-          this.disconnect();
-          this.open();
-        }
-        this.error(m.why);
-        return;
-      }
-      if (m.type === "welcome") {
-        clearTimeout(limit);
-        this.pending = false;
-        this.retry = 0;
-        this.retryAt = 0;
-        this.seat = m.seat;
-        this.id = m.id;
-        this.token = m.token;
-        store("rejoin-" + this.id, this.token);
-        const invite = new URL(m.url);
-        invite.searchParams.set("room", this.id);
-        this.url = invite.href;
-        history.replaceState(null, "", "?room=" + this.id);
-        this.send({ type: "ping", t: performance.now() });
-      }
-      if (m.type === "pong") {
-        this.lastPing = performance.now();
-        this.ping = Math.round(this.lastPing - m.t);
-      }
-      if (m.type === "seat") this.seat = m.seat;
-      if (m.type === "room") void this.sync(m, ticket);
-      if (m.type === "countdown" && this.game) {
-        get("#network").textContent = say(
-          "全员就绪 · 即将开战",
-          "Deploying in 2s",
-        );
-      }
-      if (
-        m.type === "frame" &&
-        this.game &&
-        this.replica &&
-        this.room &&
-        m.round === this.loadedRound
-      ) {
-        this.replica.receive(this.game, m as Frame, this.room);
-        if (!this.running) {
-          this.running = true;
-          this.hooks.ready();
-        }
-        if (this.game.winner >= 0) {
-          this.running = false;
-          this.hooks.result();
-        } else this.strip();
-      }
-    };
-    ws.onclose = () => {
-      clearTimeout(limit);
-      if (ticket !== this.seq) return;
-      this.pending = false;
-      if (this.token) {
-        if (!this.retryAt) this.retryAt = Date.now();
-        if (Date.now() - this.retryAt < 16000) {
-          this.running = false;
-          this.loadedRound = -1;
-          this.game = undefined;
-          this.replica = undefined;
-          this.show(
-            say("连接中断", "Connection lost"),
-            "<p>" +
-              say(
-                "正在重连，AI 暂时代驾…",
-                "Reconnecting. AI is driving for you…",
-              ) +
-              "</p>",
-            "RECONNECT",
-          );
-          setTimeout(
-            () => {
-              if (this.seq === ticket) this.connect(false, true);
-            },
-            Math.min(2600, 500 * ++this.retry),
-          );
-          return;
-        }
-      }
-      this.disconnect();
-      this.open();
-      this.error("offline");
-    };
+    this.onConnected(ws, ticket, create, resume);
+    this.onMessage(ws, ticket, limit);
+    this.onDisconnected(ws, limit, ticket);
   }
   strip() {
     const r = this.room!;
@@ -587,5 +387,220 @@ export class Online {
         !!this.replica?.flip,
       ),
     });
+  }
+
+  private roomSelectors(host: boolean) {
+    const list = (id: string, values: { name: string }[], v: number) =>
+      '<select id="' +
+      id +
+      '" aria-label="' +
+      id +
+      '" ' +
+      (host ? "" : "disabled") +
+      ">" +
+      values
+        .map(
+          (f, i) =>
+            '<option value="' +
+            i +
+            '" ' +
+            (i === v ? "selected" : "") +
+            ">" +
+            tr(f.name) +
+            "</option>",
+        )
+        .join("") +
+      "</select>";
+
+    return list;
+  }
+
+  private teamPanel(coop: boolean, r: Lobby) {
+    const team = (offset: number) =>
+      "<section><b>" +
+      (offset ? (coop ? say("巨像守军", "BOSS SQUAD") : "BRAVO") : "ALPHA") +
+      "</b>" +
+      [offset, offset + 1, offset + 2]
+        .map((j) => {
+          const p = r.seats[j],
+            mine = j === this.seat,
+            enabled = !p && (!coop || j < 3) && r.phase === "lobby";
+          const status = p
+            ? p.live
+              ? mine
+                ? say("你", "YOU")
+                : say("真人", "LIVE")
+              : say("重连中", "AWAY")
+            : "AI";
+          const label = p
+            ? p.name
+            : coop && j === 3
+              ? tr("焚城者")
+              : tr(cpu[j]);
+          return (
+            '<button class="pilot ' +
+            (mine ? "mine" : "") +
+            '" ' +
+            (enabled ? 'data-net="seat-' + j + '"' : "disabled") +
+            "><i>0" +
+            (j + 1) +
+            "</i><strong>" +
+            label +
+            (j === r.host ? " ★" : "") +
+            "</strong><em>" +
+            status +
+            "</em>" +
+            (enabled ? "<span>" + say("入座", "Take seat") + "</span>" : "") +
+            "</button>"
+          );
+        })
+        .join("") +
+      "</section>";
+
+    return team;
+  }
+
+  private onConnected(
+    ws: WebSocket,
+    ticket: number,
+    create: boolean,
+    resume: boolean,
+  ) {
+    ws.onopen = () => {
+      if (ticket !== this.seq) return;
+      const d = this.hooks.design(),
+        s = this.hooks.settings();
+      this.send({
+        type: "join",
+        version: protocolVersion,
+        create,
+        id: this.id,
+        token: resume ? this.token : "",
+        map: s.field,
+        mode: s.mode,
+        pilot: {
+          name: this.name,
+          kit: d.kit,
+          helmet: d.helmet,
+          shoulder: d.shoulder,
+        },
+      });
+      this.lastPing = performance.now();
+    };
+  }
+
+  private welcome(
+    m: { type: string; seat: number; id: string; token: string; url: string },
+    limit: ReturnType<typeof setTimeout>,
+  ) {
+    if (m.type === "welcome") {
+      clearTimeout(limit);
+      this.pending = false;
+      this.retry = 0;
+      this.retryAt = 0;
+      this.seat = m.seat;
+      this.id = m.id;
+      this.token = m.token;
+      store("rejoin-" + this.id, this.token);
+      const invite = new URL(m.url);
+      invite.searchParams.set("room", this.id);
+      this.url = invite.href;
+      history.replaceState(null, "", "?room=" + this.id);
+      this.send({ type: "ping", t: performance.now() });
+    }
+  }
+
+  private receiveFrame(m: Frame) {
+    if (
+      m.type === "frame" &&
+      this.game &&
+      this.replica &&
+      this.room &&
+      m.round === this.loadedRound
+    ) {
+      this.replica.receive(this.game, m, this.room);
+      if (!this.running) {
+        this.running = true;
+        this.hooks.ready();
+      }
+      if (this.game.winner >= 0) {
+        this.running = false;
+        this.hooks.result();
+      } else this.strip();
+    }
+  }
+
+  private onMessage(
+    ws: WebSocket,
+    ticket: number,
+    limit: ReturnType<typeof setTimeout>,
+  ) {
+    ws.onmessage = (e) => {
+      if (ticket !== this.seq) return;
+      const m = JSON.parse(e.data);
+      if (m.type === "error") {
+        if (this.pending) {
+          this.disconnect();
+          this.open();
+        }
+        this.error(m.why);
+        return;
+      }
+      this.welcome(m, limit);
+      if (m.type === "pong") {
+        this.lastPing = performance.now();
+        this.ping = Math.round(this.lastPing - m.t);
+      }
+      if (m.type === "seat") this.seat = m.seat;
+      if (m.type === "room") void this.sync(m, ticket);
+      if (m.type === "countdown" && this.game) {
+        get("#network").textContent = say(
+          "全员就绪 · 即将开战",
+          "Deploying in 2s",
+        );
+      }
+      this.receiveFrame(m);
+    };
+  }
+
+  private onDisconnected(
+    ws: WebSocket,
+    limit: ReturnType<typeof setTimeout>,
+    ticket: number,
+  ) {
+    ws.onclose = () => {
+      clearTimeout(limit);
+      if (ticket !== this.seq) return;
+      this.pending = false;
+      if (this.token) {
+        if (!this.retryAt) this.retryAt = Date.now();
+        if (Date.now() - this.retryAt < 16000) {
+          this.running = false;
+          this.loadedRound = -1;
+          this.game = undefined;
+          this.replica = undefined;
+          this.show(
+            say("连接中断", "Connection lost"),
+            "<p>" +
+              say(
+                "正在重连，AI 暂时代驾…",
+                "Reconnecting. AI is driving for you…",
+              ) +
+              "</p>",
+            "RECONNECT",
+          );
+          setTimeout(
+            () => {
+              if (this.seq === ticket) this.connect(false, true);
+            },
+            Math.min(2600, 500 * ++this.retry),
+          );
+          return;
+        }
+      }
+      this.disconnect();
+      this.open();
+      this.error("offline");
+    };
   }
 }

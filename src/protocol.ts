@@ -3,7 +3,6 @@ import {
   type Effect,
   type Loadout,
   type Input,
-  type Gear,
   type Drop,
 } from "./match";
 import { type Point, clamp } from "./arena";
@@ -89,6 +88,40 @@ export function encodeInput(i: Input, flip: boolean) {
 }
 const num = (n: number) => Math.round(n * 1000) / 1000;
 const pos = (p: Point) => [num(p.x), num(p.y), num(p.z)];
+function pilotFrame(b: Match["player"]) {
+  return {
+    p: pos(b.pos),
+    yaw: num(b.yaw),
+    pitch: num(b.pitch),
+    vy: num(b.vy),
+    speed: num(b.speed),
+    stride: num(b.stride),
+    hp: num(b.hp),
+    maxHp: b.maxHp,
+    size: b.size,
+    energy: num(b.energy),
+    dead: num(b.dead),
+    dash: num(b.dash),
+    guardLock: num(b.guardLock),
+    ramWindup: num(b.ramWindup),
+    spool: b.spool,
+    immune: num(b.immune),
+    forwardSpawn: b.forwardSpawn,
+    evadeUntil: num(b.evadeUntil),
+    evadeEnd: num(b.evadeEnd),
+    lastHit: num(b.lastHit),
+    f: +b.boost + 2 * +b.focused + 4 * +b.shield,
+    kit: b.kit,
+    armor: b.armor,
+    cd: b.cd,
+    charge: b.charge,
+    heat: b.heat,
+    kills: b.kills,
+    captures: b.captures,
+    deaths: b.deaths,
+    salvage: b.salvage,
+  };
+}
 export function snapshot(g: Match, round: number) {
   return {
     type: "frame" as const,
@@ -112,38 +145,7 @@ export function snapshot(g: Match, round: number) {
     tags: g.tags,
     bombs: g.bombs,
     nextBomb: g.nextBomb,
-    bots: g.bots.map((b) => ({
-      p: pos(b.pos),
-      yaw: num(b.yaw),
-      pitch: num(b.pitch),
-      vy: num(b.vy),
-      speed: num(b.speed),
-      stride: num(b.stride),
-      hp: num(b.hp),
-      maxHp: b.maxHp,
-      size: b.size,
-      energy: num(b.energy),
-      dead: num(b.dead),
-      dash: num(b.dash),
-      guardLock: num(b.guardLock),
-      ramWindup: num(b.ramWindup),
-      spool: b.spool,
-      immune: num(b.immune),
-      forwardSpawn: b.forwardSpawn,
-      evadeUntil: num(b.evadeUntil),
-      evadeEnd: num(b.evadeEnd),
-      lastHit: num(b.lastHit),
-      f: +b.boost + 2 * +b.focused + 4 * +b.shield,
-      kit: b.kit,
-      armor: b.armor,
-      cd: b.cd,
-      charge: b.charge,
-      heat: b.heat,
-      kills: b.kills,
-      captures: b.captures,
-      deaths: b.deaths,
-      salvage: b.salvage,
-    })),
+    bots: g.bots.map(pilotFrame),
     drops: g.drops.map((d) => {
       const q = d.body.rotation();
       return {
@@ -232,6 +234,43 @@ export class Replica {
     }));
     g.bombs = f.bombs.map((t) => ({ ...t, pos: point(t.pos) }));
     g.nextBomb = f.nextBomb;
+    this.receivePilots(g, f, first);
+    this.label(g, room);
+    g.drops = f.drops.map((d) => {
+      const [x, y, z, w] = d.r;
+      const rot = this.flip ? { x: z, y: w, z: -x, w: -y } : { x, y, z, w };
+      return {
+        id: d.id,
+        gear: d.gear,
+        owner: this.remap(d.owner),
+        ready: d.ready,
+        pos: this.xyz(d.p),
+        body: { rotation: () => rot },
+      } as Drop;
+    });
+    this.receiveEvents(f, point, g);
+  }
+  smooth(g: Match, dt: number, yaw: number) {
+    if (!this.frame) return;
+    this.elapsed += dt;
+    for (const b of g.bots) {
+      const a = this.from[b.id],
+        v = this.frame.bots[this.order[b.id]],
+        to = this.xyz(v.p);
+      const t = Math.min(1, this.elapsed / this.interval);
+      const d = v.yaw + (this.flip ? Math.PI : 0) - a.yaw;
+      b.yaw = b.id ? a.yaw + Math.atan2(Math.sin(d), Math.cos(d)) * t : yaw;
+      b.pitch = a.pitch + (v.pitch - a.pitch) * t;
+      b.stride = a.stride + (v.stride - a.stride) * t;
+      b.pos = {
+        x: a.pos.x + (to.x - a.pos.x) * t,
+        y: a.pos.y + (to.y - a.pos.y) * t,
+        z: a.pos.z + (to.z - a.pos.z) * t,
+      };
+    }
+  }
+
+  private receivePilots(g: Match, f: Frame, first: boolean) {
     this.from = g.bots.map((b) => {
       const { p, f: flags, ...data } = f.bots[this.order[b.id]];
       const old = { pos: b.pos, yaw: b.yaw, stride: b.stride, pitch: b.pitch };
@@ -253,19 +292,9 @@ export class Replica {
       Object.assign(b, old);
       return old;
     });
-    this.label(g, room);
-    g.drops = f.drops.map((d) => {
-      const [x, y, z, w] = d.r;
-      const rot = this.flip ? { x: z, y: w, z: -x, w: -y } : { x, y, z, w };
-      return {
-        id: d.id,
-        gear: d.gear,
-        owner: this.remap(d.owner),
-        ready: d.ready,
-        pos: this.xyz(d.p),
-        body: { rotation: () => rot },
-      } as Drop;
-    });
+  }
+
+  private receiveEvents(f: Frame, point: (q: Point) => Point, g: Match) {
     for (const ev of f.events) {
       if (ev.type === "damage" && ev.source !== this.seat) continue;
       if (
@@ -287,25 +316,6 @@ export class Replica {
       if (e.type === "score" && g.mode === 0)
         e.text = (e.id < 3 ? "我方" : "敌方") + "成功送回核心";
       g.events.push(e);
-    }
-  }
-  smooth(g: Match, dt: number, yaw: number) {
-    if (!this.frame) return;
-    this.elapsed += dt;
-    for (const b of g.bots) {
-      const a = this.from[b.id],
-        v = this.frame.bots[this.order[b.id]],
-        to = this.xyz(v.p);
-      const t = Math.min(1, this.elapsed / this.interval);
-      const d = v.yaw + (this.flip ? Math.PI : 0) - a.yaw;
-      b.yaw = b.id ? a.yaw + Math.atan2(Math.sin(d), Math.cos(d)) * t : yaw;
-      b.pitch = a.pitch + (v.pitch - a.pitch) * t;
-      b.stride = a.stride + (v.stride - a.stride) * t;
-      b.pos = {
-        x: a.pos.x + (to.x - a.pos.x) * t,
-        y: a.pos.y + (to.y - a.pos.y) * t,
-        z: a.pos.z + (to.z - a.pos.z) * t,
-      };
     }
   }
 }

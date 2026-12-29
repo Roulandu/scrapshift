@@ -178,8 +178,9 @@ export class Induction extends Match {
         .slice(start)
         .some((e) => e.type === "dash" && !e.id && !!m.dash);
       if (this.usedDash && distance(m.pos, this.goal) < 3.6) this.advance();
-    } else if (this.phase === 2 && this.boss.kit.right === "empty")
-      this.advance();
+      return;
+    }
+    if (this.phase === 2 && this.boss.kit.right === "empty") this.advance();
     else if (this.phase === 3 && m.kit.right === "rail") this.advance();
     else if (this.phase === 4 && this.boss.dead) this.advance();
     else if (this.phase === 5 && distance(m.pos, base(0)) < 4.4) {

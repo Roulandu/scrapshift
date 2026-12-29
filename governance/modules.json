@@ -12,7 +12,18 @@
   },
   "battle": {
     "purpose": "战斗模拟",
-    "files": ["src/match.ts", "src/drive.ts"],
+    "files": [
+      "src/match.ts",
+      "src/drive.ts",
+      "src/mech.ts",
+      "src/deployment.ts",
+      "src/ballistics.ts",
+      "src/damage.ts",
+      "src/movement.ts",
+      "src/tactics.ts",
+      "src/bot-input.ts",
+      "src/objectives.ts"
+    ],
     "entry": ["src/match.ts", "src/drive.ts"],
     "depends": ["arena"],
     "tests": ["crossfire", "drive", "simulation", "operations", "rally-checks"],
@@ -65,7 +76,7 @@
   },
   "client": {
     "purpose": "联机客户端",
-    "files": ["src/online.ts", "src/online.css"],
+    "files": ["src/online.ts", "src/online.css", "src/room-labels.ts"],
     "entry": ["src/online.ts"],
     "depends": ["protocol", "workshop", "arena", "battle", "ui"],
     "tests": ["replica", "online"],

@@ -53,6 +53,144 @@ function pilot(v: any): Pilot | undefined {
     shoulder: v.shoulder,
   };
 }
+type Fail = (reason: string) => void;
+type Message = {
+  type: string;
+  version?: number;
+  create?: boolean;
+  pilot?: unknown;
+  id?: string;
+  token?: string;
+  round?: number;
+  data?: unknown;
+  map: number;
+  mode: number;
+  to: number;
+};
+function reserveSeat(r: Room, m: Message, p: Pilot, fail: Fail) {
+  const existing = r.seats.find((a) => a && a.token === m.token);
+  if (m.token && !existing) return fail("expired");
+  const index = existing ? r.seats.indexOf(existing) : r.available();
+  if (index < 0) return fail("full");
+  if (existing?.socket) return fail("occupied");
+  if (!existing && r.seats.some((a) => a?.name === p.name))
+    return fail("duplicate");
+  const peer = existing || {
+    ...p,
+    token: randomBytes(24).toString("hex"),
+    loaded: false,
+    last: 0,
+    input: idle(),
+    held: idle(),
+    expires: 0,
+  };
+  return { room: r, peer, index };
+}
+function join(rooms: Rooms, m: Message, fail: Fail) {
+  if (m.type !== "join" || m.version !== protocolVersion)
+    return fail("version");
+  const p = pilot(m.pilot);
+  if (!p) return fail("name");
+  let r: Room | undefined;
+  if (m.create === true) {
+    if (rooms.all.size >= 64) return fail("busy");
+    if (!validMap(m.map, m.mode)) return fail("invalid");
+    let id = code();
+    while (rooms.all.has(id)) id = code();
+    r = new Room(id, m.map, m.mode);
+    rooms.all.set(id, r);
+  } else if (typeof m.id === "string") r = rooms.all.get(m.id);
+  if (!r) return fail("missing");
+  return reserveSeat(r, m, p, fail);
+}
+function handleInput(room: Room, peer: Member, m: Message, now: number) {
+  if (
+    !room.game ||
+    !peer.loaded ||
+    room.phase !== "playing" ||
+    m.round !== room.round
+  )
+    return;
+  const next = decodeInput(m.data);
+  if (!next) return;
+  next.classic = false; // All network seats share the same movement rules.
+  for (const k of once) if (peer.input[k]) next[k] = true;
+  if (peer.held.left) next.left = true;
+  if (peer.held.right) next.right = true;
+  peer.held = { ...idle(), left: next.left, right: next.right };
+  peer.input = next;
+  peer.last = now;
+}
+function changeSeat(
+  room: Room,
+  peer: Member,
+  m: Message,
+  id: number,
+  ws: WebSocket,
+  fail: Fail,
+) {
+  if (
+    !Number.isInteger(m.to) ||
+    m.to < 0 ||
+    m.to >= room.limit ||
+    room.seats[m.to]
+  )
+    return fail("occupied");
+  room.seats[id] = null;
+  room.seats[m.to] = peer;
+  if (id === room.host) room.host = m.to;
+  send(ws, { type: "seat", seat: m.to });
+  room.broadcast();
+}
+function hostCommand(room: Room, m: Message, id: number, fail: Fail) {
+  if (id !== room.host) return fail("host");
+  if (
+    m.type === "configure" &&
+    room.phase === "lobby" &&
+    validMap(m.map, m.mode)
+  ) {
+    if (m.mode === 4 && room.seats.slice(3).some(Boolean)) return fail("coop");
+    room.map = m.map;
+    room.mode = m.mode;
+    room.broadcast();
+  } else if (m.type === "start" && room.phase === "lobby") room.start();
+  else if (m.type === "again" && room.phase === "result") {
+    room.phase = "lobby";
+    room.game?.dispose();
+    room.game = undefined;
+    room.broadcast();
+  }
+}
+function dispatch(
+  room: Room,
+  peer: Member,
+  ws: WebSocket,
+  m: Message,
+  now: number,
+  fail: Fail,
+) {
+  if (m.type === "leave") {
+    room.leave(peer, true);
+    return ws.close();
+  }
+  const id = room.seats.indexOf(peer);
+  if (m.type === "input") {
+    return handleInput(room, peer, m, now);
+  }
+  if (m.type === "loaded" && room.game && m.round === room.round) {
+    peer.loaded = true;
+    peer.input = { ...idle(), yaw: room.game.bots[id].yaw };
+    peer.last = now;
+    peer.held = idle();
+    room.broadcast();
+    if (room.phase === "playing") send(ws, snapshot(room.game, room.round));
+    return;
+  }
+  if (m.type === "seat" && room.phase === "lobby") {
+    return changeSeat(room, peer, m, id, ws, fail);
+  }
+  hostCommand(room, m, id, fail);
+}
 export class Rooms {
   all = new Map<string, Room>();
   attach(ws: WebSocket, url: string) {
@@ -90,119 +228,28 @@ export class Rooms {
       if (!m || typeof m !== "object") return;
       if (m.type === "ping") return send(ws, { type: "pong", t: m.t });
       if (!room) {
-        if (m.type !== "join" || m.version !== protocolVersion)
-          return fail("version");
-        const p = pilot(m.pilot);
-        if (!p) return fail("name");
-        let r: Room | undefined;
-        if (m.create === true) {
-          if (this.all.size >= 64) return fail("busy");
-          if (!validMap(m.map, m.mode)) return fail("invalid");
-          let id = code();
-          while (this.all.has(id)) id = code();
-          r = new Room(id, m.map, m.mode);
-          this.all.set(id, r);
-        } else if (typeof m.id === "string") r = this.all.get(m.id);
-        if (!r) return fail("missing");
-        const existing = r.seats.find((a) => a && a.token === m.token);
-        if (m.token && !existing) return fail("expired");
-        let index = existing ? r.seats.indexOf(existing) : r.available();
-        if (index < 0) return fail("full");
-        if (existing?.socket) return fail("occupied");
-        if (!existing && r.seats.some((a) => a?.name === p.name))
-          return fail("duplicate");
-        peer = existing || {
-          ...p,
-          token: randomBytes(24).toString("hex"),
-          loaded: false,
-          last: 0,
-          input: idle(),
-          held: idle(),
-          expires: 0,
-        };
-        room = r;
+        const accepted = join(this, m, fail);
+        if (!accepted) return;
+        room = accepted.room;
+        peer = accepted.peer;
+        const { index } = accepted;
         peer.socket = ws;
         peer.expires = 0;
         peer.loaded = false;
-        r.seats[index] = peer;
-        if (!r.seats[r.host]?.socket) r.host = index;
+        room.seats[index] = peer;
+        if (!room.seats[room.host]?.socket) room.host = index;
         send(ws, {
           type: "welcome",
           seat: index,
           token: peer.token,
-          id: r.id,
+          id: room.id,
           url,
         });
-        r.broadcast();
+        room.broadcast();
         return;
       }
       if (!peer || peer.socket !== ws) return;
-      if (m.type === "leave") {
-        room.leave(peer, true);
-        return ws.close();
-      }
-      const id = room.seats.indexOf(peer);
-      if (m.type === "input") {
-        if (
-          !room.game ||
-          !peer.loaded ||
-          room.phase !== "playing" ||
-          m.round !== room.round
-        )
-          return;
-        const next = decodeInput(m.data);
-        if (!next) return;
-        next.classic = false; // All network seats share the same movement rules.
-        for (const k of once) if (peer.input[k]) next[k] = true;
-        if (peer.held.left) next.left = true;
-        if (peer.held.right) next.right = true;
-        peer.held = { ...idle(), left: next.left, right: next.right };
-        peer.input = next;
-        peer.last = now;
-        return;
-      }
-      if (m.type === "loaded" && room.game && m.round === room.round) {
-        peer.loaded = true;
-        peer.input = { ...idle(), yaw: room.game.bots[id].yaw };
-        peer.last = now;
-        peer.held = idle();
-        room.broadcast();
-        if (room.phase === "playing") send(ws, snapshot(room.game, room.round));
-        return;
-      }
-      if (m.type === "seat" && room.phase === "lobby") {
-        if (
-          !Number.isInteger(m.to) ||
-          m.to < 0 ||
-          m.to >= room.limit ||
-          room.seats[m.to]
-        )
-          return fail("occupied");
-        room.seats[id] = null;
-        room.seats[m.to] = peer;
-        if (id === room.host) room.host = m.to;
-        send(ws, { type: "seat", seat: m.to });
-        room.broadcast();
-        return;
-      }
-      if (id !== room.host) return fail("host");
-      if (
-        m.type === "configure" &&
-        room.phase === "lobby" &&
-        validMap(m.map, m.mode)
-      ) {
-        if (m.mode === 4 && room.seats.slice(3).some(Boolean))
-          return fail("coop");
-        room.map = m.map;
-        room.mode = m.mode;
-        room.broadcast();
-      } else if (m.type === "start" && room.phase === "lobby") room.start();
-      else if (m.type === "again" && room.phase === "result") {
-        room.phase = "lobby";
-        room.game?.dispose();
-        room.game = undefined;
-        room.broadcast();
-      }
+      dispatch(room, peer, ws, m, now, fail);
     });
   }
   tick(dt: number) {
@@ -324,6 +371,33 @@ class Room {
     });
     this.broadcast();
   }
+  private updateDrivers(g: Match, now: number) {
+    g.drivers!.clear();
+    for (const b of g.bots) {
+      const i = b.id,
+        p = this.seats[i];
+      if (!p?.socket || !p.loaded) {
+        b.callsign = b.size > 1 ? "焚城者" : "AI·" + cpu[i];
+        g.kits.delete(i);
+        continue;
+      }
+      b.callsign = p.name;
+      g.kits.set(i, p.kit);
+      const age = now - p.last;
+      if (age > 2500) {
+        b.callsign = "AI·" + cpu[i];
+        continue;
+      }
+      g.drivers!.set(i, age > 350 ? { ...idle(), yaw: b.yaw } : p.input);
+    }
+  }
+  private clearEdges() {
+    for (const p of this.seats)
+      if (p) {
+        for (const k of once) p.input[k] = false;
+        p.held = idle();
+      }
+  }
   advance(now: number, dt: number) {
     const g = this.game!;
     if (this.phase === "loading") {
@@ -343,30 +417,9 @@ class Room {
     this.acc += Math.min(0.2, dt);
     while (this.acc >= step) {
       this.acc -= step;
-      g.drivers!.clear();
-      for (const b of g.bots) {
-        const i = b.id,
-          p = this.seats[i];
-        if (!p?.socket || !p.loaded) {
-          b.callsign = b.size > 1 ? "焚城者" : "AI·" + cpu[i];
-          g.kits.delete(i);
-          continue;
-        }
-        b.callsign = p.name;
-        g.kits.set(i, p.kit);
-        const age = now - p.last;
-        if (age > 2500) {
-          b.callsign = "AI·" + cpu[i];
-          continue;
-        }
-        g.drivers!.set(i, age > 350 ? { ...idle(), yaw: b.yaw } : p.input);
-      }
+      this.updateDrivers(g, now);
       g.tick(idle());
-      for (const p of this.seats)
-        if (p) {
-          for (const k of once) p.input[k] = false;
-          p.held = idle();
-        }
+      this.clearEdges();
       if (++this.frame % 3 === 0 || g.winner >= 0) {
         this.publish(snapshot(g, this.round));
         g.events.length = 0;

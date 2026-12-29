@@ -21,6 +21,29 @@ async function main() {
     local.find((ip) => ip.startsWith("10.")) ||
     "127.0.0.1";
   const base = process.env.PUBLIC_URL || "";
+  const server = httpServer(rooms);
+  attachSockets(server, base, host, ip, port, rooms);
+  let t = performance.now();
+  setInterval(() => {
+    const next = performance.now();
+    rooms.tick((next - t) / 1000);
+    t = next;
+  }, 8);
+  server.listen(port, host, () =>
+    console.log(
+      "SCRAPSHIFT 6.0 Preview | http://127.0.0.1:" +
+        port +
+        " | " +
+        (base || "http://" + ip + ":" + port),
+    ),
+  );
+}
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
+
+function httpServer(rooms: Rooms) {
   const types: Record<string, string> = {
     ".html": "text/html; charset=utf-8",
     ".js": "text/javascript",
@@ -64,6 +87,18 @@ async function main() {
       res.end(data);
     });
   });
+
+  return server;
+}
+
+function attachSockets(
+  server: ReturnType<typeof httpServer>,
+  base: string,
+  host: string,
+  ip: string,
+  port: number,
+  rooms: Rooms,
+) {
   const wss = new WebSocketServer({
     noServer: true,
     maxPayload: 4096,
@@ -99,22 +134,4 @@ async function main() {
         : origin.origin);
     wss.handleUpgrade(req, socket, head, (ws) => rooms.attach(ws, link));
   });
-  let t = performance.now();
-  setInterval(() => {
-    const next = performance.now();
-    rooms.tick((next - t) / 1000);
-    t = next;
-  }, 8);
-  server.listen(port, host, () =>
-    console.log(
-      "SCRAPSHIFT 6.0 Preview | http://127.0.0.1:" +
-        port +
-        " | " +
-        (base || "http://" + ip + ":" + port),
-    ),
-  );
 }
-main().catch((e) => {
-  console.error(e);
-  process.exitCode = 1;
-});

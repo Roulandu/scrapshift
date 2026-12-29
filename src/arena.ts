@@ -107,41 +107,7 @@ export function selectField(index: number) {
     sectors.length =
       0;
   sectors.push(p());
-  for (const s of [1, -1]) {
-    for (const [x, z, w, h, d, kind] of blocks[index])
-      arena.push({ x: s * x, z: s * z, w, h, d, kind });
-    const [x, z, w, d, y] = [
-      [19, -1.5, 4, 10, 5.6],
-      [1, 16, 14, 5, 6.1],
-      [18, 15, 5, 13, 5.9],
-      [14, 7, 6, 19, 6.2],
-    ][index];
-    bridges.push({ x: s * x, z: s * z, w, h: 0.45, d, y });
-    const [sx, sz] = [
-      [15, 1],
-      [19, 0],
-      [16, -3],
-      [14, 0],
-    ][index];
-    sectors.push(p(s * sx, 0, s * sz));
-    if (index)
-      for (const [x, z] of [
-        [],
-        [
-          [0, 24],
-          [20, 5],
-        ],
-        [
-          [0, 14],
-          [16, 2],
-        ],
-        [
-          [14, 21],
-          [4, 6],
-        ],
-      ][index])
-        pads.push(p(s * x, 0, s * z));
-  }
+  populateField(index);
   rebuild();
   function remember<T>(a: T[]) {
     const copy = [...a];
@@ -296,4 +262,42 @@ export function navigate(start: Point, end: Point) {
     }
   }
   return index < 0 ? end : verts[index];
+}
+
+function populateField(index: number) {
+  for (const s of [1, -1]) {
+    for (const [x, z, w, h, d, kind] of blocks[index])
+      arena.push({ x: s * x, z: s * z, w, h, d, kind });
+    const [x, z, w, d, y] = [
+      [19, -1.5, 4, 10, 5.6],
+      [1, 16, 14, 5, 6.1],
+      [18, 15, 5, 13, 5.9],
+      [14, 7, 6, 19, 6.2],
+    ][index];
+    bridges.push({ x: s * x, z: s * z, w, h: 0.45, d, y });
+    const [sx, sz] = [
+      [15, 1],
+      [19, 0],
+      [16, -3],
+      [14, 0],
+    ][index];
+    sectors.push(p(s * sx, 0, s * sz));
+    if (index)
+      for (const [x, z] of [
+        [],
+        [
+          [0, 24],
+          [20, 5],
+        ],
+        [
+          [0, 14],
+          [16, 2],
+        ],
+        [
+          [14, 21],
+          [4, 6],
+        ],
+      ][index])
+        pads.push(p(s * x, 0, s * z));
+  }
 }
