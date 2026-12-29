@@ -27,6 +27,7 @@
     "check:record": "node governance/check.mjs record",
     "hooks:install": "node governance/check.mjs install",
     "hooks:doctor": "node governance/check.mjs doctor",
+    "package:verified": "node governance/check.mjs delivery --package",
     "docs:sync": "node governance/documents.mjs generate"
   },
   "keywords": [],

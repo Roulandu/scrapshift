@@ -142,11 +142,13 @@ export function classify(rows, range, plan) {
   const governance = paths.some((f) =>
     /^(governance\/|\.github\/|\.githooks\/)/.test(f),
   );
-  const behavior = paths.some((f) =>
-    /^(src\/|server\/|index\.html|public\/|scripts\/offline\.mjs|.*\.config\.)/.test(
-      f,
-    ),
-  );
+  const behavior =
+    changedBuild(paths, range) ||
+    paths.some((f) =>
+      /^(src\/|server\/|index\.html|public\/|scripts\/offline\.mjs|.*\.config\.)/.test(
+        f,
+      ),
+    );
   const all = (key) => new Set(rows.flatMap((r) => r[key]));
   const touched = all("modules"),
     tests = all("tests");
@@ -236,22 +238,10 @@ export function tdd(row, range, record) {
     testHash = hash(read(file).trimEnd());
   const pathFor = (phase) => "evidence/" + row.id + "/" + phase + ".json";
   const red = row.stage === "red";
-  if (!red) {
-    assert(/^[0-9a-f]{40}$/.test(t.snapshot), "缺少红阶段提交");
-    git("merge-base", "--is-ancestor", t.snapshot, range.meta.sha);
-    assert(hash(show(t.snapshot, file)) === testHash, "红绿断言不一致");
-    const old = JSON.parse(show(t.snapshot, pathFor("red")));
-    assert(
-      old.testHash === testHash &&
-        old.input === fingerprint(t.snapshot) &&
-        old.acceptance === t.acceptance &&
-        validRed(old, t.expected),
-      "红证据错误",
-    );
-    assert.deepEqual(JSON.parse(read(pathFor("red"))), old, "红日志被修改");
-  }
+  if (!red) checkAncestor(t, range, file, testHash, pathFor);
   const name = pathFor(red ? "red" : "green");
   let data;
+  if (!record) verifyStored(name, t, range, testHash, red);
   if (record || process.env.GITHUB_ACTIONS) {
     const result = run(command(t.test));
     data = {
@@ -357,4 +347,42 @@ async function checkPlan(row, changes) {
       changes.every((x) => plan.scope?.includes(x)),
       "策略改动未授权",
     );
+}
+
+function changedBuild(paths, range) {
+  if (!paths.includes("package.json")) return false;
+  const a = JSON.parse(show(range.meta.base, "package.json"));
+  const b = JSON.parse(read("package.json"));
+  return (
+    ["build", "build:server", "offline", "start", "release"].some(
+      (k) => a.scripts[k] !== b.scripts[k],
+    ) || JSON.stringify(a.dependencies) !== JSON.stringify(b.dependencies)
+  );
+}
+
+function verifyStored(name, t, range, testHash, red) {
+  const stored = JSON.parse(read(name));
+  assert(
+    stored.input === range.input &&
+      stored.testHash === testHash &&
+      stored.acceptance === t.acceptance,
+    "缺少对应的提交前测试证据",
+  );
+  if (red) assert(validRed(stored, t.expected), "红证据不符");
+  else evidence(interpret(t.test, stored), range.input);
+}
+
+function checkAncestor(t, range, file, testHash, pathFor) {
+  assert(/^[0-9a-f]{40}$/.test(t.snapshot), "缺少红阶段提交");
+  git("merge-base", "--is-ancestor", t.snapshot, range.meta.sha);
+  assert(hash(show(t.snapshot, file)) === testHash, "红绿断言不一致");
+  const old = JSON.parse(show(t.snapshot, pathFor("red")));
+  assert(
+    old.testHash === testHash &&
+      old.input === fingerprint(t.snapshot) &&
+      old.acceptance === t.acceptance &&
+      validRed(old, t.expected),
+    "红证据错误",
+  );
+  assert.deepEqual(JSON.parse(read(pathFor("red"))), old, "红日志被修改");
 }

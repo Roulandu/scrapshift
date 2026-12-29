@@ -1,3 +1,4 @@
+import { comparePolicy } from "./baseline.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -101,7 +102,11 @@ async function remoteDelivery(sha) {
   assert(!git("status", "--porcelain"), "只允许干净检出");
   const api = "https://api.github.com/repos/Roulandu/scrapshift";
   const get = async (url) => {
-    const res = await fetch(api + url);
+    const auth = env.GITHUB_TOKEN || env.GH_TOKEN;
+    const res = await fetch(api + url, {
+      redirect: "error",
+      headers: auth ? { Authorization: "Bearer " + auth } : {},
+    });
     assert(res.ok, "GitHub 验收查询失败 " + res.status);
     return res.json();
   };
@@ -140,6 +145,14 @@ async function remoteDelivery(sha) {
       "归档缺失或已过期",
     );
   console.log("主线验收通过", last.html_url);
+  if (extra.includes("--package")) verifiedSource(sha);
+}
+function verifiedSource(sha) {
+  const target = path.resolve(".qa", "accepted-" + sha + ".zip");
+  fs.mkdirSync(".qa", { recursive: true });
+  assert(!fs.existsSync(target), "已存在同版本归档 " + target);
+  git("archive", "--format=zip", "--output=" + target, sha);
+  console.log("已导出已验收的源码快照", target);
 }
 async function summary(ctx, selected, names, stage) {
   const { meta } = ctx;
@@ -249,6 +262,8 @@ async function checkChange(ctx, entries, plan) {
   const selected = pick(entries, ctx, local);
   classify(selected, ctx, plan);
   const delta = policyDelta(ctx);
+  if (mode !== "delivery")
+    delta.push(...((await comparePolicy(ctx, plan, delta)) || []));
   const stage = selected.some((x) => x.stage === "red")
     ? "red"
     : selected.some((x) => x.stage === "checkpoint")
